@@ -1,0 +1,24 @@
+<%- include('../layouts/base-start', { title, currentPath, mainClass: 'site-main p-0' }) %>
+<section class="auth-shell">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-card__inner">
+        <p class="section-kicker text-center">Hospital admin</p>
+        <h1 class="h3 fw-bold text-center mb-2">Secure admin dashboard</h1>
+        <p class="text-secondary text-center mb-4">Manage doctors, services, donors, inventory, analytics, and urgent blood broadcasts.</p>
+        <% if (error) { %>
+          <div class="alert alert-danger text-center"><%= error %></div>
+        <% } %>
+        <form method="post" action="/admin/login" class="d-flex flex-column gap-3">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <div>
+            <label class="form-label" for="password">Admin password</label>
+            <input class="form-control form-control-lg" type="password" id="password" name="password" required />
+          </div>
+          <button class="btn btn-danger btn-lg w-100" type="submit"><i class="bi bi-shield-lock me-2"></i>Access admin</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

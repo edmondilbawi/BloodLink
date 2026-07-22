@@ -1,0 +1,26 @@
+{
+  "name": "bloodlink-web",
+  "version": "1.0.0",
+  "description": "My Hospital website with BloodLink emergency donor notifications",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "check": "node scripts/check-project.js",
+    "db:setup": "node scripts/setup-database.js",
+    "test": "node --test",
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "author": "Edmond Ilbawi",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.6.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.3.0",
+    "pg": "^8.16.3"
+  }
+}

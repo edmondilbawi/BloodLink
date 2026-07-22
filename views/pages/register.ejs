@@ -1,0 +1,62 @@
+<%- include('../layouts/base-start', { title, currentPath, mainClass: 'site-main p-0' }) %>
+<section class="auth-shell">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-card__inner">
+        <p class="section-kicker text-center">Account setup</p>
+        <h1 class="h3 fw-bold text-center mb-2">Create your My Hospital account</h1>
+        <p class="text-secondary text-center mb-4">Patients browse care information. Donors can register for emergency notifications.</p>
+
+        <% if (formError) { %>
+          <div class="alert alert-danger"><%= formError %></div>
+        <% } %>
+
+        <form method="post" action="/register" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <div class="mb-3">
+            <label class="form-label" for="full_name">Full name <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.full_name ? 'is-invalid' : '' %>" id="full_name" name="full_name" type="text" value="<%= values.full_name || '' %>" required />
+            <% if (errors.full_name) { %><div class="invalid-feedback"><%= errors.full_name %></div><% } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="email">Email <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.email ? 'is-invalid' : '' %>" id="email" name="email" type="email" value="<%= values.email || '' %>" required />
+            <% if (errors.email) { %><div class="invalid-feedback"><%= errors.email %></div><% } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="password">Password <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" type="password" required minlength="8" placeholder="At least 8 characters" />
+            <% if (errors.password) { %><div class="invalid-feedback"><%= errors.password %></div><% } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="phone">Phone number <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.phone ? 'is-invalid' : '' %>" id="phone" name="phone" type="tel" value="<%= values.phone || '' %>" required />
+            <% if (errors.phone) { %><div class="invalid-feedback"><%= errors.phone %></div><% } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="home_address">Address <span class="required-star">*</span></label>
+            <textarea class="form-control <%= errors.home_address ? 'is-invalid' : '' %>" id="home_address" name="home_address" rows="2" required><%= values.home_address || '' %></textarea>
+            <% if (errors.home_address) { %><div class="invalid-feedback"><%= errors.home_address %></div><% } %>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="role">Role <span class="required-star">*</span></label>
+            <select class="form-select <%= errors.role ? 'is-invalid' : '' %>" id="role" name="role" required>
+              <option value="patient" <%= values.role === 'patient' ? 'selected' : '' %>>Patient</option>
+              <option value="donor" <%= values.role === 'donor' ? 'selected' : '' %>>Donor</option>
+            </select>
+            <% if (errors.role) { %><div class="invalid-feedback"><%= errors.role %></div><% } %>
+          </div>
+
+          <button class="btn btn-primary btn-lg w-100" type="submit">Create account</button>
+          <p class="text-center mt-3 mb-0">Already have an account? <a href="/login">Sign in</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

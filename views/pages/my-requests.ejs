@@ -1,0 +1,48 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column align-items-center text-center mb-4">
+      <h1 class="h4 mb-2">My blood requests</h1>
+      <p class="text-secondary mb-0">Below is every request you've submitted along with its current status.</p>
+    </div>
+    <div class="table-responsive shadow-sm rounded-4 bg-white">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Hospital</th>
+            <th>Blood type</th>
+            <th>Urgency</th>
+            <th>Units needed</th>
+            <th>Needed before</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!requests.length) { %>
+            <tr>
+              <td colspan="6" class="text-center py-4 text-secondary">No requests submitted yet.</td>
+            </tr>
+          <% } else { %>
+            <% requests.forEach((request) => { %>
+              <tr>
+                <td>
+                  <div class="fw-semibold"><%= request.hospital_name %></div>
+                  <small class="text-secondary"><%= request.hospital_address %></small>
+                </td>
+                <td><%= request.needed_blood_type %><sup><%= request.needed_rhesus %></sup></td>
+                <td><span class="badge bg-<%= request.urgencyVariant %>"><%= request.urgency %></span></td>
+                <td><%= request.units_needed %></td>
+                <td><%= request.needed_before_label %></td>
+                <td><span class="badge bg-light text-dark border"><%= request.status %></span></td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-outline-danger back-btn" onclick="window.history.back()">Back</button>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

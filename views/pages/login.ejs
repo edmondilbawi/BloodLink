@@ -1,0 +1,55 @@
+<%- include('../layouts/base-start', { title, currentPath, mainClass: 'site-main p-0' }) %>
+<section class="auth-shell">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-card__inner">
+        <p class="section-kicker text-center">Secure access</p>
+        <h1 class="h3 fw-bold text-center mb-2">Sign in to My Hospital</h1>
+        <p class="text-secondary text-center mb-4">Access patient or donor dashboards. Hospital admin uses the admin portal.</p>
+
+        <% if (successMessage) { %>
+          <div class="alert alert-success"><%= successMessage %></div>
+        <% } %>
+        <% if (formError) { %>
+          <div class="alert alert-danger"><%= formError %></div>
+        <% } %>
+
+        <form class="d-flex flex-column gap-3" method="post" action="/login">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <div>
+            <label class="form-label" for="email">Email address</label>
+            <input
+              class="form-control form-control-lg <%= errors.email ? 'is-invalid' : '' %>"
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              value="<%= values.email || '' %>"
+            />
+            <% if (errors.email) { %><div class="invalid-feedback"><%= errors.email %></div><% } %>
+          </div>
+          <div>
+            <label class="form-label" for="password">Password</label>
+            <input
+              class="form-control form-control-lg <%= errors.password ? 'is-invalid' : '' %>"
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="Enter your password"
+            />
+            <% if (errors.password) { %><div class="invalid-feedback"><%= errors.password %></div><% } %>
+          </div>
+          <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Sign in</button>
+        </form>
+
+        <div class="d-grid gap-2 mt-3">
+          <a class="btn btn-outline-primary" href="/register">Create account</a>
+          <a class="btn btn-outline-danger" href="/donor/register">Register as blood donor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

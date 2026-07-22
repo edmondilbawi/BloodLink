@@ -1,0 +1,50 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="section-band">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+      <div>
+        <p class="section-kicker">Admin</p>
+        <h1 class="section-title display-6 mb-2">Donor database</h1>
+        <p class="section-copy mb-0">Private hospital view of donor contact information and eligibility.</p>
+      </div>
+      <a class="btn btn-outline-primary align-self-lg-end" href="/admin#donors">Back to admin</a>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Blood type</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Location</th>
+              <th>Availability</th>
+              <th>Next eligible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!donors.length) { %>
+              <tr>
+                <td colspan="7" class="text-center text-secondary py-4">No donors registered.</td>
+              </tr>
+            <% } %>
+            <% donors.forEach((donor) => { %>
+              <tr>
+                <td class="fw-bold"><%= donor.full_name %></td>
+                <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
+                <td><%= donor.phone %></td>
+                <td><%= donor.email %></td>
+                <td><%= donor.location %></td>
+                <td><%= donor.availability_status %></td>
+                <td><%= donor.next_eligible_date %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

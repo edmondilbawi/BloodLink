@@ -1,0 +1,48 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="section-band">
+  <div class="container">
+    <div class="row g-4 align-items-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="section-kicker">About My Hospital</p>
+        <h1 class="section-title display-6 mb-3">A hospital website built for care access and emergency readiness.</h1>
+        <p class="section-copy">
+          My Hospital combines a professional public information portal with a BloodLink donor notification system for hospital-managed urgent blood requests.
+        </p>
+        <p class="section-copy mb-0">
+          Patients browse services and doctors. Donors register eligibility and receive broadcasts. Admins manage the operational layer.
+        </p>
+      </div>
+      <div class="col-12 col-lg-6">
+        <img class="service-hero-image rounded" src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=1200&q=80" alt="Hospital clinical team" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <article class="metric-card">
+          <strong><%= stats.doctors %>+</strong>
+          <span>Doctors</span>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card">
+          <strong><%= stats.departments %></strong>
+          <span>Departments</span>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card">
+          <strong><%= stats.donationsSaved.toLocaleString() %></strong>
+          <span>Donations saved</span>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card">
+          <strong><%= stats.patientsServed.toLocaleString() %></strong>
+          <span>Patients served</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

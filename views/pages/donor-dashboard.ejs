@@ -1,0 +1,101 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="section-band">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+      <div>
+        <p class="section-kicker">Donor Dashboard</p>
+        <h1 class="section-title mb-1"><%= donor ? donor.full_name : 'Blood donor' %></h1>
+        <p class="text-secondary mb-0">Donation history, next eligible date, rewards, and notification log.</p>
+      </div>
+      <form method="post" action="/logout" class="align-self-lg-end">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button>
+      </form>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-lg-4">
+        <article class="metric-card">
+          <span class="icon-badge mb-3"><i class="bi bi-droplet-half"></i></span>
+          <strong><%= donor ? donor.blood_group : 'N/A' %></strong>
+          <span>Registered blood type</span>
+        </article>
+      </div>
+      <div class="col-12 col-lg-4">
+        <article class="metric-card">
+          <span class="icon-badge mb-3"><i class="bi bi-calendar-check"></i></span>
+          <strong class="h2"><%= nextEligibleDate %></strong>
+          <span>Next eligible donation date</span>
+        </article>
+      </div>
+      <div class="col-12 col-lg-4">
+        <article class="metric-card">
+          <span class="icon-badge mb-3"><i class="bi bi-award"></i></span>
+          <strong><%= donations.length %></strong>
+          <span>Lifesaver badge level</span>
+        </article>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-xl-7">
+        <section class="dashboard-panel">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Donation history</h2>
+            <span class="badge bg-stable">Rewards active</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Hospital</th>
+                  <th>Units</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% donations.forEach((donation) => { %>
+                  <tr>
+                    <td><%= donation.dateLabel %></td>
+                    <td><%= donation.hospital %></td>
+                    <td><%= donation.units %></td>
+                    <td><span class="badge bg-stable"><%= donation.outcome %></span></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-5">
+        <section class="dashboard-panel">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Notifications</h2>
+            <a class="btn btn-sm btn-outline-danger" href="/donor/register">Update donor info</a>
+          </div>
+          <% if (!notifications.length) { %>
+            <p class="text-secondary mb-0">No emergency donor notifications have been broadcast to this donor yet.</p>
+          <% } else { %>
+            <div class="d-flex flex-column gap-3">
+              <% notifications.forEach((notification) => { %>
+                <article class="border rounded p-3">
+                  <div class="d-flex justify-content-between gap-2 mb-2">
+                    <strong><%= notification.blood_group %> request</strong>
+                    <span class="badge bg-<%= notification.urgencyVariant %>"><%= notification.urgency %></span>
+                  </div>
+                  <p class="text-secondary small mb-2"><%= notification.message %></p>
+                  <small class="text-secondary"><%= notification.created_at_label %></small>
+                  <% if (notification.whatsappUrl) { %>
+                    <a class="btn btn-sm btn-outline-primary w-100 mt-2" href="<%= notification.whatsappUrl %>" target="_blank" rel="noreferrer"><i class="bi bi-whatsapp me-2"></i>WhatsApp-ready message</a>
+                  <% } %>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

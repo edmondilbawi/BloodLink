@@ -1,0 +1,122 @@
+# BloodLink Web
+
+BloodLink is a hospital blood donation and request management platform built with Express, EJS, Bootstrap, and PostgreSQL. It combines public hospital information with role-protected patient, donor, and administrator experiences.
+
+## Features
+
+- Public hospital landing page, services, doctor directory, inventory summary, and emergency request list
+- Patient and donor registration and password-based login
+- Donor profile setup with blood group, location, eligibility, and 56-day cooldown tracking
+- Administrator dashboard for blood inventory, doctors, services, donors, and emergency broadcasts
+- ABO/Rh compatibility matching across every donor/recipient combination
+- PostgreSQL-backed accounts, donor profiles, blood requests, inventory, doctors, and services
+- Protected JSON APIs with administrator or owner authorization
+- Password hashing, opaque HTTP-only sessions, CSRF protection, authentication rate limiting, and security headers
+
+## Tech stack
+
+- Node.js and Express 5
+- EJS and Bootstrap 5
+- PostgreSQL with `pg`
+- `bcryptjs` for password hashing
+- Helmet and `express-rate-limit`
+- A small application-owned session and double-submit CSRF layer
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- PostgreSQL 14 or newer
+
+## Local setup
+
+1. Clone this branch and enter the project directory:
+
+   ```bash
+   git clone --branch express-web-version https://github.com/edmondilbawi/BloodLink.git
+   cd BloodLink
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Copy `.env.example` to `.env` and replace every placeholder with a local value. Use long random values for `ADMIN_PASSWORD` and `ADMIN_API_KEY`.
+
+4. Create the PostgreSQL database named in `PGDATABASE`, then apply the schema:
+
+   ```bash
+   npm run db:setup
+   ```
+
+5. Start the application:
+
+   ```bash
+   npm start
+   ```
+
+6. Open `http://localhost:4000`. The health endpoint is available at `http://localhost:4000/health`.
+
+For automatic restart during development, use `npm run dev`.
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | HTTP port; defaults to `4000` |
+| `NODE_ENV` | Use `production` to enable secure cookies and disable demo fallbacks |
+| `DEMO_MODE` | Optional local-only curated-data fallback (`true`/`false`) |
+| `ADMIN_PASSWORD` | Local administrator dashboard password; no default exists |
+| `ADMIN_API_KEY` | Optional key for administrative API automation |
+| `PGHOST` | PostgreSQL host |
+| `PGPORT` | PostgreSQL port |
+| `PGDATABASE` | PostgreSQL database name |
+| `PGUSER` | PostgreSQL user |
+| `PGPASSWORD` | PostgreSQL password |
+
+## Verification
+
+```bash
+npm run check
+npm test
+npm audit
+```
+
+The automated suite checks JavaScript and EJS syntax, password serialization, all 64 blood compatibility combinations, access control, CSRF enforcement, and baseline response headers.
+
+## Accounts and administration
+
+Patients and donors register through `/register`. Donors are then directed to the donor-profile setup flow. The local administrator signs in at `/admin` using `ADMIN_PASSWORD`; there is no hardcoded or default administrator credential.
+
+The JSON APIs use the same role checks. Administrative API requests may authenticate with an administrator session, or with the locally configured `ADMIN_API_KEY` sent in the `x-admin-key` header. Session-authenticated mutations also require the CSRF token issued by the application.
+
+## Demo accounts
+
+No account password is committed. Create a patient or donor locally through `/register`, and configure the local administrator password through `ADMIN_PASSWORD`.
+
+## Screenshots
+
+Screenshots will be added after the final portfolio visual review.
+
+## Data behavior
+
+Normal operation requires PostgreSQL. A failed write is surfaced to the user and is never presented as a successful save. Set `DEMO_MODE=true` only for a local presentation without a database; production mode always disables demo fallbacks.
+
+Curated hospital content is included as starter data and is merged with PostgreSQL-backed doctors, services, and inventory. Administrator changes are stored in PostgreSQL.
+
+## Current limitations
+
+- Sessions and prepared donor notifications are held in process memory, so they do not survive a server restart and are not suitable for multi-instance deployment without a shared session/queue service.
+- Notification records prepare email and WhatsApp-ready content but do not call an external delivery provider.
+- The supplied hospital text and external image URLs are demonstration content and should be replaced before representing a real medical institution.
+- This is an academic/demo application, not a production medical system; it does not provide clinical decision support or regulatory compliance guarantees.
+
+## Security notes
+
+Passwords are hashed, sensitive routes require role-aware authorization, user API responses are sanitized, form mutations use CSRF protection, and authentication endpoints are rate-limited. Never commit `.env`, database exports, logs, private keys, or real patient/donor data. The repository ignores these files by default. Rotate any credential that may previously have been shared outside the local machine.
+
+## License
+
+MIT

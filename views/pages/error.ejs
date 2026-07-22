@@ -1,0 +1,10 @@
+<%- include('../layouts/base-start', { title, currentPath: '/' }) %>
+<section class="section-band">
+  <div class="container text-center">
+    <p class="section-kicker">Error</p>
+    <h1 class="section-title display-6">Something went wrong</h1>
+    <p class="lead text-secondary"><%= message %></p>
+    <a class="btn btn-primary mt-3" href="/">Return home</a>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

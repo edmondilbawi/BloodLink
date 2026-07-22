@@ -1,0 +1,261 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="section-band">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+      <div>
+        <p class="section-kicker">Admin Dashboard</p>
+        <h1 class="section-title display-6 mb-2">Hospital operations</h1>
+        <p class="text-secondary mb-0">Admin-only management for the hospital website and BloodLink emergency donor broadcasts.</p>
+      </div>
+      <form method="post" action="/admin/logout" class="align-self-lg-end">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button>
+      </form>
+    </div>
+
+    <% if (successMessage) { %>
+      <div class="alert alert-success"><%= successMessage %></div>
+    <% } %>
+    <% if (formError) { %>
+      <div class="alert alert-danger"><%= formError %></div>
+    <% } %>
+    <% if (broadcastSummary) { %>
+      <div class="alert alert-info">
+        Broadcast prepared for <strong><%= broadcastSummary.donorCount %></strong> compatible eligible donors:
+        <strong><%= broadcastSummary.units %> unit(s) of <%= broadcastSummary.bloodGroup %></strong>,
+        urgency <strong><%= broadcastSummary.urgency %></strong>.
+      </div>
+    <% } %>
+
+    <div class="row g-3 mb-4">
+      <% [
+        { label: 'Doctors', value: stats.doctors, icon: 'bi-person-vcard' },
+        { label: 'Services', value: stats.departments, icon: 'bi-hospital' },
+        { label: 'Donors', value: stats.donors, icon: 'bi-droplet-half' },
+        { label: 'Critical stock', value: stats.criticalStock, icon: 'bi-exclamation-triangle' },
+        { label: 'Requests', value: stats.activeRequests, icon: 'bi-broadcast' },
+        { label: 'Notifications', value: stats.notifications, icon: 'bi-send' }
+      ].forEach((item) => { %>
+        <div class="col-6 col-lg-2">
+          <article class="metric-card">
+            <span class="icon-badge mb-3"><i class="bi <%= item.icon %>"></i></span>
+            <strong><%= item.value %></strong>
+            <span><%= item.label %></span>
+          </article>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-xl-5">
+        <section class="dashboard-panel" id="blood-request">
+          <h2 class="h5 fw-bold mb-3">Create and send urgent blood request</h2>
+          <form method="post" action="/admin/blood-request" class="d-flex flex-column gap-3">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div>
+              <label class="form-label" for="blood_group">Blood type needed</label>
+              <select class="form-select" id="blood_group" name="blood_group" required>
+                <% bloodGroups.forEach((group) => { %>
+                  <option value="<%= group %>"><%= group %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="units_needed">Number of units</label>
+              <input class="form-control" type="number" min="1" id="units_needed" name="units_needed" value="3" required />
+            </div>
+            <div>
+              <label class="form-label" for="urgency">Urgency level</label>
+              <select class="form-select" id="urgency" name="urgency" required>
+                <% urgencyLevels.forEach((level) => { %>
+                  <option value="<%= level %>"><%= level %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="notes">Optional custom message</label>
+              <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Need 3 units of O- urgently."></textarea>
+            </div>
+            <button class="btn btn-danger btn-lg" type="submit"><i class="bi bi-broadcast me-2"></i>Create and send notifications</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="col-12 col-xl-7">
+        <section class="dashboard-panel" id="inventory">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Blood inventory</h2>
+            <span class="text-secondary small">Critical stock is highlighted</span>
+          </div>
+          <div class="row g-3">
+            <% inventory.forEach((item) => { %>
+              <div class="col-6 col-md-3">
+                <form class="inventory-tile <%= item.variant %>" method="post" action="/admin/inventory">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <input type="hidden" name="blood_type" value="<%= item.blood_type %>" />
+                  <div class="blood-type"><%= item.blood_type %></div>
+                  <label class="form-label small text-secondary" for="units-<%= item.blood_type %>">Units</label>
+                  <input class="form-control form-control-sm" id="units-<%= item.blood_type %>" name="units" type="number" min="0" value="<%= item.units %>" />
+                  <span class="badge bg-<%= item.status === 'Critical' ? 'critical' : item.status === 'Low' ? 'low-stock' : 'stable' %> mt-2"><%= item.status %></span>
+                  <button class="btn btn-sm btn-outline-primary w-100 mt-2" type="submit">Update</button>
+                </form>
+              </div>
+            <% }) %>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-12 col-xl-7">
+        <section class="dashboard-panel" id="donors">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Donor database</h2>
+            <a class="btn btn-sm btn-outline-primary" href="/donors">Open table</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Blood</th>
+                  <th>Phone</th>
+                  <th>Eligibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% donors.slice(0, 6).forEach((donor) => { %>
+                  <tr>
+                    <td>
+                      <div class="fw-bold"><%= donor.full_name %></div>
+                      <small class="text-secondary"><%= donor.location %></small>
+                    </td>
+                    <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
+                    <td><%= donor.phone %></td>
+                    <td><%= donor.next_eligible_date %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-5">
+        <section class="dashboard-panel">
+          <h2 class="h5 fw-bold mb-3">Broadcast log</h2>
+          <% if (!notifications.length) { %>
+            <p class="text-secondary mb-0">No notifications have been sent yet.</p>
+          <% } else { %>
+            <div class="d-flex flex-column gap-3">
+              <% notifications.slice(0, 5).forEach((notification) => { %>
+                <article class="border rounded p-3">
+                  <div class="d-flex justify-content-between gap-2 mb-1">
+                    <strong><%= notification.donorName %></strong>
+                    <span class="badge bg-<%= notification.urgencyVariant %>"><%= notification.urgency %></span>
+                  </div>
+                  <p class="small text-secondary mb-2"><%= notification.message %></p>
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <small class="text-secondary"><%= notification.channel %> · <%= notification.created_at_label %></small>
+                    <% if (notification.whatsappUrl) { %>
+                      <a class="btn btn-sm btn-outline-primary ms-auto" href="<%= notification.whatsappUrl %>" target="_blank" rel="noreferrer"><i class="bi bi-whatsapp"></i></a>
+                    <% } %>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-12 col-xl-6">
+        <section class="dashboard-panel" id="doctors">
+          <h2 class="h5 fw-bold mb-3">Manage doctors</h2>
+          <form method="post" action="/admin/doctors" class="row g-3 mb-4">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="name" placeholder="Doctor name" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="specialty" placeholder="Specialty" required />
+            </div>
+            <div class="col-12 col-md-4">
+              <select class="form-select" name="gender">
+                <option>Female</option>
+                <option>Male</option>
+                <option>Not specified</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="form-control" name="experience_years" type="number" min="0" placeholder="Experience" />
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="form-control" name="availability" placeholder="Availability" />
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" name="bio" rows="2" placeholder="Short bio"></textarea>
+            </div>
+            <div class="col-12 d-grid">
+              <button class="btn btn-outline-primary" type="submit">Add doctor</button>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead><tr><th>Name</th><th>Specialty</th><th>Availability</th></tr></thead>
+              <tbody>
+                <% doctors.slice(0, 6).forEach((doc) => { %>
+                  <tr>
+                    <td><%= doc.name %></td>
+                    <td><%= doc.specialty %></td>
+                    <td><%= doc.availability %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="dashboard-panel" id="services">
+          <h2 class="h5 fw-bold mb-3">Manage services</h2>
+          <form method="post" action="/admin/services" class="row g-3 mb-4">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="name" placeholder="Service name" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="summary" placeholder="Short summary" />
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" name="description" rows="2" placeholder="Description"></textarea>
+            </div>
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="treatments" placeholder="Treatments, comma separated" />
+            </div>
+            <div class="col-12 col-md-6">
+              <input class="form-control" name="tests" placeholder="Tests, comma separated" />
+            </div>
+            <div class="col-12 d-grid">
+              <button class="btn btn-outline-primary" type="submit">Add service</button>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead><tr><th>Service</th><th>Tests</th></tr></thead>
+              <tbody>
+                <% services.slice(0, 7).forEach((service) => { %>
+                  <tr>
+                    <td><%= service.name %></td>
+                    <td><%= service.tests.join(', ') %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

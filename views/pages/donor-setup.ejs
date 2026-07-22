@@ -1,0 +1,64 @@
+<%- include('../layouts/base-start', { title, currentPath, mainClass: 'site-main p-0' }) %>
+<section class="auth-shell">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-card__inner">
+        <p class="section-kicker text-center">BloodLink donor network</p>
+        <h1 class="h3 fw-bold text-center mb-2">Donor registration</h1>
+        <p class="text-secondary text-center mb-4">Eligible donors receive email and WhatsApp-ready alerts when the hospital creates a compatible urgent request.</p>
+
+        <% if (successMessage) { %>
+          <div class="alert alert-success"><%= successMessage %></div>
+        <% } %>
+        <% if (formError) { %>
+          <div class="alert alert-danger"><%= formError %></div>
+        <% } %>
+
+        <form method="post" action="/donor/register" class="d-flex flex-column gap-3">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <div>
+            <label class="form-label" for="blood_group">Blood type <span class="required-star">*</span></label>
+            <select class="form-select <%= errors.blood_group ? 'is-invalid' : '' %>" id="blood_group" name="blood_group" required>
+              <option value="">Select blood type</option>
+              <% bloodGroups.forEach((group) => { %>
+                <option value="<%= group %>" <%= values.blood_group === group ? 'selected' : '' %>><%= group %></option>
+              <% }) %>
+            </select>
+            <% if (errors.blood_group) { %><div class="invalid-feedback"><%= errors.blood_group %></div><% } %>
+          </div>
+
+          <div>
+            <label class="form-label" for="location">Location <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.location ? 'is-invalid' : '' %>" id="location" name="location" value="<%= values.location || '' %>" placeholder="City, district, or neighborhood" required />
+            <% if (errors.location) { %><div class="invalid-feedback"><%= errors.location %></div><% } %>
+          </div>
+
+          <div>
+            <label class="form-label" for="phone">Phone number <span class="required-star">*</span></label>
+            <input class="form-control <%= errors.phone ? 'is-invalid' : '' %>" type="tel" id="phone" name="phone" value="<%= values.phone || session?.phone || '' %>" required />
+            <% if (errors.phone) { %><div class="invalid-feedback"><%= errors.phone %></div><% } %>
+          </div>
+
+          <div>
+            <label class="form-label" for="last_donation_date">Last donation date</label>
+            <input class="form-control <%= errors.last_donation_date ? 'is-invalid' : '' %>" type="date" id="last_donation_date" name="last_donation_date" value="<%= values.last_donation_date || '' %>" />
+            <div class="form-text">Leave blank if you have never donated.</div>
+            <% if (errors.last_donation_date) { %><div class="invalid-feedback"><%= errors.last_donation_date %></div><% } %>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input <%= errors.eligibility ? 'is-invalid' : '' %>" type="checkbox" value="yes" id="eligibility" name="eligibility" <%= values.eligibility === 'yes' ? 'checked' : '' %> required />
+            <label class="form-check-label" for="eligibility">
+              I confirm I am currently eligible to donate blood.
+            </label>
+            <% if (errors.eligibility) { %><div class="invalid-feedback d-block"><%= errors.eligibility %></div><% } %>
+          </div>
+
+          <button class="btn btn-danger btn-lg w-100" type="submit"><i class="bi bi-droplet-half me-2"></i>Save donor profile</button>
+          <a class="btn btn-outline-primary w-100" href="/donor/dashboard">Open donor dashboard</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>

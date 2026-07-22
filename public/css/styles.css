@@ -1,0 +1,599 @@
+:root {
+  --hospital-blue: #0b5cab;
+  --hospital-blue-dark: #073b73;
+  --hospital-red: #c1121f;
+  --hospital-cyan: #0c8aa6;
+  --hospital-ink: #132238;
+  --hospital-muted: #5f6f85;
+  --hospital-line: #d9e3ee;
+  --hospital-surface: #f6f9fc;
+  --hospital-soft-red: #fff1f2;
+  --shadow-soft: 0 18px 44px rgba(14, 49, 88, 0.1);
+}
+
+* {
+  letter-spacing: 0;
+}
+
+body {
+  background: #fff;
+  color: var(--hospital-ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--hospital-blue);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--hospital-blue-dark);
+}
+
+.site-main {
+  background: #fff;
+}
+
+.container {
+  max-width: 1180px;
+}
+
+.site-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(217, 227, 238, 0.85);
+  backdrop-filter: blur(16px);
+}
+
+.brand-mark {
+  align-items: center;
+  color: var(--hospital-ink);
+  display: inline-flex;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.brand-mark strong,
+.brand-mark small {
+  display: block;
+  line-height: 1.1;
+}
+
+.brand-mark strong {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.brand-mark small {
+  color: var(--hospital-muted);
+  font-size: 0.72rem;
+  margin-top: 0.15rem;
+}
+
+.brand-icon {
+  align-items: center;
+  background: linear-gradient(135deg, var(--hospital-blue), var(--hospital-cyan));
+  border-radius: 8px;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 42px;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.navbar .nav-link {
+  border-radius: 8px;
+  color: #334762;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  background: #eef6ff;
+  color: var(--hospital-blue);
+}
+
+.nav-action {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.btn-primary,
+.btn-danger {
+  background: var(--hospital-blue);
+  border-color: var(--hospital-blue);
+}
+
+.btn-danger {
+  background: var(--hospital-red);
+  border-color: var(--hospital-red);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--hospital-blue-dark);
+  border-color: var(--hospital-blue-dark);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background: #9f0f19;
+  border-color: #9f0f19;
+}
+
+.btn-outline-primary {
+  border-color: var(--hospital-blue);
+  color: var(--hospital-blue);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background: var(--hospital-blue);
+  border-color: var(--hospital-blue);
+  color: #fff;
+}
+
+.btn-outline-danger {
+  border-color: var(--hospital-red);
+  color: var(--hospital-red);
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+  background: var(--hospital-red);
+  color: #fff;
+}
+
+.section-band {
+  padding: 5rem 0;
+}
+
+.section-band.is-soft {
+  background: var(--hospital-surface);
+}
+
+.section-kicker {
+  color: var(--hospital-red);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: var(--hospital-ink);
+  font-weight: 800;
+}
+
+.section-copy {
+  color: var(--hospital-muted);
+  font-size: 1.02rem;
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(7, 44, 84, 0.9), rgba(8, 77, 133, 0.64) 48%, rgba(7, 44, 84, 0.3)),
+    url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1800&q=82") center/cover;
+  color: #fff;
+  min-height: calc(100vh - 74px);
+  padding: 7rem 0 4rem;
+  position: relative;
+}
+
+.hero::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
+  bottom: 0;
+  content: "";
+  height: 60px;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.hero-content {
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.6rem;
+  margin-bottom: 1.3rem;
+}
+
+.hero-brand .brand-icon {
+  background: #fff;
+  color: var(--hospital-red);
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  margin-bottom: 1.4rem;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.18rem;
+  max-width: 640px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.hero-actions .btn {
+  padding: 0.9rem 1.2rem;
+}
+
+.hero-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  color: var(--hospital-ink);
+  margin-top: 3.5rem;
+  padding: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-panel-grid {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hero-panel-item {
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.hero-panel-item strong {
+  color: var(--hospital-blue);
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.hero-panel-item span {
+  color: var(--hospital-muted);
+  display: block;
+  font-size: 0.84rem;
+  margin-top: 0.35rem;
+}
+
+.info-card,
+.doctor-card,
+.service-card,
+.testimonial-card,
+.metric-card,
+.dashboard-panel,
+.auth-card,
+.role-card,
+.request-card,
+.donor-card,
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--hospital-line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.info-card,
+.testimonial-card,
+.metric-card,
+.dashboard-panel {
+  height: 100%;
+  padding: 1.4rem;
+}
+
+.info-card:hover,
+.doctor-card:hover,
+.service-card:hover {
+  border-color: rgba(11, 92, 171, 0.3);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.info-card,
+.doctor-card,
+.service-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.service-card {
+  overflow: hidden;
+}
+
+.service-card img,
+.service-hero-image {
+  aspect-ratio: 16 / 10;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.service-card-body {
+  padding: 1.2rem;
+}
+
+.icon-badge {
+  align-items: center;
+  background: #eef6ff;
+  border-radius: 8px;
+  color: var(--hospital-blue);
+  display: inline-flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.metric-card strong {
+  color: var(--hospital-blue-dark);
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.metric-card span {
+  color: var(--hospital-muted);
+  display: block;
+  font-weight: 600;
+  margin-top: 0.45rem;
+}
+
+.doctor-card {
+  height: 100%;
+  overflow: hidden;
+}
+
+.doctor-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.doctor-info {
+  padding: 1.2rem;
+}
+
+.doctor-name {
+  color: var(--hospital-ink);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.doctor-specialty {
+  color: var(--hospital-blue);
+  font-weight: 700;
+}
+
+.doctor-details,
+.doctor-bio {
+  color: var(--hospital-muted);
+  font-size: 0.92rem;
+}
+
+.doctor-fee {
+  color: var(--hospital-ink);
+  font-weight: 800;
+}
+
+.filter-panel {
+  background: #fff;
+  border: 1px solid var(--hospital-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.form-control,
+.form-select {
+  border-color: #cbd8e5;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hospital-blue);
+  box-shadow: 0 0 0 0.2rem rgba(11, 92, 171, 0.12);
+}
+
+.auth-shell {
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(246, 249, 252, 0.94), rgba(246, 249, 252, 0.88)),
+    url("https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1600&q=80") center/cover;
+  display: flex;
+  min-height: calc(100vh - 74px);
+  padding: 4rem 0;
+}
+
+.auth-card {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 1.5rem;
+}
+
+.auth-card__inner {
+  padding: 0;
+}
+
+.required-star {
+  color: var(--hospital-red);
+  font-weight: 700;
+}
+
+.badge.bg-high,
+.badge.bg-critical {
+  background: #ffe2e5;
+  color: #9f0f19;
+}
+
+.badge.bg-medium,
+.badge.bg-low-stock {
+  background: #fff3cd;
+  color: #7b4b00;
+}
+
+.badge.bg-low,
+.badge.bg-stable {
+  background: #dff5ea;
+  color: #0d6b3c;
+}
+
+.inventory-tile {
+  border: 1px solid var(--hospital-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.inventory-tile.critical {
+  background: var(--hospital-soft-red);
+  border-color: #f1a0a8;
+}
+
+.inventory-tile.low {
+  background: #fff9e8;
+  border-color: #f2d791;
+}
+
+.inventory-tile.stable {
+  background: #f0fbf6;
+  border-color: #abe2c3;
+}
+
+.blood-type {
+  color: var(--hospital-ink);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.table {
+  --bs-table-color: var(--hospital-ink);
+}
+
+.table thead th {
+  color: #42556e;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.contact-strip {
+  background: var(--hospital-blue-dark);
+  color: #fff;
+}
+
+.site-footer {
+  background: #0b1728;
+  color: #d9e3ee;
+  padding: 3rem 0 1.4rem;
+}
+
+.site-footer a {
+  color: #d9e3ee;
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #fff;
+}
+
+.footer-brand strong,
+.footer-heading {
+  color: #fff;
+}
+
+.footer-brand .brand-icon {
+  background: var(--hospital-red);
+}
+
+.footer-copy {
+  color: #b9c7d6;
+  max-width: 460px;
+}
+
+.footer-heading {
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9fb1c5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    padding-top: 1rem;
+  }
+
+  .nav-action {
+    margin-top: 0.4rem;
+    width: 100%;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 5.5rem 0 3rem;
+  }
+
+  .hero-panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-mark small {
+    display: none;
+  }
+
+  .section-band {
+    padding: 3.2rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 1rem;
+  }
+}

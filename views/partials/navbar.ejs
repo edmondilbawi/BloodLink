@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg site-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="/" aria-label="My Hospital home">
+      <span class="brand-icon"><i class="bi bi-plus-lg"></i></span>
+      <span>
+        <strong>My Hospital</strong>
+        <small>BloodLink Emergency Network</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar" aria-controls="siteNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="siteNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <% const links = [
+          { href: '/', label: 'Home' },
+          { href: '/doctors', label: 'Find a Doctor' },
+          { href: '/services', label: 'Services' },
+          { href: '/donor/register', label: 'Donate Blood' },
+          { href: '/contact', label: 'Contact' }
+        ]; %>
+        <% links.forEach((link) => { %>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath === link.href || (link.href !== '/' && currentPath && currentPath.startsWith(link.href)) ? 'active' : '' %>" href="<%= link.href %>"><%= link.label %></a>
+          </li>
+        <% }) %>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-sm btn-outline-primary nav-action" href="/login"><i class="bi bi-person-circle"></i><span>Sign in</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-sm btn-danger nav-action" href="/admin"><i class="bi bi-shield-lock"></i><span>Admin</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

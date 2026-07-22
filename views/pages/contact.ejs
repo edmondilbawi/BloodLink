@@ -1,0 +1,55 @@
+<%- include('../layouts/base-start', { title, currentPath }) %>
+<section class="section-band">
+  <div class="container">
+    <% if (adminOnlyMessage) { %>
+      <div class="alert alert-info">
+        Urgent blood requests are created only by hospital admins. Donors receive broadcasts and call or visit the hospital independently.
+      </div>
+    <% } %>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-5">
+        <p class="section-kicker">Contact</p>
+        <h1 class="section-title display-6 mb-3">Reach My Hospital</h1>
+        <p class="section-copy">For doctor questions, services, emergency care, and donor response, call the hospital directly.</p>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-telephone"></i></div>
+              <h2 class="h5 fw-bold">Emergency</h2>
+              <p class="text-secondary"><%= hospital.emergencyPhone %></p>
+              <a class="btn btn-danger w-100" href="tel:<%= hospital.emergencyPhone.replace(/\s/g, '') %>">Call emergency</a>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-headset"></i></div>
+              <h2 class="h5 fw-bold">Main line</h2>
+              <p class="text-secondary"><%= hospital.phone %></p>
+              <a class="btn btn-outline-primary w-100" href="tel:<%= hospital.phone.replace(/\s/g, '') %>">Call reception</a>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-envelope"></i></div>
+              <h2 class="h5 fw-bold">Email</h2>
+              <p class="text-secondary"><%= hospital.email %></p>
+              <a class="btn btn-outline-primary w-100" href="mailto:<%= hospital.email %>">Email hospital</a>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-geo-alt"></i></div>
+              <h2 class="h5 fw-bold">Address</h2>
+              <p class="text-secondary mb-0"><%= hospital.address %></p>
+              <p class="text-secondary mb-0"><%= hospital.hours %></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../layouts/base-end') %>
