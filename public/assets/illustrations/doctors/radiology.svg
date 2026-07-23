@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Radiology doctor illustration</title>
+  <desc id="desc">An abstract clinician with a stethoscope and diagnostic scan symbol.</desc>
+  <defs><linearGradient id="bg" x1="50" y1="20" x2="750" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#e5f5ff"/><stop offset="1" stop-color="#cfe5f4"/></linearGradient></defs>
+  <rect width="800" height="600" rx="30" fill="url(#bg)"/>
+  <circle cx="105" cy="90" r="155" fill="#087aa1" opacity=".08"/>
+  <circle cx="700" cy="510" r="185" fill="#073b73" opacity=".07"/>
+  <circle cx="400" cy="205" r="116" fill="#fff" opacity=".75"/>
+  <circle cx="400" cy="197" r="69" fill="#99b8ce"/>
+  <path d="M342 321h116v76H342z" fill="#86a5bb"/>
+  <path d="M205 538c19-150 91-222 195-222s176 72 195 222Z" fill="#fff" stroke="#bdd2e0" stroke-width="8"/>
+  <path d="m300 348 100 110 100-110-54-28-46 76-46-76Z" fill="#e8f1f7"/>
+  <path d="M328 353c-32 42-36 100-13 143M472 353c32 42 36 100 13 143" fill="none" stroke="#075b89" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="315" cy="497" r="19" fill="#fff" stroke="#075b89" stroke-width="10"/>
+  <path d="M400 398v139" stroke="#cadbe6" stroke-width="7"/>
+  <circle cx="665" cy="118" r="67" fill="#fff"/>
+  <rect x="627" y="80" width="76" height="76" rx="13" fill="#082d55"/>
+  <circle cx="665" cy="118" r="26" fill="none" stroke="#7be1ec" stroke-width="8"/>
+  <path d="M665 87v62M634 118h62" stroke="#fff" stroke-width="4" opacity=".6"/>
+</svg>

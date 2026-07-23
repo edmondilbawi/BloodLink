@@ -1,3 +1,5 @@
+import { doctorIllustrationFor } from "../utils/visualAssets.js";
+
 export class DoctorModel {
   constructor(entity = {}) {
     this.id = entity.id ?? null;
@@ -14,12 +16,12 @@ export class DoctorModel {
     this.consultation_fee = Number(entity.consultation_fee || 0);
     this.phone = entity.phone;
     this.email = entity.email;
-    this.profile_image =
-      typeof entity.profile_image === "string" &&
-      entity.profile_image.startsWith("/assets/")
-        ? entity.profile_image
-        : "/assets/doctor-placeholder.svg";
     this.service_slug = entity.service_slug;
+    this.profile_image = doctorIllustrationFor({
+      serviceSlug: this.service_slug,
+      specialty: this.specialty,
+      profileImage: entity.profile_image
+    });
   }
 
   static fromEntity(entity) {

@@ -21,11 +21,5 @@
   <% const shouldRenderNav = typeof showNav === "undefined" ? true : showNav; %>
   <% if (shouldRenderNav) { %>
     <%- include('../partials/navbar', { currentPath }) %>
-    <div class="demo-banner" role="note">
-      <div class="container">
-        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-        <span><strong>BloodLink for Ilbawi's Hospital</strong> · Student-built hospital coordination project</span>
-      </div>
-    </div>
   <% } %>
   <main id="main-content" class="flex-grow-1 <%= typeof mainClass !== 'undefined' ? mainClass : 'site-main' %>">

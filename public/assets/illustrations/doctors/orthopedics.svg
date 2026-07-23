@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Orthopedics doctor illustration</title>
+  <desc id="desc">An abstract clinician with a stethoscope and bone-care symbol.</desc>
+  <defs><linearGradient id="bg" x1="50" y1="20" x2="750" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#e4f8f3"/><stop offset="1" stop-color="#d6ebf4"/></linearGradient></defs>
+  <rect width="800" height="600" rx="30" fill="url(#bg)"/>
+  <circle cx="105" cy="90" r="160" fill="#14857f" opacity=".09"/>
+  <circle cx="700" cy="510" r="190" fill="#0b5cab" opacity=".06"/>
+  <circle cx="400" cy="205" r="116" fill="#fff" opacity=".74"/>
+  <circle cx="400" cy="197" r="69" fill="#9dbfc4"/>
+  <path d="M342 321h116v76H342z" fill="#8aadb3"/>
+  <path d="M205 538c19-150 91-222 195-222s176 72 195 222Z" fill="#fff" stroke="#bfd9d6" stroke-width="8"/>
+  <path d="m300 348 100 110 100-110-54-28-46 76-46-76Z" fill="#e9f6f4"/>
+  <path d="M328 353c-32 42-36 100-13 143M472 353c32 42 36 100 13 143" fill="none" stroke="#11766f" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="315" cy="497" r="19" fill="#fff" stroke="#11766f" stroke-width="10"/>
+  <path d="M400 398v139" stroke="#c9dfdc" stroke-width="7"/>
+  <circle cx="665" cy="118" r="67" fill="#fff"/>
+  <g transform="rotate(-35 665 118)">
+    <path d="M634 103c-7-8-20-8-28 0-9 8-9 22-1 30 7 7 17 8 25 4h70c8 4 18 3 25-4 8-8 8-22-1-30-8-8-21-8-28 0-5-4-12-6-20-6h-22c-8 0-15 2-20 6Z" fill="#0b5cab"/>
+    <circle cx="620" cy="118" r="7" fill="#fff"/><circle cx="710" cy="118" r="7" fill="#fff"/>
+  </g>
+</svg>

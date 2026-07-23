@@ -359,18 +359,37 @@ test("BloodLink branding stays honest and imagery remains local", () => {
 
   assert.doesNotMatch(source, /My Hospital|myhospital/i);
   assert.doesNotMatch(source, /unsplash\.com|randomuser\.me|fonts\.googleapis\.com/i);
-  assert.match(source, /Student-built hospital coordination project/i);
-  assert.match(source, /Not an emergency medical service/i);
+  assert.doesNotMatch(source, /Student-built hospital coordination project/i);
+  assert.match(source, /BloodLink is a student-built project and is not an emergency medical service/i);
+  assert.match(source, /\/favicon\.svg/i);
+  assert.doesNotMatch(source, /brand-icon"><i class="bi bi-plus-lg/i);
   for (const asset of [
-    "doctor-placeholder.svg",
-    "clinical-service.svg",
-    "hospital-showcase.svg"
+    "illustrations/hospital-coordination.svg",
+    "illustrations/services/cardiology.svg",
+    "illustrations/services/neurology.svg",
+    "illustrations/services/orthopedics.svg",
+    "illustrations/services/radiology.svg",
+    "illustrations/services/oncology.svg",
+    "illustrations/services/emergency.svg",
+    "illustrations/services/pediatrics.svg",
+    "illustrations/services/general.svg",
+    "illustrations/doctors/cardiology.svg",
+    "illustrations/doctors/neurology.svg",
+    "illustrations/doctors/orthopedics.svg",
+    "illustrations/doctors/radiology.svg",
+    "illustrations/doctors/oncology.svg",
+    "illustrations/doctors/pediatrics.svg",
+    "illustrations/doctors/general.svg"
   ]) {
+    const assetPath = path.resolve("public", "assets", asset);
     assert.equal(
-      fs.existsSync(path.resolve("public", "assets", asset)),
+      fs.existsSync(assetPath),
       true,
       asset
     );
+    if (asset.includes("/services/") || asset.includes("/doctors/")) {
+      assert.doesNotMatch(fs.readFileSync(assetPath, "utf8"), /<text\b/i, asset);
+    }
   }
 });
 

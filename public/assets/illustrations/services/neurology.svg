@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Neurology service illustration</title>
+  <desc id="desc">An abstract brain with connected neural pathways.</desc>
+  <defs>
+    <linearGradient id="bg" x1="90" y1="30" x2="925" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302d78"/>
+      <stop offset="1" stop-color="#0b7fa1"/>
+    </linearGradient>
+    <linearGradient id="brain" x1="360" y1="150" x2="640" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#766ee8"/>
+      <stop offset="1" stop-color="#0b5cab"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <path d="M0 480c170-115 274-90 402-6 147 96 287 66 598-115v266H0Z" fill="#54d0db" opacity=".1"/>
+  <rect x="146" y="92" width="708" height="441" rx="42" fill="#f8fbff"/>
+  <path d="M494 164c-57-46-142-9-137 61-55 10-65 88-19 117-18 57 45 109 99 78 19 37 57 46 63 11V180c0-8-2-12-6-16Zm12 0c57-46 142-9 137 61 55 10 65 88 19 117 18 57-45 109-99 78-19 37-57 46-63 11V180c0-8 2-12 6-16Z" fill="url(#brain)"/>
+  <g fill="none" stroke="#d8e8ff" stroke-width="10" stroke-linecap="round">
+    <path d="M391 224c55 11 64 48 109 69M370 332c67-14 83 24 130 54M609 224c-55 11-64 48-109 69M630 332c-67-14-83 24-130 54"/>
+  </g>
+  <g fill="#ed3346">
+    <circle cx="391" cy="224" r="13"/><circle cx="370" cy="332" r="13"/>
+    <circle cx="609" cy="224" r="13"/><circle cx="630" cy="332" r="13"/>
+    <circle cx="500" cy="293" r="14"/><circle cx="500" cy="386" r="14"/>
+  </g>
+  <g stroke="#8bb7dc" stroke-width="10" stroke-linecap="round">
+    <path d="M245 215h64M245 260h42M691 410h64M713 365h42"/>
+  </g>
+</svg>

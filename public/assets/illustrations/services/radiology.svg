@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Radiology service illustration</title>
+  <desc id="desc">A medical imaging panel with scan rings and a diagnostic frame.</desc>
+  <defs>
+    <linearGradient id="bg" x1="90" y1="40" x2="910" y2="585" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071f46"/>
+      <stop offset="1" stop-color="#087aa1"/>
+    </linearGradient>
+    <radialGradient id="scan" cx="50%" cy="45%" r="58%">
+      <stop stop-color="#d9fbff"/>
+      <stop offset=".5" stop-color="#79d8e8"/>
+      <stop offset="1" stop-color="#0b5cab"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <path d="M0 510c217-110 358-80 501 8 145 88 289 69 499-53v160H0Z" fill="#7de7ef" opacity=".1"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="#f8fcff"/>
+  <rect x="274" y="151" width="452" height="324" rx="30" fill="#0a294d"/>
+  <circle cx="500" cy="313" r="121" fill="url(#scan)"/>
+  <circle cx="500" cy="313" r="84" fill="none" stroke="#fff" stroke-width="9" opacity=".75"/>
+  <circle cx="500" cy="313" r="43" fill="#073b73" opacity=".66"/>
+  <path d="M500 180v266M367 313h266" stroke="#fff" stroke-width="5" opacity=".45"/>
+  <path d="M236 171v72M236 383v72M764 171v72M764 383v72" stroke="#ed3346" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="764" cy="313" r="13" fill="#ed3346"/>
+</svg>

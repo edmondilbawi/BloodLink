@@ -75,22 +75,6 @@ a:focus {
   backdrop-filter: blur(16px);
 }
 
-.demo-banner {
-  background: #eef6ff;
-  border-bottom: 1px solid #cfe2f5;
-  color: #24496e;
-  font-size: 0.84rem;
-  padding: 0.55rem 0;
-}
-
-.demo-banner .container {
-  align-items: center;
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  text-align: center;
-}
-
 .brand-mark {
   align-items: center;
   color: var(--hospital-ink);
@@ -118,14 +102,19 @@ a:focus {
 
 .brand-icon {
   align-items: center;
-  background: linear-gradient(135deg, var(--hospital-blue), var(--hospital-cyan));
-  border-radius: 8px;
   color: #fff;
   display: inline-flex;
   flex: 0 0 42px;
   height: 42px;
   justify-content: center;
+  overflow: hidden;
   width: 42px;
+}
+
+.brand-icon img {
+  display: block;
+  height: 100%;
+  width: 100%;
 }
 
 .navbar .nav-link {
@@ -266,8 +255,7 @@ a:focus {
 }
 
 .hero-brand .brand-icon {
-  background: #fff;
-  color: var(--hospital-red);
+  filter: drop-shadow(0 8px 18px rgba(5, 25, 52, 0.24));
 }
 
 .hero h1 {
@@ -376,9 +364,14 @@ a:focus {
 .service-card img,
 .service-hero-image {
   aspect-ratio: 16 / 10;
+  background: #eef6ff;
   display: block;
   object-fit: cover;
   width: 100%;
+}
+
+.service-card img {
+  border-bottom: 1px solid var(--hospital-line);
 }
 
 .service-card-body {
@@ -417,6 +410,8 @@ a:focus {
 
 .doctor-image {
   aspect-ratio: 4 / 3;
+  background: #eef6ff;
+  border-bottom: 1px solid var(--hospital-line);
   object-fit: cover;
   width: 100%;
 }
@@ -485,6 +480,18 @@ a:focus {
 
 .auth-card__inner {
   padding: 0;
+}
+
+.auth-brand-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.auth-brand-icon img {
+  filter: drop-shadow(0 10px 18px rgba(14, 49, 88, 0.16));
+  height: 58px;
+  width: 58px;
 }
 
 .required-star {
@@ -610,10 +617,6 @@ a:focus {
   color: #fff;
 }
 
-.footer-brand .brand-icon {
-  background: var(--hospital-red);
-}
-
 .footer-copy {
   color: #b9c7d6;
   max-width: 460px;
@@ -692,10 +695,6 @@ a:focus {
     align-items: flex-start;
     min-height: auto;
     padding: 2.5rem 0;
-  }
-
-  .demo-banner {
-    font-size: 0.76rem;
   }
 
   .dashboard-panel {

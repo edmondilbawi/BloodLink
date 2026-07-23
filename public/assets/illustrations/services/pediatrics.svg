@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Pediatrics service illustration</title>
+  <desc id="desc">A caring heart, child health symbol, and playful clinical accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="930" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b6da8"/>
+      <stop offset="1" stop-color="#14a39a"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="420" y1="220" x2="580" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff6c7b"/>
+      <stop offset="1" stop-color="#c1121f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <circle cx="115" cy="125" r="180" fill="#7ce8e4" opacity=".13"/>
+  <circle cx="895" cy="510" r="200" fill="#fff" opacity=".07"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="#f8fffe"/>
+  <path d="M500 430c-27-24-132-93-132-170 0-46 33-79 76-79 28 0 48 15 56 36 8-21 28-36 56-36 43 0 76 33 76 79 0 77-105 146-132 170Z" fill="url(#heart)"/>
+  <path d="M500 244v109M446 299h108" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <g fill="#f7c948">
+    <path d="m280 189 13 27 30 4-22 21 5 30-26-14-27 14 6-30-22-21 30-4Z"/>
+    <path d="m725 340 11 23 26 4-19 18 4 26-22-12-23 12 5-26-19-18 26-4Z"/>
+  </g>
+  <path d="M273 408c47-34 94-38 145-16M727 197c-47-34-94-38-145-16" fill="none" stroke="#0b5cab" stroke-width="14" stroke-linecap="round"/>
+</svg>

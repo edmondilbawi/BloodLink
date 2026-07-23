@@ -4,7 +4,7 @@
   <div class="container">
     <div class="hero-content">
       <div class="hero-brand">
-        <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
+        <span class="brand-icon"><img src="/favicon.svg" alt="" aria-hidden="true" /></span>
         <span class="fw-bold">BloodLink for Ilbawi's Hospital</span>
       </div>
       <h1>Hospital blood requests connected to eligible donors.</h1>
@@ -81,7 +81,7 @@
       <% services.forEach((service) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="service-card h-100">
-            <img src="<%= service.image %>" alt="<%= service.name %> service" loading="lazy" />
+            <img src="<%= service.image %>" alt="<%= service.name %> service illustration" loading="lazy" />
             <div class="service-card-body">
               <div class="icon-badge mb-3"><i class="bi bi-activity" aria-hidden="true"></i></div>
               <h3 class="h5 fw-bold"><%= service.name %></h3>
@@ -159,7 +159,7 @@
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Profile illustration for <%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="<%= doc.specialty %> doctor illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <h3 class="doctor-name"><%= doc.name %></h3>
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>

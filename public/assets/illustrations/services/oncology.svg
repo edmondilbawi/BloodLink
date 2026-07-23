@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Oncology service illustration</title>
+  <desc id="desc">A coordinated cell network protected by a clinical care shield.</desc>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="930" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b246f"/>
+      <stop offset="1" stop-color="#a42a61"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="420" y1="165" x2="580" y2="452" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e6edff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <circle cx="86" cy="520" r="190" fill="#fff" opacity=".06"/>
+  <circle cx="915" cy="112" r="180" fill="#ff9ab8" opacity=".1"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="#fffafd"/>
+  <g stroke="#c38ac4" stroke-width="9">
+    <path d="M295 249 395 302M310 395l85-57M705 249l-100 53M690 395l-85-57"/>
+  </g>
+  <g fill="#ed6c8f" stroke="#fff" stroke-width="8">
+    <circle cx="285" cy="244" r="44"/><circle cx="302" cy="403" r="35"/>
+    <circle cx="715" cy="244" r="44"/><circle cx="698" cy="403" r="35"/>
+  </g>
+  <path d="M500 145c47 35 95 47 137 51v93c0 83-53 138-137 181-84-43-137-98-137-181v-93c42-4 90-16 137-51Z" fill="url(#shield)" stroke="#6c4e9b" stroke-width="10"/>
+  <path d="M500 250c-28-35-86-12-82 35 4 47 55 78 82 99 27-21 78-52 82-99 4-47-54-70-82-35Z" fill="#c1121f"/>
+  <circle cx="285" cy="244" r="11" fill="#fff"/><circle cx="715" cy="244" r="11" fill="#fff"/>
+</svg>

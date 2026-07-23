@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Cardiology service illustration</title>
+  <desc id="desc">A heart and electrocardiogram line in a clean clinical panel.</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="920" y2="585" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#073b73"/>
+      <stop offset="1" stop-color="#0c8aa6"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="410" y1="205" x2="585" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ed3346"/>
+      <stop offset="1" stop-color="#a90f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <circle cx="865" cy="112" r="178" fill="#fff" opacity=".07"/>
+  <circle cx="112" cy="560" r="210" fill="#31bfd1" opacity=".12"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="#fff" opacity=".97"/>
+  <path d="M500 432c-27-28-144-113-144-196 0-54 37-91 87-91 31 0 52 17 57 41 6-24 27-41 58-41 50 0 86 37 86 91 0 83-116 168-144 196Z" fill="url(#heart)"/>
+  <path d="M245 322h118l32-73 54 150 54-178 48 101h204" fill="none" stroke="#0b5cab" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="245" cy="322" r="13" fill="#0b5cab"/>
+  <circle cx="755" cy="322" r="13" fill="#0b5cab"/>
+</svg>

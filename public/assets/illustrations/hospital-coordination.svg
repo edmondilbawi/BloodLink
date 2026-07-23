@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">BloodLink hospital coordination illustration</title>
+  <desc id="desc">A hospital, blood drop, inventory panel, and connected donor network.</desc>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="40" x2="1130" y2="710" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edf7ff"/>
+      <stop offset="1" stop-color="#dff4f3"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="210" y1="115" x2="990" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#f5fbff"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="442" y1="218" x2="558" y2="431" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ed3346"/>
+      <stop offset="1" stop-color="#a90f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" rx="40" fill="url(#bg)"/>
+  <circle cx="1035" cy="105" r="245" fill="#0c8aa6" opacity=".08"/>
+  <circle cx="105" cy="665" r="260" fill="#0b5cab" opacity=".07"/>
+  <rect x="135" y="86" width="930" height="578" rx="44" fill="url(#panel)" stroke="#c9dce9" stroke-width="8"/>
+  <rect x="190" y="143" width="380" height="444" rx="34" fill="#073b73"/>
+  <path d="M380 228c-29 51-101 134-101 208a101 101 0 0 0 202 0c0-74-72-157-101-208Z" fill="url(#drop)"/>
+  <g fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round">
+    <circle cx="342" cy="432" r="28"/>
+    <circle cx="427" cy="364" r="28"/>
+    <path d="m365 414 40-32"/>
+  </g>
+  <rect x="625" y="143" width="385" height="215" rx="30" fill="#eef6ff" stroke="#d3e4ef" stroke-width="6"/>
+  <path d="M682 303v-94h82v-43h108v43h82v94" fill="#fff" stroke="#0b5cab" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M818 183v74M781 220h74" stroke="#c1121f" stroke-width="19" stroke-linecap="round"/>
+  <rect x="652" y="411" width="102" height="125" rx="24" fill="#e5f7ef" stroke="#9dd8bd" stroke-width="5"/>
+  <rect x="778" y="411" width="102" height="125" rx="24" fill="#fff4d9" stroke="#e8cc82" stroke-width="5"/>
+  <rect x="904" y="411" width="78" height="125" rx="24" fill="#ffeaec" stroke="#eba3aa" stroke-width="5"/>
+  <g fill="#073b73" font-family="system-ui, sans-serif" font-size="34" font-weight="800" text-anchor="middle">
+    <text x="703" y="480">O+</text>
+    <text x="829" y="480">A−</text>
+    <text x="943" y="480">AB−</text>
+  </g>
+  <g fill="none" stroke="#0c8aa6" stroke-width="8">
+    <path d="M575 500c35 0 47-25 77-25M575 410c89 0 111-131 166-131"/>
+  </g>
+  <circle cx="575" cy="500" r="12" fill="#c1121f"/>
+  <circle cx="575" cy="410" r="12" fill="#c1121f"/>
+</svg>

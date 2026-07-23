@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Pediatrics doctor illustration</title>
+  <desc id="desc">An abstract clinician with a stethoscope and child-care heart symbol.</desc>
+  <defs><linearGradient id="bg" x1="55" y1="20" x2="750" y2="575" gradientUnits="userSpaceOnUse"><stop stop-color="#e3fbf7"/><stop offset="1" stop-color="#d7efff"/></linearGradient></defs>
+  <rect width="800" height="600" rx="30" fill="url(#bg)"/>
+  <circle cx="690" cy="500" r="190" fill="#14a39a" opacity=".08"/>
+  <g fill="#f3c13a" opacity=".75"><path d="m105 67 12 25 28 4-20 20 5 27-25-13-25 13 5-27-20-20 28-4Z"/><path d="m690 260 9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3Z"/></g>
+  <circle cx="400" cy="205" r="116" fill="#fff" opacity=".74"/>
+  <circle cx="400" cy="197" r="69" fill="#9fc6ca"/>
+  <path d="M342 321h116v76H342z" fill="#8db6ba"/>
+  <path d="M205 538c19-150 91-222 195-222s176 72 195 222Z" fill="#fff" stroke="#bfdedc" stroke-width="8"/>
+  <path d="m300 348 100 110 100-110-54-28-46 76-46-76Z" fill="#eaf9f7"/>
+  <path d="M328 353c-32 42-36 100-13 143M472 353c32 42 36 100 13 143" fill="none" stroke="#0b8d8c" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="315" cy="497" r="19" fill="#fff" stroke="#0b8d8c" stroke-width="10"/>
+  <path d="M400 398v139" stroke="#cae4e2" stroke-width="7"/>
+  <circle cx="665" cy="118" r="67" fill="#fff"/>
+  <path d="M665 148c-13-12-49-39-49-68 0-19 13-32 30-32 11 0 17 6 19 15 3-9 9-15 20-15 17 0 30 13 30 32 0 29-36 56-50 68Z" fill="#ed5265"/>
+  <path d="M665 78v42M644 99h42" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+</svg>

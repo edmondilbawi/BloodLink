@@ -157,7 +157,8 @@ Normal operation requires PostgreSQL. A failed write is surfaced to the user and
 Curated, explicitly fictional hospital content is included as starter data and
 is merged with PostgreSQL-backed doctors, services, and inventory.
 Administrator changes are stored in PostgreSQL. Doctor, service, and hospital
-artwork uses repository-owned SVG placeholders under `public/assets/`.
+artwork uses lightweight repository-owned SVG illustrations under
+`public/assets/illustrations/`.
 
 ## External dependencies in the browser
 

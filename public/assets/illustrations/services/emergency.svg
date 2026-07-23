@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Emergency service illustration</title>
+  <desc id="desc">An emergency medical cross with an urgent pulse line.</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="25" x2="930" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7f0d18"/>
+      <stop offset="1" stop-color="#d32738"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="160" y1="100" x2="835" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff3f4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <path d="M0 470c192-91 305-65 441 25 168 111 329 92 559-56v186H0Z" fill="#081f40" opacity=".17"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="url(#panel)"/>
+  <rect x="410" y="154" width="180" height="316" rx="34" fill="#c1121f"/>
+  <rect x="342" y="222" width="316" height="180" rx="34" fill="#c1121f"/>
+  <path d="M236 338h129l33-72 54 147 56-184 50 109h206" fill="none" stroke="#073b73" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="236" cy="338" r="13" fill="#073b73"/>
+  <circle cx="764" cy="338" r="13" fill="#073b73"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">Hospital service illustration</title>
+  <desc id="desc">A clinical shield, care cross, and connected service nodes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="30" x2="920" y2="595" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#073b73"/>
+      <stop offset="1" stop-color="#0c8aa6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" rx="36" fill="url(#bg)"/>
+  <circle cx="870" cy="100" r="175" fill="#fff" opacity=".07"/>
+  <circle cx="115" cy="535" r="205" fill="#4dd4dd" opacity=".12"/>
+  <rect x="145" y="92" width="710" height="441" rx="42" fill="#f8fcff"/>
+  <g stroke="#8ab8d5" stroke-width="10">
+    <path d="M322 241 429 291M322 384l107-51M678 241l-107 50M678 384l-107-51"/>
+  </g>
+  <g fill="#0c8aa6" stroke="#fff" stroke-width="8">
+    <circle cx="306" cy="233" r="34"/><circle cx="306" cy="392" r="34"/>
+    <circle cx="694" cy="233" r="34"/><circle cx="694" cy="392" r="34"/>
+  </g>
+  <path d="M500 143c50 37 101 50 145 54v92c0 87-56 143-145 188-89-45-145-101-145-188v-92c44-4 95-17 145-54Z" fill="#fff" stroke="#0b5cab" stroke-width="11"/>
+  <path d="M500 229v145M428 301h144" stroke="#c1121f" stroke-width="28" stroke-linecap="round"/>
+</svg>
