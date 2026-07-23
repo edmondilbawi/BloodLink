@@ -5,7 +5,7 @@
     <div class="hero-content">
       <div class="hero-brand">
         <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
-        <span class="fw-bold">BloodLink</span>
+        <span class="fw-bold">BloodLink for Ilbawi's Hospital</span>
       </div>
       <h1>Modern hospital workflows with donor matching.</h1>
       <p>
@@ -52,7 +52,7 @@
           BloodLink brings sample doctor discovery, department information, contact pathways, and blood donor outreach preparation into one responsive academic project.
         </p>
         <p class="section-copy mb-0">
-          Patients browse hospital information and call manually. Administrators can prepare outreach drafts; this application does not send them.
+          Patients browse hospital information. Administrators can prepare outreach drafts; this application does not send them.
         </p>
       </div>
     </div>
@@ -176,11 +176,11 @@
   <div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
     <div>
       <strong>This is a showcase, not an emergency service.</strong>
-      <span class="ms-lg-2">The contact details below are fictional sample data.</span>
+      <span class="ms-lg-2">For project questions, contact Edmond Ilbawi.</span>
     </div>
     <div class="d-flex flex-column flex-sm-row gap-2">
-      <a class="btn btn-light" href="tel:<%= hospital.emergencyPhone.replace(/\s/g, '') %>"><i class="bi bi-telephone me-2" aria-hidden="true"></i>Sample: <%= hospital.emergencyPhone %></a>
-      <a class="btn btn-outline-light" href="/contact">Contact information</a>
+      <a class="btn btn-light" href="mailto:<%= hospital.email %>"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Contact Edmond Ilbawi</a>
+      <a class="btn btn-outline-light" href="/contact">Project details</a>
     </div>
   </div>
 </section>

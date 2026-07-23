@@ -8,11 +8,11 @@
         <p class="section-copy mb-0">Browse fictional doctor profiles. This is display-only and does not book appointments.</p>
       </div>
       <div class="col-12 col-lg-5 text-lg-end">
-        <a class="btn btn-danger" href="/contact"><i class="bi bi-telephone me-2"></i>Call hospital</a>
+        <a class="btn btn-danger" href="/contact"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Project contact</a>
       </div>
     </div>
 
-    <div class="demo-notice mb-4" role="note">Names, contact details, schedules, availability, and fees are sample data for this academic showcase.</div>
+    <div class="demo-notice mb-4" role="note">Names, schedules, availability, and fees are sample data for the Ilbawi's Hospital academic showcase.</div>
     <form class="filter-panel mb-4" method="get" action="/doctors">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-md-6 col-xl-3">
@@ -90,10 +90,7 @@
               <% if (doc.consultation_fee) { %>
                 <p class="doctor-fee mb-3">$<%= doc.consultation_fee %> consultation fee</p>
               <% } %>
-              <div class="d-flex gap-2">
-                <a href="tel:<%= doc.phone %>" class="btn btn-outline-primary flex-fill"><i class="bi bi-telephone me-2"></i>Call</a>
-                <a href="mailto:<%= doc.email %>" class="btn btn-outline-secondary flex-fill"><i class="bi bi-envelope me-2"></i>Email</a>
-              </div>
+              <a href="/contact" class="btn btn-outline-primary w-100"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Showcase contact</a>
             </div>
           </article>
         </div>

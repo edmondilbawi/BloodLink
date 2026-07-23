@@ -16,6 +16,7 @@ import { authRoutes } from "./routes/AuthRoutes.js";
 import { webRoutes } from "./routes/WebRoutes.js";
 import { HttpError } from "./errors/HttpError.js";
 import { attachSession, issueCsrfToken } from "./middleware/security.js";
+import { HOSPITAL } from "./data/hospitalData.js";
 
 dotenv.config({ quiet: true });
 export const app = express();
@@ -35,6 +36,10 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(attachSession);
 app.use(issueCsrfToken);
+app.use((req, res, next) => {
+  res.locals.hospital = HOSPITAL;
+  next();
+});
 
 /**
  * @fileoverview

@@ -1,6 +1,22 @@
 # BloodLink Web
 
-BloodLink is a hospital blood donation and request management platform built with Express, EJS, Bootstrap, and PostgreSQL. It combines public hospital information with role-protected patient, donor, and administrator experiences.
+BloodLink is a hospital blood donation and request management platform built
+with Express, EJS, Bootstrap, and PostgreSQL. It combines sample information for
+**Ilbawi's Hospital** with role-protected patient, donor, and administrator
+experiences.
+
+## Demo identity and project contact
+
+- Product/platform: **BloodLink**
+- Demo hospital: **Ilbawi's Hospital**
+- Project contact: **Edmond Ilbawi**
+- Email: [edmondilbawi@gmail.com](mailto:edmondilbawi@gmail.com)
+- LinkedIn: [www.linkedin.com/in/edmond-ilbawi-ba2788300](https://www.linkedin.com/in/edmond-ilbawi-ba2788300)
+- GitHub: [github.com/edmondilbawi](https://github.com/edmondilbawi)
+- Location: **Lebanon**
+
+Ilbawi's Hospital is the demo hospital identity used by this academic showcase.
+No telephone number is published as a hospital or project contact.
 
 ## Features
 
@@ -159,9 +175,9 @@ the current showcase.
 - Notification records prepare email and WhatsApp-ready content but do not call an external delivery provider.
 - Donations and donor pledges currently have protected administrator APIs but no complete browser workflow.
 - The `patients` table is reserved for future medical-record integration; current patient pages use the account role and do not implement a clinical record system.
-- The supplied hospital, doctor, service, inventory, telephone, and email
-  details are fictional demonstration content and must not be represented as a
-  real medical institution.
+- Ilbawi's Hospital is a demo identity; its doctors, services, inventory,
+  requests, and schedules are demonstration content and must not be represented
+  as a real operating medical institution.
 - This is an academic/demo application, not a production medical system; it does not provide clinical decision support or regulatory compliance guarantees.
 
 ## Security notes

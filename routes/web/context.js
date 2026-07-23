@@ -229,6 +229,8 @@ export const listRequests = async () => {
     const databaseRequests = await bloodRequestsRepository.findAll();
     return databaseRequests.map((request) => ({
       ...request,
+      hospital_name: HOSPITAL.name,
+      hospital_address: HOSPITAL.address,
       blood_group: `${request.needed_blood_type}${request.needed_rhesus}`
     }));
   } catch (error) {

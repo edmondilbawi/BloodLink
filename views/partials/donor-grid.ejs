@@ -27,8 +27,8 @@
                 </span>
               </div>
               <p class="text-secondary small mb-2">Role: <%= donor.role %></p>
-              <p class="text-secondary small mb-2">Phone: <%= donor.phone %></p>
-              <p class="text-secondary small mb-2">Address: <%= donor.home_address %></p>
+              <p class="text-secondary small mb-2">Phone: <%= donor.phone || 'Not provided' %></p>
+              <p class="text-secondary small mb-2">Address: <%= donor.home_address || 'Lebanon' %></p>
               <span class="badge <%= donor.availabilityBadge %>"><%= donor.availability_status %></span>
             </div>
           </article>

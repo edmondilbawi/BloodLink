@@ -6,7 +6,7 @@
           <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
           <span>
             <strong>BloodLink</strong>
-            <small>Academic hospital showcase</small>
+            <small>For Ilbawi's Hospital</small>
           </span>
         </div>
         <p class="footer-copy mb-0">
@@ -14,7 +14,7 @@
         </p>
       </div>
       <div class="col-6 col-lg-2">
-        <h2 class="footer-heading">Hospital</h2>
+        <h2 class="footer-heading">Ilbawi's Hospital</h2>
         <a href="/about">About</a>
         <a href="/doctors">Doctors</a>
         <a href="/services">Services</a>
@@ -26,10 +26,12 @@
         <a href="/admin">Hospital admin</a>
       </div>
       <div class="col-12 col-lg-3">
-        <h2 class="footer-heading">Contact</h2>
-        <p class="mb-1">Sample emergency: <a href="tel:+15550100911">+1 555 010 0911</a></p>
-        <p class="mb-1">Sample main line: <a href="tel:+15550100200">+1 555 010 0200</a></p>
-        <p class="mb-0"><a href="mailto:portal@bloodlink.example">portal@bloodlink.example</a></p>
+        <h2 class="footer-heading">Project contact</h2>
+        <p class="mb-1"><strong>Edmond Ilbawi</strong></p>
+        <a href="mailto:<%= hospital.email %>"><%= hospital.email %></a>
+        <a href="<%= hospital.linkedin %>" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="<%= hospital.github %>" target="_blank" rel="noreferrer">GitHub</a>
+        <p class="mb-0"><%= hospital.location %></p>
       </div>
     </div>
     <div class="footer-bottom">

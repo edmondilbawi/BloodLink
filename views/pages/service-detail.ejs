@@ -7,7 +7,7 @@
         <h1 class="section-title display-6 mb-3"><%= service.name %></h1>
         <p class="section-copy"><%= service.description %></p>
         <div class="demo-notice mb-3" role="note">This service, its clinical details, and every listed profile are fictional sample content.</div>
-        <a class="btn btn-danger" href="/contact"><i class="bi bi-telephone me-2"></i>Call hospital</a>
+        <a class="btn btn-danger" href="/contact"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Project contact</a>
       </div>
       <div class="col-12 col-lg-6">
         <img class="service-hero-image rounded" src="<%= service.image %>" alt="Sample illustration for <%= service.name %>" loading="lazy" />
@@ -68,7 +68,7 @@
               <h3 class="doctor-name"><%= doc.name %></h3>
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>
               <p class="doctor-details"><%= doc.working_hours %> · <%= doc.days_available.join(', ') %></p>
-              <a class="btn btn-outline-primary w-100" href="tel:<%= doc.phone %>"><i class="bi bi-telephone me-2"></i>Call</a>
+              <a class="btn btn-outline-primary w-100" href="/contact"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Showcase contact</a>
             </div>
           </article>
         </div>

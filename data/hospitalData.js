@@ -1,13 +1,14 @@
 import { isBloodCompatible } from "../services/utils/bloodMatching.js";
 
 export const HOSPITAL = {
-  name: "BloodLink Sample Hospital",
-  tagline: "Academic hospital and donor-workflow showcase.",
-  phone: "+1 555 010 0200",
-  emergencyPhone: "+1 555 010 0911",
-  email: "portal@bloodlink.example",
-  address: "100 Demo Avenue, Sample Medical District",
-  hours: "Sample hours: Mon-Sat, 08:00-18:00"
+  name: "Ilbawi's Hospital",
+  tagline: "BloodLink academic hospital workflow showcase.",
+  contactName: "Edmond Ilbawi",
+  email: "edmondilbawi@gmail.com",
+  linkedin: "https://www.linkedin.com/in/edmond-ilbawi-ba2788300",
+  github: "https://github.com/edmondilbawi",
+  location: "Lebanon",
+  address: "Lebanon"
 };
 
 export const BLOOD_GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
@@ -24,8 +25,6 @@ const doctors = [
     days_available: ["Mon", "Tue", "Thu", "Fri"],
     bio: "Consultant cardiologist focused on preventive cardiology, heart failure, and post-ICU cardiac recovery.",
     consultation_fee: 145,
-    phone: "+15550148201",
-    email: "maya.haddad@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "cardiology"
   },
@@ -40,8 +39,6 @@ const doctors = [
     days_available: ["Sun", "Mon", "Wed", "Thu"],
     bio: "Neurologist specializing in stroke care, epilepsy, migraine clinics, and neurodiagnostic planning.",
     consultation_fee: 160,
-    phone: "+15550148202",
-    email: "daniel.brooks@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "neurology"
   },
@@ -56,8 +53,6 @@ const doctors = [
     days_available: ["Mon", "Tue", "Wed", "Sat"],
     bio: "Pediatrician providing newborn care, childhood immunization, and acute pediatric assessment.",
     consultation_fee: 95,
-    phone: "+15550148203",
-    email: "leila.mansour@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "pediatrics"
   },
@@ -72,8 +67,6 @@ const doctors = [
     days_available: ["Tue", "Wed", "Fri"],
     bio: "Orthopedic surgeon for sports injuries, trauma stabilization, joint pain, and post-fracture recovery.",
     consultation_fee: 155,
-    phone: "+15550148204",
-    email: "omar.khalil@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "orthopedics"
   },
@@ -88,8 +81,6 @@ const doctors = [
     days_available: ["Mon", "Wed", "Thu"],
     bio: "Medical oncologist coordinating diagnosis, chemotherapy plans, and multidisciplinary tumor boards.",
     consultation_fee: 175,
-    phone: "+15550148205",
-    email: "sofia.alvarez@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "oncology"
   },
@@ -104,8 +95,6 @@ const doctors = [
     days_available: ["Sun", "Mon", "Tue", "Thu", "Fri"],
     bio: "Diagnostic radiologist overseeing MRI, CT, ultrasound, and emergency imaging protocols.",
     consultation_fee: 120,
-    phone: "+15550148206",
-    email: "karim.nassar@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "radiology"
   }
@@ -202,10 +191,10 @@ export const demoDonors = [
   {
     userId: 101,
     full_name: "Nadine Salem",
-    email: "nadine.salem@example.com",
-    phone: "+15550149001",
+    email: null,
+    phone: null,
     role: "donor",
-    home_address: "North District",
+    home_address: "Lebanon",
     blood_type: "O",
     rhesus: "-",
     availability_status: "Available",
@@ -213,15 +202,15 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-01-20",
-    location: "North District"
+    location: "Lebanon"
   },
   {
     userId: 102,
     full_name: "Adam Pierce",
-    email: "adam.pierce@example.com",
-    phone: "+15550149002",
+    email: null,
+    phone: null,
     role: "donor",
-    home_address: "Central City",
+    home_address: "Lebanon",
     blood_type: "A",
     rhesus: "+",
     availability_status: "Available",
@@ -229,15 +218,15 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-02-02",
-    location: "Central City"
+    location: "Lebanon"
   },
   {
     userId: 103,
     full_name: "Rana Youssef",
-    email: "rana.youssef@example.com",
-    phone: "+15550149003",
+    email: null,
+    phone: null,
     role: "donor",
-    home_address: "West End",
+    home_address: "Lebanon",
     blood_type: "B",
     rhesus: "-",
     availability_status: "Cooldown",
@@ -245,15 +234,15 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-03-25",
-    location: "West End"
+    location: "Lebanon"
   },
   {
     userId: 104,
     full_name: "Michael Chen",
-    email: "michael.chen@example.com",
-    phone: "+15550149004",
+    email: null,
+    phone: null,
     role: "donor",
-    home_address: "East Village",
+    home_address: "Lebanon",
     blood_type: "AB",
     rhesus: "+",
     availability_status: "Available",
@@ -261,7 +250,7 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2025-12-18",
-    location: "East Village"
+    location: "Lebanon"
   }
 ];
 
@@ -375,7 +364,7 @@ export const getNextEligibleDate = (lastDonation) => {
 
 const createNotification = (donor, request) => {
   const cleanPhone = String(donor.phone || "").replace(/[^\d]/g, "");
-  const message = `Urgent ${request.blood_group} blood request at ${HOSPITAL.name}: ${request.units_needed} unit(s). Please call ${HOSPITAL.emergencyPhone} if you can donate.`;
+  const message = `Urgent ${request.blood_group} blood request at ${HOSPITAL.name}: ${request.units_needed} unit(s). Please email ${HOSPITAL.email} if you can donate.`;
   return {
     id: `${Date.now()}-${donor.userId || donor.email}`,
     donorName: donor.full_name,

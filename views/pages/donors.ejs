@@ -40,8 +40,8 @@
               <tr>
                 <td class="fw-bold"><%= donor.full_name %></td>
                 <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
-                <td><%= donor.phone %></td>
-                <td><%= donor.email %></td>
+                <td><%= donor.phone || 'Not provided' %></td>
+                <td><%= donor.email || 'Not provided' %></td>
                 <td><%= donor.location %></td>
                 <td><%= donor.availability_status %></td>
                 <td><%= donor.next_eligible_date %></td>

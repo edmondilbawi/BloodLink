@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { after, before, beforeEach, test } from "node:test";
 import { app, errorHandler } from "../index.js";
-import { findEligibleDonors } from "../data/hospitalData.js";
+import { findEligibleDonors, HOSPITAL } from "../data/hospitalData.js";
 import {
   _resetSecurityStateForTests,
   createSession,
@@ -371,6 +371,38 @@ test("showcase branding and imagery remain local and explicitly fictional", () =
       asset
     );
   }
+});
+
+test("public demo identity uses only the approved project contact", async () => {
+  assert.deepEqual(HOSPITAL, {
+    name: "Ilbawi's Hospital",
+    tagline: "BloodLink academic hospital workflow showcase.",
+    contactName: "Edmond Ilbawi",
+    email: "edmondilbawi@gmail.com",
+    linkedin: "https://www.linkedin.com/in/edmond-ilbawi-ba2788300",
+    github: "https://github.com/edmondilbawi",
+    location: "Lebanon",
+    address: "Lebanon"
+  });
+
+  const publicPages = await Promise.all([
+    fetch(`${baseUrl}/`),
+    fetch(`${baseUrl}/contact`),
+    fetch(`${baseUrl}/doctors`),
+    fetch(`${baseUrl}/services`)
+  ]);
+  for (const response of publicPages) {
+    assert.equal(response.status, 200);
+  }
+
+  const html = (await Promise.all(publicPages.map((response) => response.text()))).join("\n");
+  assert.match(html, /Ilbawi's Hospital/);
+  assert.match(html, /Edmond Ilbawi/);
+  assert.match(html, /edmondilbawi@gmail\.com/);
+  assert.match(html, /www\.linkedin\.com\/in\/edmond-ilbawi-ba2788300/);
+  assert.match(html, /github\.com\/edmondilbawi/);
+  assert.match(html, />Lebanon</);
+  assert.doesNotMatch(html, /href="tel:|portal@bloodlink\.example|\+1 555|100 Demo Avenue/i);
 });
 
 test("web routes are split and obsolete templates are absent", () => {

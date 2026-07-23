@@ -3,48 +3,52 @@
   <div class="container">
     <% if (adminOnlyMessage) { %>
       <div class="alert alert-info" role="status">
-        Hospital admins prepare donor-outreach drafts. External message delivery is not included in this showcase.
+        Ilbawi's Hospital admins prepare donor-outreach drafts. External message delivery is not included in this showcase.
       </div>
     <% } %>
 
     <div class="row g-4 align-items-start">
       <div class="col-12 col-lg-5">
         <p class="section-kicker">Contact</p>
-        <h1 class="section-title display-6 mb-3">BloodLink sample contact details</h1>
-        <p class="section-copy">These fictional details demonstrate phone and email actions. Do not use them for real care or emergencies.</p>
+        <h1 class="section-title display-6 mb-3">Contact the BloodLink showcase</h1>
+        <p class="section-copy mb-3">
+          For this academic showcase, contact <strong><%= hospital.contactName %></strong>.
+          Ilbawi's Hospital is a demo identity and does not provide live medical services.
+        </p>
+        <p class="section-copy mb-0"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i><%= hospital.location %></p>
       </div>
       <div class="col-12 col-lg-7">
         <div class="row g-4">
           <div class="col-12 col-md-6">
             <article class="info-card">
-              <div class="icon-badge mb-3"><i class="bi bi-telephone" aria-hidden="true"></i></div>
-              <h2 class="h5 fw-bold">Sample emergency line</h2>
-              <p class="text-secondary"><%= hospital.emergencyPhone %></p>
-              <a class="btn btn-danger w-100" href="tel:<%= hospital.emergencyPhone.replace(/\s/g, '') %>">Call emergency</a>
-            </article>
-          </div>
-          <div class="col-12 col-md-6">
-            <article class="info-card">
-              <div class="icon-badge mb-3"><i class="bi bi-headset" aria-hidden="true"></i></div>
-              <h2 class="h5 fw-bold">Sample main line</h2>
-              <p class="text-secondary"><%= hospital.phone %></p>
-              <a class="btn btn-outline-primary w-100" href="tel:<%= hospital.phone.replace(/\s/g, '') %>">Call reception</a>
-            </article>
-          </div>
-          <div class="col-12 col-md-6">
-            <article class="info-card">
               <div class="icon-badge mb-3"><i class="bi bi-envelope" aria-hidden="true"></i></div>
-              <h2 class="h5 fw-bold">Sample email</h2>
+              <h2 class="h5 fw-bold">Email</h2>
               <p class="text-secondary"><%= hospital.email %></p>
-              <a class="btn btn-outline-primary w-100" href="mailto:<%= hospital.email %>">Email hospital</a>
+              <a class="btn btn-primary w-100" href="mailto:<%= hospital.email %>">Email Edmond</a>
             </article>
           </div>
           <div class="col-12 col-md-6">
             <article class="info-card">
-              <div class="icon-badge mb-3"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
-              <h2 class="h5 fw-bold">Sample address</h2>
-              <p class="text-secondary mb-0"><%= hospital.address %></p>
-              <p class="text-secondary mb-0"><%= hospital.hours %></p>
+              <div class="icon-badge mb-3"><i class="bi bi-linkedin" aria-hidden="true"></i></div>
+              <h2 class="h5 fw-bold">LinkedIn</h2>
+              <p class="text-secondary">www.linkedin.com/in/edmond-ilbawi-ba2788300</p>
+              <a class="btn btn-outline-primary w-100" href="<%= hospital.linkedin %>" target="_blank" rel="noreferrer">Open LinkedIn</a>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-github" aria-hidden="true"></i></div>
+              <h2 class="h5 fw-bold">GitHub</h2>
+              <p class="text-secondary">github.com/edmondilbawi</p>
+              <a class="btn btn-outline-primary w-100" href="<%= hospital.github %>" target="_blank" rel="noreferrer">Open GitHub</a>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="info-card">
+              <div class="icon-badge mb-3"><i class="bi bi-hospital" aria-hidden="true"></i></div>
+              <h2 class="h5 fw-bold">Demo organization</h2>
+              <p class="text-secondary mb-2"><strong>Ilbawi's Hospital</strong></p>
+              <p class="text-secondary mb-0">Academic demo identity &middot; Sample data only</p>
             </article>
           </div>
         </div>

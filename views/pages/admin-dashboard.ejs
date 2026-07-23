@@ -4,7 +4,7 @@
     <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
       <div>
         <p class="section-kicker">Admin Dashboard</p>
-        <h1 class="section-title display-6 mb-2">BloodLink operations</h1>
+        <h1 class="section-title display-6 mb-2">Ilbawi's Hospital Admin Dashboard</h1>
         <p class="text-secondary mb-0">Admin-only management of sample data and donor-outreach draft preparation.</p>
       </div>
       <form method="post" action="/admin/logout" class="align-self-lg-end">
@@ -151,7 +151,7 @@
                       <small class="text-secondary"><%= donor.location %></small>
                     </td>
                     <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
-                    <td><%= donor.phone %></td>
+                    <td><%= donor.phone || 'Not provided' %></td>
                     <td>
                       <% if (!donor.profile_complete) { %>Incomplete
                       <% } else if (!donor.is_verified) { %>Pending verification
