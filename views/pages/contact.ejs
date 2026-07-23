@@ -3,17 +3,17 @@
   <div class="container">
     <% if (adminOnlyMessage) { %>
       <div class="alert alert-info" role="status">
-        Hospital admins prepare donor-outreach drafts. External message delivery is not included in this showcase.
+        Blood requests and outreach drafts are managed by hospital administrators inside BloodLink.
       </div>
     <% } %>
 
     <div class="row g-4 align-items-start">
       <div class="col-12 col-lg-5">
         <p class="section-kicker">Contact</p>
-        <h1 class="section-title display-6 mb-3">Contact the BloodLink showcase</h1>
+        <h1 class="section-title display-6 mb-3">Contact BloodLink</h1>
         <p class="section-copy mb-3">
-          For this academic showcase, contact <strong><%= hospital.contactName %></strong>.
-          Ilbawi's Hospital is a demo identity and does not provide live medical services.
+          For questions about BloodLink, contact <strong><%= hospital.contactName %></strong>.
+          Ilbawi's Hospital is the project hospital identity used throughout the portal.
         </p>
         <p class="section-copy mb-0"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i><%= hospital.location %></p>
       </div>
@@ -46,9 +46,9 @@
           <div class="col-12 col-md-6">
             <article class="info-card">
               <div class="icon-badge mb-3"><i class="bi bi-hospital" aria-hidden="true"></i></div>
-              <h2 class="h5 fw-bold">Demo organization</h2>
+              <h2 class="h5 fw-bold">Project organization</h2>
               <p class="text-secondary mb-2"><strong>Ilbawi's Hospital</strong></p>
-              <p class="text-secondary mb-0">Academic demo identity &middot; Sample data only</p>
+              <p class="text-secondary mb-0">Student-built hospital coordination project</p>
             </article>
           </div>
         </div>

@@ -40,9 +40,9 @@
               <tr>
                 <td class="fw-bold"><%= donor.full_name %></td>
                 <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
-                <td><%= donor.is_demo ? 'Sample contact hidden' : donor.phone %></td>
-                <td><%= donor.is_demo ? 'Sample contact hidden' : donor.email %></td>
-                <td><%= donor.is_demo ? 'Sample location' : donor.location %></td>
+                <td><%= donor.is_demo ? 'Contact hidden' : donor.phone %></td>
+                <td><%= donor.is_demo ? 'Contact hidden' : donor.email %></td>
+                <td><%= donor.is_demo ? 'Location hidden' : donor.location %></td>
                 <td><%= donor.availability_status %></td>
                 <td><%= donor.next_eligible_date %></td>
               </tr>

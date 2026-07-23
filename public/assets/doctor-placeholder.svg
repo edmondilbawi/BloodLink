@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
-  <title id="title">Sample doctor profile placeholder</title>
-  <desc id="desc">A neutral abstract profile illustration used for academic demo data.</desc>
+  <title id="title">Doctor profile illustration</title>
+  <desc id="desc">A neutral abstract illustration representing a doctor profile.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#e8f3ff"/>
@@ -17,5 +17,5 @@
   <path d="M286 328c24-68 78-102 114-102s90 34 114 102v54H286z" fill="#9dbbd7"/>
   <rect x="220" y="396" width="360" height="92" rx="46" fill="url(#accent)"/>
   <path d="M374 442h52M400 416v52" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
-  <text x="400" y="548" text-anchor="middle" fill="#49647d" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="3">SAMPLE PROFILE</text>
+  <text x="400" y="548" text-anchor="middle" fill="#49647d" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="3">DOCTOR PROFILE</text>
 </svg>

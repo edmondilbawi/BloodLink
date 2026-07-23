@@ -9,7 +9,7 @@
     <div class="empty-state">
       <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
       <h3 class="h6">No requests to show</h3>
-      <p class="mb-0">Prepared sample requests will appear here.</p>
+      <p class="mb-0">Prepared requests will appear here.</p>
     </div>
   <% } else { %>
     <div class="row g-3">
@@ -26,7 +26,7 @@
                 <li>Units needed: <strong><%= request.units_needed %></strong></li>
                 <li>Needed before: <strong><%= request.needed_before_label %></strong></li>
               </ul>
-              <span class="badge bg-light text-dark border"><%= request.status %></span>
+              <span class="badge bg-light text-dark border"><%= request.status === 'broadcasted' ? 'Prepared' : request.status === 'pending' ? 'Pending' : request.status || 'Prepared' %></span>
             </div>
           </article>
         </div>

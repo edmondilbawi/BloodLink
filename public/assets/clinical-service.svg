@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
-  <title id="title">Clinical service demo illustration</title>
-  <desc id="desc">An abstract local illustration representing sample hospital services.</desc>
+  <title id="title">Hospital service illustration</title>
+  <desc id="desc">An abstract local illustration representing hospital services.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#073b73"/>
@@ -16,5 +16,5 @@
   <path d="M285 273v84M243 315h84" stroke="#c1121f" stroke-width="25" stroke-linecap="round"/>
   <path d="M430 275h342M430 326h282M430 377h320" stroke="#9ab8d2" stroke-width="20" stroke-linecap="round"/>
   <rect x="205" y="430" width="567" height="18" rx="9" fill="#dbeaf7"/>
-  <text x="500" y="565" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">BLOODLINK SAMPLE SERVICE</text>
+  <text x="500" y="565" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">HOSPITAL SERVICE</text>
 </svg>

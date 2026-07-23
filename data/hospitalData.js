@@ -169,8 +169,8 @@ const services = [
   {
     slug: "emergency",
     name: "Emergency",
-    summary: "Sample triage, trauma stabilization, and urgent transfusion coordination.",
-    description: "This sample emergency service demonstrates triage, resuscitation, diagnostic access, and coordination with BloodLink donor-outreach drafts.",
+    summary: "Emergency triage, trauma stabilization, and urgent transfusion coordination.",
+    description: "The emergency service covers triage, resuscitation, diagnostic access, and coordination with BloodLink donor outreach lists.",
     image: "/assets/clinical-service.svg",
     treatments: ["Trauma stabilization", "Critical care triage", "Urgent transfusion support", "Observation care"],
     tests: ["Blood Test", "ECG", "X-Ray", "CT Scan"],

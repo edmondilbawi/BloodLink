@@ -7,9 +7,9 @@
         <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
         <span class="fw-bold">BloodLink for Ilbawi's Hospital</span>
       </div>
-      <h1>Modern hospital workflows with donor matching.</h1>
+      <h1>Hospital blood requests connected to eligible donors.</h1>
       <p>
-        An academic showcase for hospital information and BloodLink donor-outreach preparation.
+        BloodLink helps Ilbawi's Hospital manage donor registration, blood inventory, emergency requests, and eligible donor outreach from one organized portal.
       </p>
       <div class="hero-actions">
         <a class="btn btn-light" href="/doctors"><i class="bi bi-search me-2" aria-hidden="true"></i>Find a Doctor</a>
@@ -21,19 +21,19 @@
       <div class="hero-panel-grid">
         <div class="hero-panel-item">
           <strong><%= stats.doctors %></strong>
-          <span>Sample doctor profiles</span>
+          <span>Doctor Profiles</span>
         </div>
         <div class="hero-panel-item">
           <strong><%= stats.departments %></strong>
-          <span>Sample departments</span>
+          <span>Hospital Services</span>
         </div>
         <div class="hero-panel-item">
           <strong><%= stats.bloodGroups %></strong>
-          <span>Blood groups modeled</span>
+          <span>Blood Groups</span>
         </div>
         <div class="hero-panel-item">
           <strong><%= stats.compatibilityCases %></strong>
-          <span>Compatibility cases tested</span>
+          <span>Compatibility Rules</span>
         </div>
       </div>
     </div>
@@ -45,14 +45,14 @@
     <div class="row g-4 align-items-center">
       <div class="col-12 col-lg-5">
         <p class="section-kicker">About BloodLink</p>
-        <h2 class="section-title display-6">A showcase of hospital information workflows.</h2>
+        <h2 class="section-title display-6">Built to organize blood donation coordination.</h2>
       </div>
       <div class="col-12 col-lg-7">
         <p class="section-copy mb-3">
-          BloodLink brings sample doctor discovery, department information, contact pathways, and blood donor outreach preparation into one responsive academic project.
+          BloodLink brings together donor registration, hospital service information, blood inventory tracking, and emergency request management in one web application.
         </p>
         <p class="section-copy mb-0">
-          Patients browse hospital information and use the project contact page. Administrators can prepare outreach drafts; this application does not send them.
+          Administrators can review requests, manage inventory, and prepare donor outreach lists based on blood compatibility and donor eligibility.
         </p>
       </div>
     </div>
@@ -73,7 +73,7 @@
         <div class="col-12">
           <div class="empty-state">
             <i class="bi bi-hospital" aria-hidden="true"></i>
-            <h3 class="h5">No sample services available</h3>
+            <h3 class="h5">No services available</h3>
             <p class="mb-0">An administrator can add service records from the dashboard.</p>
           </div>
         </div>
@@ -99,10 +99,10 @@
   <div class="container">
     <div class="row g-4">
       <div class="col-12 col-lg-4">
-        <p class="section-kicker">BloodLink Integration</p>
-        <h2 class="section-title">Emergency donor outreach preparation.</h2>
+        <p class="section-kicker">BloodLink Coordination</p>
+        <h2 class="section-title">Connect urgent requests with eligible donors.</h2>
         <p class="section-copy">
-          Only hospital admins create urgent requests. The system finds compatible eligible donors and prepares email plus WhatsApp-ready alerts.
+          Hospital administrators create urgent requests. BloodLink identifies compatible, eligible donors and prepares email- and WhatsApp-ready message drafts.
         </p>
         <a class="btn btn-danger" href="<%= donorCta.href %>"><i class="bi bi-droplet-half me-2" aria-hidden="true"></i><%= donorCta.label %></a>
       </div>
@@ -112,7 +112,7 @@
             <div class="col-12">
               <div class="empty-state">
                 <i class="bi bi-droplet" aria-hidden="true"></i>
-                <h3 class="h5">No sample inventory available</h3>
+                <h3 class="h5">No inventory available</h3>
                 <p class="mb-0">Inventory values appear here after they are configured by an administrator.</p>
               </div>
             </div>
@@ -151,7 +151,7 @@
         <div class="col-12">
           <div class="empty-state">
             <i class="bi bi-person-vcard" aria-hidden="true"></i>
-            <h3 class="h5">No sample doctors available</h3>
+            <h3 class="h5">No doctors available</h3>
             <p class="mb-0">Doctor profiles appear here after they are added by an administrator.</p>
           </div>
         </div>
@@ -159,7 +159,7 @@
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Sample profile illustration for <%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Profile illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <h3 class="doctor-name"><%= doc.name %></h3>
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>
@@ -175,8 +175,8 @@
 <section class="contact-strip py-4">
   <div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
     <div>
-      <strong>This is a showcase, not an emergency service.</strong>
-      <span class="ms-lg-2">For project questions, contact Edmond Ilbawi.</span>
+      <strong>Questions about BloodLink?</strong>
+      <span class="ms-lg-2">For project information, contact Edmond Ilbawi.</span>
     </div>
     <div class="d-flex flex-column flex-sm-row gap-2">
       <a class="btn btn-light" href="mailto:<%= hospital.email %>"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Contact Edmond Ilbawi</a>

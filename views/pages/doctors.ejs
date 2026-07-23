@@ -5,14 +5,14 @@
       <div class="col-12 col-lg-7">
         <p class="section-kicker">Find a Doctor</p>
         <h1 class="section-title display-6 mb-2">Doctor directory</h1>
-        <p class="section-copy mb-0">Browse fictional doctor profiles. This is display-only and does not book appointments.</p>
+        <p class="section-copy mb-0">Browse doctor profiles and department availability connected to Ilbawi's Hospital.</p>
       </div>
       <div class="col-12 col-lg-5 text-lg-end">
         <a class="btn btn-danger" href="/contact"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Project contact</a>
       </div>
     </div>
 
-    <div class="demo-notice mb-4" role="note">Names, schedules, availability, and fees are sample data for this academic showcase.</div>
+    <div class="demo-notice mb-4" role="note">Appointment booking is not included in this version.</div>
     <form class="filter-panel mb-4" method="get" action="/doctors">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-md-6 col-xl-3">
@@ -62,7 +62,7 @@
         <div class="col-12">
           <div class="empty-state">
             <i class="bi bi-search" aria-hidden="true"></i>
-            <h2 class="h5">No sample doctors match</h2>
+            <h2 class="h5">No doctors match these filters</h2>
             <p class="mb-3">Try clearing one or more filters to see the full directory.</p>
             <a class="btn btn-outline-primary" href="/doctors">Clear filters</a>
           </div>
@@ -71,7 +71,7 @@
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Sample profile illustration for <%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Profile illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <div class="d-flex justify-content-between gap-2 mb-2">
                 <div>

@@ -5,7 +5,7 @@
       <div>
         <p class="section-kicker">Admin Dashboard</p>
         <h1 class="section-title display-6 mb-2">Ilbawi's Hospital Admin Dashboard</h1>
-        <p class="text-secondary mb-0">Admin-only management of sample data and donor-outreach draft preparation.</p>
+        <p class="text-secondary mb-0">Manage blood inventory, donor eligibility, hospital requests, and outreach drafts.</p>
       </div>
       <form method="post" action="/admin/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -21,7 +21,7 @@
     <% } %>
     <% if (outreachSummary) { %>
       <div class="alert alert-info" role="status">
-        Outreach drafts prepared for <strong><%= outreachSummary.donorCount %></strong> compatible verified donors. No messages were sent:
+        Outreach list prepared for <strong><%= outreachSummary.donorCount %></strong> compatible verified donors:
         <strong><%= outreachSummary.units %> unit(s) of <%= outreachSummary.bloodGroup %></strong>,
         urgency <strong><%= outreachSummary.urgency %></strong>.
       </div>
@@ -93,7 +93,7 @@
                 <div class="empty-state">
                   <i class="bi bi-droplet" aria-hidden="true"></i>
                   <h3 class="h6">No inventory records</h3>
-                  <p class="mb-0">Run the database setup or add sample blood inventory before managing units.</p>
+                  <p class="mb-0">Run the database setup or add blood inventory before managing units.</p>
                 </div>
               </div>
             <% } %>
@@ -148,10 +148,10 @@
                   <tr>
                     <td>
                       <div class="fw-bold"><%= donor.full_name %></div>
-                      <small class="text-secondary"><%= donor.is_demo ? 'Sample location' : donor.location %></small>
+                      <small class="text-secondary"><%= donor.is_demo ? 'Location hidden' : donor.location %></small>
                     </td>
                     <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
-                    <td><%= donor.is_demo ? 'Sample contact hidden' : donor.phone %></td>
+                    <td><%= donor.is_demo ? 'Contact hidden' : donor.phone %></td>
                     <td>
                       <% if (!donor.profile_complete) { %>Incomplete
                       <% } else if (!donor.is_verified) { %>Pending verification
@@ -172,7 +172,7 @@
             <div class="empty-state">
               <i class="bi bi-inbox" aria-hidden="true"></i>
               <h3 class="h6">No outreach drafts</h3>
-              <p class="mb-0">Prepare a sample blood request to generate compatible-donor drafts. No messages will be sent.</p>
+              <p class="mb-0">Prepare a blood request to identify compatible, eligible donors and create message drafts.</p>
             </div>
           <% } else { %>
             <div class="d-flex flex-column gap-3">
@@ -203,7 +203,7 @@
           <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 align-items-sm-center mb-3">
             <div>
               <h2 class="h5 fw-bold mb-1">Prepared blood requests</h2>
-              <p class="text-secondary small mb-0">Persisted sample requests; external delivery is not implemented.</p>
+              <p class="text-secondary small mb-0">Hospital blood requests and their current status.</p>
             </div>
             <a class="btn btn-sm btn-outline-primary" href="/requests">Open public view</a>
           </div>
@@ -211,7 +211,7 @@
             <div class="empty-state">
               <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
               <h3 class="h6">No prepared requests</h3>
-              <p class="mb-0">Use “Prepare urgent blood request” to create the first sample request.</p>
+              <p class="mb-0">Use “Prepare urgent blood request” to create the first request.</p>
             </div>
           <% } else { %>
             <div class="table-responsive">
@@ -223,7 +223,7 @@
                       <td class="fw-bold"><%= request.blood_group %></td>
                       <td><%= request.units_needed %></td>
                       <td><span class="badge bg-<%= request.urgencyVariant %>"><%= request.urgency %></span></td>
-                      <td><%= request.status %></td>
+                      <td><%= request.status === 'broadcasted' ? 'Prepared' : request.status === 'pending' ? 'Pending' : request.status || 'Prepared' %></td>
                       <td><%= request.created_at_label %></td>
                     </tr>
                   <% }) %>
@@ -267,7 +267,7 @@
             </div>
             <div class="col-12">
               <label class="form-label" for="doctor-bio">Short biography</label>
-              <textarea class="form-control" id="doctor-bio" name="bio" rows="2" placeholder="Sample professional summary"></textarea>
+              <textarea class="form-control" id="doctor-bio" name="bio" rows="2" placeholder="Professional summary"></textarea>
             </div>
             <div class="col-12 d-grid">
               <button class="btn btn-outline-primary" type="submit">Add doctor</button>
@@ -278,7 +278,7 @@
               <thead><tr><th>Name</th><th>Specialty</th><th>Availability</th></tr></thead>
               <tbody>
                 <% if (!doctors.length) { %>
-                  <tr><td colspan="3" class="text-center text-secondary py-4">No sample doctor profiles yet.</td></tr>
+                  <tr><td colspan="3" class="text-center text-secondary py-4">No doctor profiles yet.</td></tr>
                 <% } %>
                 <% doctors.slice(0, 6).forEach((doc) => { %>
                   <tr>
@@ -303,19 +303,19 @@
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label" for="service-summary">Short summary</label>
-              <input class="form-control" id="service-summary" name="summary" placeholder="Brief sample description" />
+              <input class="form-control" id="service-summary" name="summary" placeholder="Brief service description" />
             </div>
             <div class="col-12">
               <label class="form-label" for="service-description">Description</label>
-              <textarea class="form-control" id="service-description" name="description" rows="2" placeholder="Longer sample description"></textarea>
+              <textarea class="form-control" id="service-description" name="description" rows="2" placeholder="Detailed service description"></textarea>
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label" for="service-treatments">Treatments</label>
-              <input class="form-control" id="service-treatments" name="treatments" placeholder="Comma-separated sample treatments" />
+              <input class="form-control" id="service-treatments" name="treatments" placeholder="Comma-separated treatments" />
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label" for="service-tests">Tests</label>
-              <input class="form-control" id="service-tests" name="tests" placeholder="Comma-separated sample tests" />
+              <input class="form-control" id="service-tests" name="tests" placeholder="Comma-separated tests" />
             </div>
             <div class="col-12 d-grid">
               <button class="btn btn-outline-primary" type="submit">Add service</button>
@@ -326,7 +326,7 @@
               <thead><tr><th>Service</th><th>Tests</th></tr></thead>
               <tbody>
                 <% if (!services.length) { %>
-                  <tr><td colspan="2" class="text-center text-secondary py-4">No sample services yet.</td></tr>
+                  <tr><td colspan="2" class="text-center text-secondary py-4">No services yet.</td></tr>
                 <% } %>
                 <% services.slice(0, 7).forEach((service) => { %>
                   <tr>

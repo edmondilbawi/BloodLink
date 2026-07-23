@@ -24,8 +24,8 @@ const requireAdmin = requireWebAuth(["admin"]);
 
 const adminSuccessMessages = Object.freeze({
   inventory: "Blood inventory updated successfully.",
-  doctor: "Sample doctor profile added successfully.",
-  service: "Sample hospital service added successfully."
+  doctor: "Doctor profile added successfully.",
+  service: "Hospital service added successfully."
 });
 
 export const registerAdminRoutes = (router) => {
@@ -147,7 +147,7 @@ export const registerAdminRoutes = (router) => {
 
       return renderAdminDashboard(res, {
         successMessage:
-          "Urgent blood request saved and donor outreach drafts prepared. No messages were sent externally.",
+          "Urgent blood request saved. Eligible donors identified and outreach drafts prepared.",
         outreachSummary: {
           bloodGroup: result.request.blood_group,
           units: result.request.units_needed,

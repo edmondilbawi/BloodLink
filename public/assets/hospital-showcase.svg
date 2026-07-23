@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
   <title id="title">BloodLink hospital portal illustration</title>
-  <desc id="desc">An abstract local illustration of a hospital portal and donor workflow.</desc>
+  <desc id="desc">An abstract local illustration of a hospital portal and donor coordination features.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#eef7ff"/>
@@ -21,5 +21,5 @@
   <rect x="555" y="414" width="330" height="28" rx="14" fill="#9bbbd6"/>
   <rect x="555" y="474" width="215" height="52" rx="26" fill="#c1121f"/>
   <path d="M130 628h940" stroke="#aac4da" stroke-width="18" stroke-linecap="round"/>
-  <text x="600" y="690" text-anchor="middle" fill="#49647d" font-family="system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">ACADEMIC SHOWCASE</text>
+  <text x="600" y="690" text-anchor="middle" fill="#49647d" font-family="system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">BLOODLINK PORTAL</text>
 </svg>

@@ -5,7 +5,7 @@
       <div>
         <p class="section-kicker">Donor Dashboard</p>
         <h1 class="section-title mb-1"><%= donor ? donor.full_name : 'Blood donor' %></h1>
-        <p class="text-secondary mb-0">Profile status, modeled eligibility date, and prepared outreach drafts.</p>
+        <p class="text-secondary mb-0">Profile status, eligibility date, and donor outreach drafts.</p>
       </div>
       <form method="post" action="/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -46,7 +46,7 @@
           <div class="empty-state">
             <i class="bi bi-clock-history" aria-hidden="true"></i>
             <h3 class="h6">No donation history recorded</h3>
-            <p class="mb-0">Donation events, rewards, badges, and clinical outcomes are outside this showcase and are not stored here.</p>
+            <p class="mb-0">Donation history is not available in this version.</p>
           </div>
         </section>
       </div>
@@ -60,7 +60,7 @@
             <div class="empty-state">
               <i class="bi bi-inbox" aria-hidden="true"></i>
               <h3 class="h6">No matching outreach drafts</h3>
-              <p class="mb-0">Drafts appear only when an administrator prepares a compatible sample request. BloodLink does not send messages.</p>
+              <p class="mb-0">Outreach drafts appear when an administrator prepares a compatible blood request.</p>
             </div>
           <% } else { %>
             <div class="d-flex flex-column gap-3">

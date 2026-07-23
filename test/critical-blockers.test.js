@@ -342,7 +342,7 @@ test("showcase templates do not claim unsupported outcomes or delivery", () => {
   assert.doesNotMatch(templates, /blood donations saved|patients served|lifesaver badge|rewards active|create and send notifications|no notifications have been sent|testimonial-card/i);
 });
 
-test("showcase branding and imagery remain local and explicitly fictional", () => {
+test("BloodLink branding stays honest and imagery remains local", () => {
   const viewRoot = path.resolve("views");
   const dataRoot = path.resolve("data");
   const cssPath = path.resolve("public", "css", "styles.css");
@@ -359,7 +359,8 @@ test("showcase branding and imagery remain local and explicitly fictional", () =
 
   assert.doesNotMatch(source, /My Hospital|myhospital/i);
   assert.doesNotMatch(source, /unsplash\.com|randomuser\.me|fonts\.googleapis\.com/i);
-  assert.match(source, /Academic showcase/i);
+  assert.match(source, /Student-built hospital coordination project/i);
+  assert.match(source, /Not an emergency medical service/i);
   for (const asset of [
     "doctor-placeholder.svg",
     "clinical-service.svg",

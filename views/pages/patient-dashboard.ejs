@@ -5,7 +5,7 @@
       <div>
         <p class="section-kicker">Patient Dashboard</p>
         <h1 class="section-title mb-1">Welcome<%= session?.full_name ? ', ' + session.full_name : '' %></h1>
-        <p class="text-secondary mb-0">Browse sample hospital services and contact actions for this academic showcase.</p>
+        <p class="text-secondary mb-0">Browse doctors, hospital services, and BloodLink contact options.</p>
       </div>
       <form method="post" action="/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -41,7 +41,7 @@
         <article class="info-card">
           <div class="icon-badge mb-3"><i class="bi bi-envelope" aria-hidden="true"></i></div>
           <h2 class="h5 fw-bold">Project contact</h2>
-          <p class="text-secondary">Online booking is not enabled. For BloodLink showcase questions, contact Edmond Ilbawi.</p>
+          <p class="text-secondary">For questions about BloodLink, contact Edmond Ilbawi. Appointment booking is not included.</p>
           <a class="btn btn-danger w-100" href="mailto:<%= hospital.email %>">Email project contact</a>
         </article>
       </div>
@@ -53,18 +53,18 @@
           <div class="empty-state">
             <i class="bi bi-person-vcard" aria-hidden="true"></i>
             <h2 class="h5">No featured doctors available</h2>
-            <p class="mb-0">Sample doctor profiles will appear after an administrator adds them.</p>
+            <p class="mb-0">Doctor profiles will appear after an administrator adds them.</p>
           </div>
         </div>
       <% } %>
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-xl-3">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Sample profile illustration for <%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Profile illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <h2 class="doctor-name"><%= doc.name %></h2>
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>
-              <a href="/contact" class="btn btn-sm btn-outline-primary w-100"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Showcase contact</a>
+              <a href="/contact" class="btn btn-sm btn-outline-primary w-100"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Project contact</a>
             </div>
           </article>
         </div>

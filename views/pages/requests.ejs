@@ -5,7 +5,7 @@
       <div class="col-12 col-lg-8">
         <p class="section-kicker">BloodLink</p>
         <h1 class="section-title display-6 mb-2">Emergency blood requests</h1>
-        <p class="section-copy mb-0">Sample hospital-created requests. BloodLink prepares compatible-donor drafts, but sends no external messages.</p>
+        <p class="section-copy mb-0">Review blood requests prepared by Ilbawi's Hospital. BloodLink identifies compatible, eligible donors and creates outreach drafts.</p>
       </div>
       <div class="col-12 col-lg-4 text-lg-end">
         <a class="btn btn-danger" href="<%= donorCta.href %>"><i class="bi bi-droplet-half me-2" aria-hidden="true"></i><%= donorCta.label %></a>
@@ -18,7 +18,7 @@
           <div class="empty-state">
             <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
             <h2 class="h5">No prepared requests</h2>
-            <p class="mb-0">Hospital administrators have not created any sample emergency blood requests yet.</p>
+            <p class="mb-0">Hospital administrators have not created any emergency blood requests yet.</p>
           </div>
         </div>
       <% } %>
@@ -42,7 +42,7 @@
               </div>
               <div class="col-6">
                 <div class="inventory-tile low">
-                  <div class="blood-type"><%= request.status || 'prepared' %></div>
+                  <div class="blood-type"><%= request.status === 'broadcasted' ? 'Prepared' : request.status === 'pending' ? 'Pending' : request.status || 'Prepared' %></div>
                   <div class="text-secondary">Status</div>
                 </div>
               </div>
