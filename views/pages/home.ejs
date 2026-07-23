@@ -9,7 +9,7 @@
       </div>
       <h1>Modern hospital care with emergency donor reach.</h1>
       <p>
-        A premium hospital website for patients, specialists, clinical services, and the BloodLink emergency notification network.
+        An academic showcase for hospital information and BloodLink donor-outreach preparation.
       </p>
       <div class="hero-actions">
         <a class="btn btn-light" href="/doctors"><i class="bi bi-search me-2"></i>Find a Doctor</a>
@@ -28,12 +28,12 @@
           <span>Departments</span>
         </div>
         <div class="hero-panel-item">
-          <strong><%= stats.donationsSaved.toLocaleString() %></strong>
-          <span>Blood donations saved</span>
+          <strong><%= stats.bloodGroups %></strong>
+          <span>Blood groups modeled</span>
         </div>
         <div class="hero-panel-item">
-          <strong><%= stats.patientsServed.toLocaleString() %></strong>
-          <span>Patients served</span>
+          <strong><%= stats.compatibilityCases %></strong>
+          <span>Compatibility cases tested</span>
         </div>
       </div>
     </div>
@@ -45,14 +45,14 @@
     <div class="row g-4 align-items-center">
       <div class="col-12 col-lg-5">
         <p class="section-kicker">About My Hospital</p>
-        <h2 class="section-title display-6">Specialist care designed for real hospital operations.</h2>
+        <h2 class="section-title display-6">A showcase of hospital information workflows.</h2>
       </div>
       <div class="col-12 col-lg-7">
         <p class="section-copy mb-3">
           My Hospital brings doctor discovery, department information, urgent contact pathways, and blood donor notification management into one responsive website.
         </p>
         <p class="section-copy mb-0">
-          Patients browse hospital information and call manually. Hospital administrators manage doctors, services, inventory, donors, analytics, and urgent blood broadcasts.
+          Patients browse hospital information and call manually. Administrators can prepare outreach drafts; this application does not send them.
         </p>
       </div>
     </div>
@@ -138,26 +138,6 @@
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>
               <p class="doctor-details mb-0"><%= doc.experience_years %> years experience · <%= doc.availability %></p>
             </div>
-          </article>
-        </div>
-      <% }) %>
-    </div>
-  </div>
-</section>
-
-<section class="section-band">
-  <div class="container">
-    <div class="row g-4">
-      <% [
-        { quote: 'The website presents the hospital clearly and makes it easy to find the right department quickly.', name: 'Patient review' },
-        { quote: 'Blood inventory visibility and donor broadcasts give the admin team a practical emergency workflow.', name: 'Hospital operations' },
-        { quote: 'Doctor profiles are detailed without implying online booking or scheduling inside the platform.', name: 'Clinic coordinator' }
-      ].forEach((item) => { %>
-        <div class="col-12 col-lg-4">
-          <article class="testimonial-card">
-            <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
-            <p class="mb-3">"<%= item.quote %>"</p>
-            <strong><%= item.name %></strong>
           </article>
         </div>
       <% }) %>

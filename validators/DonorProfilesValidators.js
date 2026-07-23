@@ -38,6 +38,9 @@ export const idParam = [
  * router.put("/:id", [...idParam, ...upsertDonorProfile], controller.update);
  */
 export const upsertDonorProfile = [
+  body("blood_type").isIn(["A", "B", "AB", "O"]).withMessage("blood_type must be A, B, AB, or O"),
+  body("rhesus").isIn(["+", "-"]).withMessage("rhesus must be + or -"),
+  body("eligibility").isBoolean().withMessage("eligibility must be true or false"),
   body("date_of_birth")
     .isISO8601()
     .withMessage("date_of_birth must be a valid date"),

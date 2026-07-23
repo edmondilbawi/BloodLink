@@ -209,6 +209,9 @@ export const demoDonors = [
     blood_type: "O",
     rhesus: "-",
     availability_status: "Available",
+    profile_complete: true,
+    is_verified: true,
+    eligibility: true,
     last_donation_at: "2026-01-20",
     location: "North District"
   },
@@ -222,6 +225,9 @@ export const demoDonors = [
     blood_type: "A",
     rhesus: "+",
     availability_status: "Available",
+    profile_complete: true,
+    is_verified: true,
+    eligibility: true,
     last_donation_at: "2026-02-02",
     location: "Central City"
   },
@@ -235,6 +241,9 @@ export const demoDonors = [
     blood_type: "B",
     rhesus: "-",
     availability_status: "Cooldown",
+    profile_complete: true,
+    is_verified: true,
+    eligibility: true,
     last_donation_at: "2026-03-25",
     location: "West End"
   },
@@ -248,15 +257,12 @@ export const demoDonors = [
     blood_type: "AB",
     rhesus: "+",
     availability_status: "Available",
+    profile_complete: true,
+    is_verified: true,
+    eligibility: true,
     last_donation_at: "2025-12-18",
     location: "East Village"
   }
-];
-
-export const donationHistory = [
-  { date: "2026-01-20", units: 1, hospital: HOSPITAL.name, outcome: "Completed" },
-  { date: "2025-10-14", units: 1, hospital: HOSPITAL.name, outcome: "Completed" },
-  { date: "2025-06-08", units: 1, hospital: HOSPITAL.name, outcome: "Completed" }
 ];
 
 const parseBloodGroup = (bloodGroup = "") => {
@@ -352,8 +358,8 @@ export const getInventoryStatus = (units) => {
 export const getStatistics = () => ({
   doctors: doctors.length,
   departments: services.length,
-  donationsSaved: 1240,
-  patientsServed: 58200
+  bloodGroups: BLOOD_GROUPS.length,
+  compatibilityCases: BLOOD_GROUPS.length * BLOOD_GROUPS.length
 });
 
 export const getEmergencyRequests = () => emergencyRequests;
@@ -372,7 +378,7 @@ export const registerEmergencyRequest = (data, donors = []) => {
     notes: data.notes || "",
     hospital_name: HOSPITAL.name,
     hospital_address: HOSPITAL.address,
-    status: "broadcasted",
+    status: "prepared",
     created_at: new Date().toISOString()
   };
 
@@ -386,12 +392,19 @@ export const registerEmergencyRequest = (data, donors = []) => {
 
 export const findEligibleDonors = (donors = [], request) => {
   return donors.filter((donor) => {
-    const availability = donor.availability_status || donor.availabilityStatus || "Available";
+    const availability = donor.availability_status || donor.availabilityStatus;
     const isAvailable = String(availability).toLowerCase() === "available";
+    const hasValidBlood =
+      ["A", "B", "AB", "O"].includes(donor.blood_type) &&
+      ["+", "-"].includes(donor.rhesus);
     const lastDonation = donor.last_donation_at || donor.last_donation || donor.cooldown_ends_at;
     const eligibleByDate = isDonationEligible(lastDonation);
     return (
-      String(donor.role || "donor").toLowerCase() === "donor" &&
+      String(donor.role || "").toLowerCase() === "donor" &&
+      donor.profile_complete === true &&
+      donor.is_verified === true &&
+      donor.eligibility === true &&
+      hasValidBlood &&
       isAvailable &&
       eligibleByDate &&
       isBloodCompatible(donor.blood_type, donor.rhesus, request.needed_blood_type, request.needed_rhesus)
@@ -402,7 +415,7 @@ export const findEligibleDonors = (donors = [], request) => {
 export const isDonationEligible = (lastDonation) => {
   if (!lastDonation) return true;
   const lastDate = new Date(lastDonation);
-  if (Number.isNaN(lastDate.getTime())) return true;
+  if (Number.isNaN(lastDate.getTime())) return false;
   const nextEligible = new Date(lastDate);
   nextEligible.setDate(nextEligible.getDate() + 56);
   return nextEligible <= new Date();
@@ -427,7 +440,7 @@ const createNotification = (donor, request) => {
     donorPhone: donor.phone,
     blood_group: `${donor.blood_type}${donor.rhesus}`,
     urgency: request.urgency,
-    channel: "Email + WhatsApp ready",
+    channel: "Draft: email + WhatsApp",
     message,
     whatsappUrl: cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}` : "",
     created_at: new Date().toISOString()

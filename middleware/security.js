@@ -179,8 +179,11 @@ export const issueCsrfToken = (req, res, next) => {
 };
 
 const csrfFailure = (req, res) => {
-  if (req.path.startsWith("/api/") || req.accepts(["html", "json"]) === "json") {
-    return res.status(403).json({ message: "Invalid or missing CSRF token" });
+  const isApiRoute =
+    req.originalUrl?.startsWith("/api/") || req.originalUrl?.startsWith("/auth/");
+
+  if (isApiRoute || req.accepts(["html", "json"]) === "json") {
+    return res.status(403).json({ error: "Invalid or missing CSRF token" });
   }
   return res.status(403).render("pages/error", {
     title: "Request rejected",
@@ -209,7 +212,7 @@ export const authRateLimiter = rateLimit({
   standardHeaders: "draft-8",
   legacyHeaders: false,
   skipSuccessfulRequests: true,
-  message: { message: "Too many authentication attempts. Please try again later." }
+  message: { error: "Too many authentication attempts. Please try again later." }
 });
 
 export const registrationRateLimiter = rateLimit({
@@ -217,7 +220,13 @@ export const registrationRateLimiter = rateLimit({
   limit: 5,
   standardHeaders: "draft-8",
   legacyHeaders: false,
-  message: { message: "Too many registration attempts. Please try again later." }
+  message: { error: "Too many registration attempts. Please try again later." }
 });
 
-export const _resetSecurityStateForTests = () => sessions.clear();
+export const _resetSecurityStateForTests = () => {
+  sessions.clear();
+  for (const key of ["127.0.0.1", "::1", "::ffff:127.0.0.1"]) {
+    authRateLimiter.resetKey(key);
+    registrationRateLimiter.resetKey(key);
+  }
+};

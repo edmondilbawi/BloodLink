@@ -108,26 +108,36 @@ app.use((req, res, next) => {
  * consumers and server-rendered pages.
  * eslint-disable-next-line no-unused-vars
  */
-app.use((err, req, res, next) => {
-  const status = err.status || 500;
-  const acceptsHtml = req.accepts("html");
-  const isApiRoute = req.path && req.path.startsWith("/api");
+export const errorHandler = (err, req, res, next) => {
+  const status =
+    Number.isInteger(err?.status) && err.status >= 400 && err.status < 600
+      ? err.status
+      : 500;
+  const isUnexpected = status >= 500;
+  const message = isUnexpected
+    ? "Internal server error"
+    : err?.message || "Request failed";
+  const isApiRoute =
+    req.originalUrl?.startsWith("/api/") || req.originalUrl?.startsWith("/auth/");
 
-  const payload = {
-    message: err.message || "Internal Server Error"
-  };
-
-  if (err.details) payload.details = err.details;
-  if (process.env.NODE_ENV !== "production" && err.stack) {
-    payload.stack = err.stack;
+  if (isUnexpected) {
+    console.error("Unhandled request error:", err);
   }
 
-  if (acceptsHtml && !isApiRoute) {
-    res.status(status).render("pages/error", { title: "Error", currentPath: req.path, message: payload.message });
-  } else {
-    res.status(status).json(payload);
+  if (isApiRoute || req.accepts(["html", "json"]) === "json") {
+    return res.status(status).json({ error: message });
   }
-});
+
+  return res.status(status).render("pages/error", {
+    title: "Error",
+    currentPath: req.path,
+    message: isUnexpected
+      ? "Something went wrong. Please try again later."
+      : message
+  });
+};
+
+app.use(errorHandler);
 
 /**
  * Application server port configuration.

@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   role VARCHAR(30) NOT NULL CHECK (role IN ('patient', 'donor', 'admin', 'user')),
   home_address TEXT NOT NULL,
-  blood_type VARCHAR(3) NOT NULL DEFAULT 'O',
-  rhesus VARCHAR(1) NOT NULL DEFAULT '+',
+  blood_type VARCHAR(3),
+  rhesus VARCHAR(1),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -25,10 +25,12 @@ CREATE TABLE IF NOT EXISTS donor_profiles (
   "donorId" SERIAL PRIMARY KEY,
   "userId" INTEGER REFERENCES users("userId") ON DELETE CASCADE,
   date_of_birth DATE,
+  blood_type VARCHAR(3) CHECK (blood_type IN ('A', 'B', 'AB', 'O')),
+  rhesus VARCHAR(1) CHECK (rhesus IN ('+', '-')),
   is_verified BOOLEAN NOT NULL DEFAULT FALSE,
-  availability_status VARCHAR(40) NOT NULL DEFAULT 'Available',
+  availability_status VARCHAR(40),
   location TEXT,
-  eligibility BOOLEAN NOT NULL DEFAULT TRUE,
+  eligibility BOOLEAN NOT NULL DEFAULT FALSE,
   unavailable_until TIMESTAMPTZ,
   last_donation_at DATE,
   cooldown_ends_at DATE,
@@ -79,7 +81,7 @@ CREATE TABLE IF NOT EXISTS blood_requests (
   hospital_name VARCHAR(180) NOT NULL,
   hospital_address TEXT NOT NULL,
   urgency VARCHAR(40) NOT NULL,
-  status VARCHAR(40) NOT NULL DEFAULT 'broadcasted',
+  status VARCHAR(40) NOT NULL DEFAULT 'prepared',
   needed_before TIMESTAMPTZ NOT NULL,
   notes TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -115,14 +117,26 @@ CREATE TABLE IF NOT EXISTS notifications (
 -- Idempotent upgrades for databases created by earlier BloodLink versions.
 ALTER TABLE donor_profiles
   ADD COLUMN IF NOT EXISTS "userId" INTEGER REFERENCES users("userId") ON DELETE CASCADE,
+  ADD COLUMN IF NOT EXISTS blood_type VARCHAR(3),
+  ADD COLUMN IF NOT EXISTS rhesus VARCHAR(1),
   ADD COLUMN IF NOT EXISTS location TEXT,
-  ADD COLUMN IF NOT EXISTS eligibility BOOLEAN NOT NULL DEFAULT TRUE;
+  ADD COLUMN IF NOT EXISTS eligibility BOOLEAN NOT NULL DEFAULT FALSE;
 
 ALTER TABLE donor_profiles
   ALTER COLUMN date_of_birth DROP NOT NULL,
   ALTER COLUMN is_verified SET DEFAULT FALSE,
-  ALTER COLUMN availability_status SET DEFAULT 'Available',
+  ALTER COLUMN availability_status DROP DEFAULT,
+  ALTER COLUMN eligibility SET DEFAULT FALSE,
   ALTER COLUMN radius_km SET DEFAULT 25;
+
+ALTER TABLE users
+  ALTER COLUMN blood_type DROP NOT NULL,
+  ALTER COLUMN blood_type DROP DEFAULT,
+  ALTER COLUMN rhesus DROP NOT NULL,
+  ALTER COLUMN rhesus DROP DEFAULT;
+
+ALTER TABLE blood_requests
+  ALTER COLUMN status SET DEFAULT 'prepared';
 
 ALTER TABLE donations
   ADD COLUMN IF NOT EXISTS "donorId" INTEGER REFERENCES donor_profiles("donorId") ON DELETE SET NULL;

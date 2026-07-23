@@ -25,18 +25,21 @@ export class DonorProfilesRepository {
   async create(data) {
     const sql = `
       INSERT INTO donor_profiles (
-        "userId", "date_of_birth", "is_verified", "availability_status",
+        "userId", "date_of_birth", blood_type, rhesus, "is_verified", "availability_status", eligibility,
         "unavailable_until", "last_donation_at", "cooldown_ends_at",
         "radius_km", "dnd_until"
       )
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
       RETURNING *;
     `;
     const values = [
       data.userId || null,
       data.date_of_birth,
+      data.blood_type,
+      data.rhesus,
       data.is_verified,
       data.availability_status,
+      data.eligibility,
       data.unavailable_until,
       data.last_donation_at,
       data.cooldown_ends_at,
@@ -67,16 +70,19 @@ export class DonorProfilesRepository {
   async update(id, data) {
     const sql = `
       UPDATE donor_profiles
-      SET "date_of_birth"=$1, "is_verified"=$2, "availability_status"=$3,
-          "unavailable_until"=$4, "last_donation_at"=$5, "cooldown_ends_at"=$6,
-          "radius_km"=$7, "dnd_until"=$8
-      WHERE "donorId"=$9
+      SET "date_of_birth"=$1, blood_type=$2, rhesus=$3, "is_verified"=$4,
+          "availability_status"=$5, eligibility=$6, "unavailable_until"=$7,
+          "last_donation_at"=$8, "cooldown_ends_at"=$9, "radius_km"=$10, "dnd_until"=$11
+      WHERE "donorId"=$12
       RETURNING *;
     `;
     const { rows } = await pool.query(sql, [
       data.date_of_birth,
+      data.blood_type,
+      data.rhesus,
       data.is_verified,
       data.availability_status,
+      data.eligibility,
       data.unavailable_until,
       data.last_donation_at,
       data.cooldown_ends_at,
@@ -127,16 +133,18 @@ export class DonorProfilesRepository {
       );
       const { rows } = await client.query(
         `INSERT INTO donor_profiles
-           ("userId", availability_status, location, eligibility, last_donation_at, cooldown_ends_at, radius_km)
-         VALUES ($1, 'Available', $2, TRUE, $3, $4, 25)
+           ("userId", blood_type, rhesus, availability_status, location, eligibility, last_donation_at, cooldown_ends_at, radius_km)
+         VALUES ($1, $2, $3, 'Available', $4, TRUE, $5, $6, 25)
          ON CONFLICT ("userId") DO UPDATE SET
+           blood_type=EXCLUDED.blood_type,
+           rhesus=EXCLUDED.rhesus,
            availability_status=EXCLUDED.availability_status,
            location=EXCLUDED.location,
            eligibility=EXCLUDED.eligibility,
            last_donation_at=EXCLUDED.last_donation_at,
            cooldown_ends_at=EXCLUDED.cooldown_ends_at
          RETURNING *`,
-        [userId, data.location, data.last_donation_at, data.cooldown_ends_at]
+        [userId, data.blood_type, data.rhesus, data.location, data.last_donation_at, data.cooldown_ends_at]
       );
       await client.query("COMMIT");
       return new DonorProfilesModel(rows[0]);

@@ -5,7 +5,7 @@
       <div>
         <p class="section-kicker">Admin Dashboard</p>
         <h1 class="section-title display-6 mb-2">Hospital operations</h1>
-        <p class="text-secondary mb-0">Admin-only management for the hospital website and BloodLink emergency donor broadcasts.</p>
+        <p class="text-secondary mb-0">Admin-only management and donor-outreach draft preparation.</p>
       </div>
       <form method="post" action="/admin/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -21,7 +21,7 @@
     <% } %>
     <% if (broadcastSummary) { %>
       <div class="alert alert-info">
-        Broadcast prepared for <strong><%= broadcastSummary.donorCount %></strong> compatible eligible donors:
+        Outreach drafts prepared for <strong><%= broadcastSummary.donorCount %></strong> compatible verified donors. No messages were sent:
         <strong><%= broadcastSummary.units %> unit(s) of <%= broadcastSummary.bloodGroup %></strong>,
         urgency <strong><%= broadcastSummary.urgency %></strong>.
       </div>
@@ -34,7 +34,7 @@
         { label: 'Donors', value: stats.donors, icon: 'bi-droplet-half' },
         { label: 'Critical stock', value: stats.criticalStock, icon: 'bi-exclamation-triangle' },
         { label: 'Requests', value: stats.activeRequests, icon: 'bi-broadcast' },
-        { label: 'Notifications', value: stats.notifications, icon: 'bi-send' }
+        { label: 'Outreach drafts', value: stats.notifications, icon: 'bi-file-earmark-text' }
       ].forEach((item) => { %>
         <div class="col-6 col-lg-2">
           <article class="metric-card">
@@ -49,7 +49,7 @@
     <div class="row g-4">
       <div class="col-12 col-xl-5">
         <section class="dashboard-panel" id="blood-request">
-          <h2 class="h5 fw-bold mb-3">Create and send urgent blood request</h2>
+          <h2 class="h5 fw-bold mb-3">Prepare urgent blood request</h2>
           <form method="post" action="/admin/blood-request" class="d-flex flex-column gap-3">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
             <div>
@@ -76,7 +76,7 @@
               <label class="form-label" for="notes">Optional custom message</label>
               <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Need 3 units of O- urgently."></textarea>
             </div>
-            <button class="btn btn-danger btn-lg" type="submit"><i class="bi bi-broadcast me-2"></i>Create and send notifications</button>
+            <button class="btn btn-danger btn-lg" type="submit"><i class="bi bi-file-earmark-text me-2"></i>Prepare donor outreach</button>
           </form>
         </section>
       </div>
@@ -120,7 +120,7 @@
                   <th>Name</th>
                   <th>Blood</th>
                   <th>Phone</th>
-                  <th>Eligibility</th>
+                  <th>Match status</th>
                 </tr>
               </thead>
               <tbody>
@@ -132,7 +132,12 @@
                     </td>
                     <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
                     <td><%= donor.phone %></td>
-                    <td><%= donor.next_eligible_date %></td>
+                    <td>
+                      <% if (!donor.profile_complete) { %>Incomplete
+                      <% } else if (!donor.is_verified) { %>Pending verification
+                      <% } else if (!donor.eligibility || donor.availability_status !== 'Available') { %>Not eligible
+                      <% } else { %><%= donor.next_eligible_date %><% } %>
+                    </td>
                   </tr>
                 <% }) %>
               </tbody>
@@ -142,9 +147,9 @@
       </div>
       <div class="col-12 col-xl-5">
         <section class="dashboard-panel">
-          <h2 class="h5 fw-bold mb-3">Broadcast log</h2>
+          <h2 class="h5 fw-bold mb-3">Outreach draft log</h2>
           <% if (!notifications.length) { %>
-            <p class="text-secondary mb-0">No notifications have been sent yet.</p>
+            <p class="text-secondary mb-0">No outreach drafts have been prepared in this server session.</p>
           <% } else { %>
             <div class="d-flex flex-column gap-3">
               <% notifications.slice(0, 5).forEach((notification) => { %>

@@ -21,6 +21,8 @@ export class DonorProfilesModel {
     donorId = null,
     userId = null,
     date_of_birth,
+    blood_type = null,
+    rhesus = null,
     is_verified = false,
     availability_status,
     unavailable_until = null,
@@ -29,7 +31,7 @@ export class DonorProfilesModel {
     radius_km,
     dnd_until = null,
     location = null,
-    eligibility = true
+    eligibility = false
   }) {
     /** @type {number|string|null} */
     this.donorId = donorId;
@@ -38,6 +40,8 @@ export class DonorProfilesModel {
 
     /** @type {string|Date} */
     this.date_of_birth = date_of_birth;
+    this.blood_type = blood_type;
+    this.rhesus = rhesus;
 
     /** @type {boolean} */
     this.is_verified = is_verified;

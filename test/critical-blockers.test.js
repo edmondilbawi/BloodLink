@@ -1,0 +1,167 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { after, before, beforeEach, test } from "node:test";
+import { app, errorHandler } from "../index.js";
+import { findEligibleDonors } from "../data/hospitalData.js";
+import { _resetSecurityStateForTests, verifyCsrf } from "../middleware/security.js";
+
+let server;
+let baseUrl;
+
+before(async () => {
+  await new Promise((resolve) => {
+    server = app.listen(0, "127.0.0.1", resolve);
+  });
+  baseUrl = `http://127.0.0.1:${server.address().port}`;
+});
+
+beforeEach(() => _resetSecurityStateForTests());
+
+after(async () => {
+  _resetSecurityStateForTests();
+  await new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+});
+
+const csrfSession = async (page = "/login") => {
+  const response = await fetch(`${baseUrl}${page}`);
+  const html = await response.text();
+  return {
+    token: html.match(/name="_csrf" value="([a-f0-9]{64})"/)?.[1],
+    cookie: response.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ")
+  };
+};
+
+test("browser login failures reach 429 on the eleventh attempt", async () => {
+  const { token, cookie } = await csrfSession();
+  const statuses = [];
+  for (let attempt = 1; attempt <= 11; attempt += 1) {
+    const response = await fetch(`${baseUrl}/login`, {
+      method: "POST",
+      redirect: "manual",
+      headers: { "content-type": "application/x-www-form-urlencoded", cookie },
+      body: `_csrf=${token}&email=invalid&password=wrong`
+    });
+    statuses.push(response.status);
+  }
+  assert.deepEqual(statuses, [...Array(10).fill(400), 429]);
+});
+
+test("JSON login and registration thresholds remain enforced", async () => {
+  const loginSession = await csrfSession();
+  const loginStatuses = [];
+  for (let attempt = 1; attempt <= 11; attempt += 1) {
+    const response = await fetch(`${baseUrl}/auth/login`, {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        cookie: loginSession.cookie,
+        "x-csrf-token": loginSession.token
+      },
+      body: JSON.stringify({ email: "invalid", password: "wrong" })
+    });
+    loginStatuses.push(response.status);
+  }
+  assert.deepEqual(loginStatuses, [...Array(10).fill(400), 429]);
+
+  _resetSecurityStateForTests();
+  const registrationSession = await csrfSession("/register");
+  const registrationStatuses = [];
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
+    const response = await fetch(`${baseUrl}/auth/register`, {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        cookie: registrationSession.cookie,
+        "x-csrf-token": registrationSession.token
+      },
+      body: JSON.stringify({})
+    });
+    registrationStatuses.push(response.status);
+  }
+  assert.deepEqual(registrationStatuses, [...Array(5).fill(400), 429]);
+});
+
+test("donor matching fails closed unless a profile is complete and verified", () => {
+  const request = { needed_blood_type: "O", needed_rhesus: "+" };
+  const valid = {
+    userId: 1,
+    role: "donor",
+    profile_complete: true,
+    blood_type: "O",
+    rhesus: "-",
+    availability_status: "Available",
+    eligibility: true,
+    is_verified: true
+  };
+
+  assert.deepEqual(findEligibleDonors([valid], request), [valid]);
+  for (const invalid of [
+    { ...valid, profile_complete: false },
+    { ...valid, blood_type: null },
+    { ...valid, availability_status: "Unavailable" },
+    { ...valid, eligibility: false },
+    { ...valid, is_verified: false },
+    { ...valid, last_donation_at: "not-a-date" }
+  ]) {
+    assert.deepEqual(findEligibleDonors([invalid], request), []);
+  }
+});
+
+test("CSRF failure format follows route type, not the Accept header", () => {
+  const makeResponse = () => {
+    const result = {};
+    return {
+      result,
+      status(code) { result.status = code; return this; },
+      json(body) { result.json = body; return this; },
+      render(view, body) { result.view = view; result.body = body; return this; }
+    };
+  };
+  const api = makeResponse();
+  verifyCsrf({ originalUrl: "/api/users", headers: {}, body: {}, get: () => undefined, accepts: () => "html" }, api);
+  assert.deepEqual(api.result, { status: 403, json: { error: "Invalid or missing CSRF token" } });
+
+  const browser = makeResponse();
+  verifyCsrf({ originalUrl: "/login", path: "/login", headers: {}, body: {}, get: () => undefined, accepts: () => "html" }, browser);
+  assert.equal(browser.result.status, 403);
+  assert.equal(browser.result.view, "pages/error");
+});
+
+test("unexpected API and browser errors never expose internal details", () => {
+  const secret = "relation users failed at C:\\private\\database.sql";
+  const jsonResult = {};
+  errorHandler(new Error(secret), {
+    originalUrl: "/api/failure",
+    path: "/api/failure",
+    accepts: () => "json"
+  }, {
+    status(code) { jsonResult.status = code; return this; },
+    json(body) { jsonResult.body = body; return this; }
+  });
+  assert.deepEqual(jsonResult, { status: 500, body: { error: "Internal server error" } });
+
+  const htmlResult = {};
+  errorHandler(new Error(secret), {
+    originalUrl: "/failure",
+    path: "/failure",
+    accepts: () => "html"
+  }, {
+    status(code) { htmlResult.status = code; return this; },
+    render(view, body) { htmlResult.view = view; htmlResult.body = body; return this; }
+  });
+  assert.equal(htmlResult.status, 500);
+  assert.equal(htmlResult.body.message, "Something went wrong. Please try again later.");
+  assert.doesNotMatch(JSON.stringify(htmlResult), /private|database\.sql|relation users/i);
+});
+
+test("showcase templates do not claim unsupported outcomes or delivery", () => {
+  const root = path.resolve("views");
+  const templates = fs.readdirSync(path.join(root, "pages"))
+    .filter((name) => name.endsWith(".ejs"))
+    .map((name) => fs.readFileSync(path.join(root, "pages", name), "utf8"))
+    .join("\n");
+  assert.doesNotMatch(templates, /blood donations saved|patients served|lifesaver badge|rewards active|create and send notifications|no notifications have been sent|testimonial-card/i);
+});

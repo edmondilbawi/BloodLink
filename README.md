@@ -7,7 +7,7 @@ BloodLink is a hospital blood donation and request management platform built wit
 - Public hospital landing page, services, doctor directory, inventory summary, and emergency request list
 - Patient and donor registration and password-based login
 - Donor profile setup with blood group, location, eligibility, and 56-day cooldown tracking
-- Administrator dashboard for blood inventory, doctors, services, donors, and emergency broadcasts
+- Administrator dashboard for blood inventory, doctors, services, donors, and emergency outreach drafts
 - ABO/Rh compatibility matching across every donor/recipient combination
 - PostgreSQL-backed accounts, donor profiles, blood requests, inventory, doctors, and services
 - Protected JSON APIs with administrator or owner authorization
@@ -84,11 +84,11 @@ npm test
 npm audit
 ```
 
-The automated suite checks JavaScript and EJS syntax, password serialization, all 64 blood compatibility combinations, access control, CSRF enforcement, and baseline response headers.
+The automated suite checks JavaScript and EJS syntax, password serialization, all 64 blood compatibility combinations, fail-closed donor eligibility, throttling, access control, CSRF enforcement, safe error responses, and baseline headers.
 
 ## Accounts and administration
 
-Patients and donors register through `/register`. Donors are then directed to the donor-profile setup flow. The local administrator signs in at `/admin` using `ADMIN_PASSWORD`; there is no hardcoded or default administrator credential.
+Patients and donors register through `/register`. Donors are then directed to profile setup. A donor is matchable only when the persisted profile has a valid blood group, explicit `Available` status, eligibility set to true, a satisfied cooldown, and `is_verified=true`; new profiles require hospital verification. The local administrator signs in at `/admin` using `ADMIN_PASSWORD`; there is no hardcoded or default administrator credential.
 
 The JSON APIs use the same role checks. Administrative API requests may authenticate with an administrator session, or with the locally configured `ADMIN_API_KEY` sent in the `x-admin-key` header. Session-authenticated mutations also require the CSRF token issued by the application.
 

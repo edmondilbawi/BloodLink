@@ -19,7 +19,6 @@ import {
 import {
   BLOOD_GROUPS,
   demoDonors,
-  donationHistory,
   findEligibleDonors,
   getDoctors,
   getEmergencyRequests,
@@ -193,7 +192,11 @@ const safeListProfiles = async () => {
       .map((user) => ({
         donorId: user.userId,
         userId: user.userId,
-        availability_status: user.availability_status || "Available",
+        blood_type: user.blood_type,
+        rhesus: user.rhesus,
+        availability_status: user.availability_status,
+        eligibility: true,
+        is_verified: true,
         last_donation_at: user.last_donation_at || null,
         cooldown_ends_at: user.cooldown_ends_at || null
       }));
@@ -205,16 +208,23 @@ const composeDonorList = (users, profiles) => {
   return users
     .filter((user) => String(user.role || "").toLowerCase() === "donor")
     .map((user) => {
-      const profile = profileMap.get(String(user.userId)) || {};
-      const availability_status = user.availability_status || profile.availability_status || "Available";
-      const lastDonation = user.last_donation_at || profile.last_donation_at || profile.cooldown_ends_at || null;
+      const profile = profileMap.get(String(user.userId));
+      const validBlood =
+        ["A", "B", "AB", "O"].includes(profile?.blood_type) &&
+        ["+", "-"].includes(profile?.rhesus);
+      const lastDonation = profile?.last_donation_at || null;
       return {
         ...user,
-        availability_status,
+        blood_type: validBlood ? profile.blood_type : null,
+        rhesus: validBlood ? profile.rhesus : null,
+        profile_complete: Boolean(profile && validBlood),
+        is_verified: profile?.is_verified === true,
+        eligibility: profile?.eligibility === true,
+        availability_status: profile?.availability_status || "Incomplete",
         last_donation_at: lastDonation,
-        location: user.location || user.home_address,
+        location: profile?.location || user.home_address,
         next_eligible_date: getNextEligibleDate(lastDonation),
-        blood_group: `${user.blood_type}${user.rhesus}`
+        blood_group: validBlood ? `${profile.blood_type}${profile.rhesus}` : "Not set"
       };
     });
 };
@@ -292,7 +302,7 @@ const renderRegisterForm = (res, options = {}) => {
 };
 
 const renderLoginForm = (res, options = {}) => {
-  res.render("pages/login", {
+  res.status(options.status || 200).render("pages/login", {
     title: "Sign in",
     currentPath: "/login",
     errors: options.errors || {},
@@ -397,18 +407,26 @@ router.post("/login", authRateLimiter, verifyCsrf, loginValidators, async (req, 
   const values = { email: req.body.email || "" };
 
   if (!validation.isEmpty()) {
-    return renderLoginForm(res, { errors: formatErrors(validation), values });
+    return renderLoginForm(res, { status: 400, errors: formatErrors(validation), values });
   }
 
   try {
     const user = await safeFindUserByEmail(values.email);
     if (!user) {
-      return renderLoginForm(res, { errors: { email: "No account found with this email" }, values });
+      return renderLoginForm(res, {
+        status: 401,
+        errors: { email: "No account found with this email" },
+        values
+      });
     }
 
     const validPassword = bcrypt.compareSync(req.body.password, user.password_hash);
     if (!validPassword) {
-      return renderLoginForm(res, { errors: { password: "Incorrect password" }, values });
+      return renderLoginForm(res, {
+        status: 401,
+        errors: { password: "Incorrect password" },
+        values
+      });
     }
 
     createSession(res, user);
@@ -418,7 +436,11 @@ router.post("/login", authRateLimiter, verifyCsrf, loginValidators, async (req, 
     return res.redirect("/patient/dashboard");
   } catch (error) {
     console.error("Login failed:", error);
-    return renderLoginForm(res, { formError: "Unable to sign you in right now. Please try again.", values });
+    return renderLoginForm(res, {
+      status: 503,
+      formError: "Unable to sign you in right now. Please try again.",
+      values
+    });
   }
 });
 
@@ -462,8 +484,8 @@ router.post("/register", registrationRateLimiter, verifyCsrf, registerValidators
       password_hash: hashedPassword,
       role: values.role,
       home_address: values.home_address,
-      blood_type: "O",
-      rhesus: "+"
+      blood_type: null,
+      rhesus: null
     });
 
     createSession(res, createdUser);
@@ -609,7 +631,7 @@ router.post(
       rhesus: parsed.rhesus
     });
     return renderDonorRegistrationForm(req, res, {
-      successMessage: "Donor profile saved. The hospital can now notify you for compatible emergency requests.",
+      successMessage: "Donor profile saved and pending hospital verification. Matching begins only after verification.",
       values: {}
     });
   } catch (error) {
@@ -643,7 +665,7 @@ router.get("/donor/dashboard", requireWebAuth(["donor"]), async (req, res) => {
     title: "Donor Dashboard",
     currentPath: "/donor/dashboard",
     donor,
-    donations: (DEMO_MODE ? donationHistory : []).map((donation) => ({ ...donation, dateLabel: formatDateLabel(donation.date) })),
+    donations: [],
     nextEligibleDate: getNextEligibleDate(donor?.last_donation_at),
     notifications: donorNotifications,
     hospital: HOSPITAL
@@ -748,7 +770,7 @@ router.post("/admin/blood-request", requireAdmin, verifyCsrf, bloodRequestValida
       hospital_name: HOSPITAL.name,
       hospital_address: HOSPITAL.address,
       urgency: req.body.urgency,
-      status: "broadcasted",
+      status: "prepared",
       needed_before: neededBefore,
       notes: req.body.notes || null
     });
@@ -758,7 +780,7 @@ router.post("/admin/blood-request", requireAdmin, verifyCsrf, bloodRequestValida
       title: "Request not saved",
       currentPath: "/admin",
       statusCode: 503,
-      message: "The emergency request could not be saved. No donor notifications were sent."
+      message: "The emergency request could not be saved. No outreach drafts were prepared."
     });
   }
 
@@ -774,7 +796,7 @@ router.post("/admin/blood-request", requireAdmin, verifyCsrf, bloodRequestValida
   );
 
   return renderAdminDashboard(req, res, {
-    successMessage: "Urgent blood request created and donor notifications prepared.",
+    successMessage: "Urgent blood request saved and donor outreach drafts prepared. No messages were sent externally.",
     broadcastSummary: {
       bloodGroup: result.request.blood_group,
       units: result.request.units_needed,

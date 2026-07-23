@@ -9,7 +9,7 @@
           My Hospital combines a professional public information portal with a BloodLink donor notification system for hospital-managed urgent blood requests.
         </p>
         <p class="section-copy mb-0">
-          Patients browse services and doctors. Donors register eligibility and receive broadcasts. Admins manage the operational layer.
+          Patients browse services and doctors. Donors submit profiles for hospital verification. Admins prepare outreach drafts; no external delivery is implemented.
         </p>
       </div>
       <div class="col-12 col-lg-6">
@@ -32,14 +32,14 @@
       </div>
       <div class="col-6 col-lg-3">
         <article class="metric-card">
-          <strong><%= stats.donationsSaved.toLocaleString() %></strong>
-          <span>Donations saved</span>
+          <strong><%= stats.bloodGroups %></strong>
+          <span>Blood groups modeled</span>
         </article>
       </div>
       <div class="col-6 col-lg-3">
         <article class="metric-card">
-          <strong><%= stats.patientsServed.toLocaleString() %></strong>
-          <span>Patients served</span>
+          <strong><%= stats.compatibilityCases %></strong>
+          <span>Compatibility cases tested</span>
         </article>
       </div>
     </div>
