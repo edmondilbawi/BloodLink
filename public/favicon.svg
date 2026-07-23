@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>BloodLink icon</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#c1121f"/>
+  <path
+    fill="#fff"
+    d="M32 8C27.8 15.5 17 28 17 39a15 15 0 0 0 30 0C47 28 36.2 15.5 32 8Z"
+  />
+  <g fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round">
+    <circle cx="25" cy="39" r="5"/>
+    <circle cx="39" cy="29" r="5"/>
+    <path d="m29 36 6-4"/>
+  </g>
+</svg>
