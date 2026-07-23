@@ -116,11 +116,6 @@ export class DonorProfilesRepository {
     return rows[0] ? new DonorProfilesModel(rows[0]) : null;
   }
 
-  async findByUserId(userId) {
-    const { rows } = await pool.query(`SELECT * FROM donor_profiles WHERE "userId" = $1;`, [userId]);
-    return rows[0] ? new DonorProfilesModel(rows[0]) : null;
-  }
-
   async saveRegistration(userId, data) {
     const client = await pool.connect();
     try {

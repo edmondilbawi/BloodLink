@@ -50,7 +50,7 @@ userRoutes.get("/:id", requireSelfOrAdmin, idParam, controller.get);
  * @param {string} email.body.required - User’s email address.
  * @param {string} phone.body.required - User’s phone number.
  * @param {string} password.body.required - Plaintext password; it is hashed before storage.
- * @param {string} role.body.required - Role of the user (e.g., "donor", "recipient", "admin").
+ * @param {string} role.body.required - Role of the user: "patient", "donor", or "admin".
  * @param {string} home_address.body.required - Home address of the user.
  * @param {("A"|"B"|"AB"|"O")} blood_type.body.required - User’s blood type.
  * @param {("+"|"-")} rhesus.body.required - User’s rhesus factor.

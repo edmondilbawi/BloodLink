@@ -1,3 +1,5 @@
+import { sendApiError } from "../utils/apiResponses.js";
+
 export class BloodInventoryController {
   constructor(repository) {
     this.repository = repository;
@@ -14,7 +16,7 @@ export class BloodInventoryController {
   update = async (req, res, next) => {
     try {
       const item = await this.repository.update(req.params.bloodType, req.body.units);
-      if (!item) return res.status(404).json({ message: "Inventory item not found" });
+      if (!item) return sendApiError(res, 404, "Inventory item not found");
       return res.json(item);
     } catch (error) {
       return next(error);

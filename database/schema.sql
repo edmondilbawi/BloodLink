@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(180) NOT NULL UNIQUE,
   phone VARCHAR(40) NOT NULL,
   password_hash TEXT NOT NULL,
-  role VARCHAR(30) NOT NULL CHECK (role IN ('patient', 'donor', 'admin', 'user')),
+  role VARCHAR(30) NOT NULL CHECK (role IN ('patient', 'donor', 'admin')),
   home_address TEXT NOT NULL,
   blood_type VARCHAR(3),
   rhesus VARCHAR(1),
@@ -134,6 +134,11 @@ ALTER TABLE users
   ALTER COLUMN blood_type DROP DEFAULT,
   ALTER COLUMN rhesus DROP NOT NULL,
   ALTER COLUMN rhesus DROP DEFAULT;
+
+UPDATE users SET role = 'patient' WHERE role = 'user';
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+ALTER TABLE users
+  ADD CONSTRAINT users_role_check CHECK (role IN ('patient', 'donor', 'admin'));
 
 ALTER TABLE blood_requests
   ALTER COLUMN status SET DEFAULT 'prepared';

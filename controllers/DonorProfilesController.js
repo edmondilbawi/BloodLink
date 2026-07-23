@@ -1,4 +1,5 @@
 import { validationResult } from "express-validator";
+import { sendApiError, sendValidationErrors } from "../utils/apiResponses.js";
 
 /**
  * @class DonorProfilesController
@@ -25,7 +26,7 @@ export class DonorProfilesController {
   _validate(req, res) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      res.status(400).json({ errors: errors.array() });
+      sendValidationErrors(res, errors);
       return true;
     }
     return false;
@@ -64,7 +65,7 @@ export class DonorProfilesController {
     try {
       if (this._validate(req, res)) return;
       const data = await this.service.getProfile(req.params.id);
-      if (!data) return res.status(404).json({ message: "Not Found" });
+      if (!data) return sendApiError(res, 404, "Donor profile not found");
       res.status(200).json(data);
     } catch (e) {
       next(e);
@@ -105,7 +106,7 @@ export class DonorProfilesController {
     try {
       if (this._validate(req, res)) return;
       const data = await this.service.updateProfile(req.params.id, req.body);
-      if (!data) return res.status(404).json({ message: "No data found" });
+      if (!data) return sendApiError(res, 404, "Donor profile not found");
       res.status(200).json(data);
     } catch (e) {
       next(e);
@@ -126,7 +127,7 @@ export class DonorProfilesController {
     try {
       if (this._validate(req, res)) return;
       const ok = await this.service.deleteProfile(req.params.id);
-      if (!ok) return res.status(404).json({ message: "Not found" });
+      if (!ok) return sendApiError(res, 404, "Donor profile not found");
       res.status(204).send();
     } catch (e) {
       next(e);

@@ -1,5 +1,5 @@
 import { UserModel } from "../models/UserModel.js";
-import bcrypt from "bcryptjs";
+import { hashPassword } from "../utils/passwords.js";
 
 /**
  * @class UserService
@@ -59,7 +59,7 @@ export class UserService {
     const { password, ...userData } = data;
     return await this.userRepository.create({
       ...userData,
-      password_hash: bcrypt.hashSync(password, 10)
+      password_hash: hashPassword(password)
     });
   }
 
@@ -83,7 +83,7 @@ export class UserService {
     const { password, ...userData } = data;
     return await this.userRepository.update(id, {
       ...userData,
-      password_hash: bcrypt.hashSync(password, 10)
+      password_hash: hashPassword(password)
     });
   }
 

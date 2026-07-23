@@ -4,7 +4,12 @@ import path from "node:path";
 import { after, before, beforeEach, test } from "node:test";
 import { app, errorHandler } from "../index.js";
 import { findEligibleDonors } from "../data/hospitalData.js";
-import { _resetSecurityStateForTests, verifyCsrf } from "../middleware/security.js";
+import {
+  _resetSecurityStateForTests,
+  createSession,
+  verifyCsrf
+} from "../middleware/security.js";
+import { SUPPORTED_ROLES, normalizeRole } from "../utils/roles.js";
 
 let server;
 let baseUrl;
@@ -35,6 +40,7 @@ const csrfSession = async (page = "/login") => {
 test("browser login failures reach 429 on the eleventh attempt", async () => {
   const { token, cookie } = await csrfSession();
   const statuses = [];
+  let rateLimitPayload;
   for (let attempt = 1; attempt <= 11; attempt += 1) {
     const response = await fetch(`${baseUrl}/login`, {
       method: "POST",
@@ -43,8 +49,12 @@ test("browser login failures reach 429 on the eleventh attempt", async () => {
       body: `_csrf=${token}&email=invalid&password=wrong`
     });
     statuses.push(response.status);
+    if (attempt === 11) rateLimitPayload = await response.json();
   }
   assert.deepEqual(statuses, [...Array(10).fill(400), 429]);
+  assert.deepEqual(rateLimitPayload, {
+    error: "Too many authentication attempts. Please try again later."
+  });
 });
 
 test("JSON login and registration thresholds remain enforced", async () => {
@@ -130,6 +140,84 @@ test("CSRF failure format follows route type, not the Accept header", () => {
   assert.equal(browser.result.view, "pages/error");
 });
 
+test("API 400, 401, and 404 errors use the standard error field", async () => {
+  const session = await csrfSession();
+  const invalidLogin = await fetch(`${baseUrl}/auth/login`, {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      cookie: session.cookie,
+      "x-csrf-token": session.token
+    },
+    body: JSON.stringify({ email: "invalid", password: "" })
+  });
+  assert.equal(invalidLogin.status, 400);
+  const validationPayload = await invalidLogin.json();
+  assert.equal(validationPayload.error, "Validation failed");
+  assert.ok(Array.isArray(validationPayload.details));
+
+  const unauthorized = await fetch(`${baseUrl}/api/users`, {
+    headers: { accept: "application/json" }
+  });
+  assert.equal(unauthorized.status, 401);
+  assert.deepEqual(await unauthorized.json(), {
+    error: "Administrator access required"
+  });
+
+  const notFound = await fetch(`${baseUrl}/api/not-a-route`, {
+    headers: { accept: "application/json" }
+  });
+  assert.equal(notFound.status, 404);
+  assert.deepEqual(await notFound.json(), { error: "Resource not found" });
+});
+
+test("admin aliases redirect safely and patient sessions are rejected", async () => {
+  for (const path of ["/admin/login", "/admin/dashboard"]) {
+    const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), "/admin");
+  }
+
+  const loginPage = await fetch(`${baseUrl}/admin`);
+  assert.equal(loginPage.status, 200);
+  assert.match(await loginPage.text(), /Admin Login/i);
+
+  const headers = {};
+  createSession(
+    {
+      getHeader: (name) => headers[name],
+      setHeader: (name, value) => {
+        headers[name] = value;
+      }
+    },
+    {
+      userId: "patient-test",
+      full_name: "Patient Test",
+      email: "patient-role@example.test",
+      phone: "+15550000000",
+      role: "patient",
+      blood_type: null,
+      rhesus: null
+    }
+  );
+  const cookie = headers["Set-Cookie"]
+    .map((value) => value.split(";")[0])
+    .join("; ");
+  const rejected = await fetch(`${baseUrl}/admin`, {
+    headers: { cookie, accept: "text/html" }
+  });
+  assert.equal(rejected.status, 403);
+});
+
+test("role normalization supports only patient, donor, and admin", () => {
+  assert.deepEqual(SUPPORTED_ROLES, ["patient", "donor", "admin"]);
+  assert.equal(normalizeRole("donor"), "donor");
+  assert.equal(normalizeRole("admin"), "admin");
+  assert.equal(normalizeRole("user"), "patient");
+  assert.equal(normalizeRole("unknown"), "patient");
+});
+
 test("unexpected API and browser errors never expose internal details", () => {
   const secret = "relation users failed at C:\\private\\database.sql";
   const jsonResult = {};
@@ -164,4 +252,25 @@ test("showcase templates do not claim unsupported outcomes or delivery", () => {
     .map((name) => fs.readFileSync(path.join(root, "pages", name), "utf8"))
     .join("\n");
   assert.doesNotMatch(templates, /blood donations saved|patients served|lifesaver badge|rewards active|create and send notifications|no notifications have been sent|testimonial-card/i);
+});
+
+test("web routes are split and obsolete templates are absent", () => {
+  const routeRoot = path.resolve("routes", "web");
+  for (const name of [
+    "publicRoutes.js",
+    "authRoutes.js",
+    "patientRoutes.js",
+    "donorRoutes.js",
+    "adminRoutes.js",
+    "context.js"
+  ]) {
+    assert.equal(fs.existsSync(path.join(routeRoot, name)), true, name);
+  }
+  for (const name of [
+    "donor-matches.ejs",
+    "my-requests.ejs",
+    "recipient-request.ejs"
+  ]) {
+    assert.equal(fs.existsSync(path.resolve("views", "pages", name)), false, name);
+  }
 });

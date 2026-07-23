@@ -1,3 +1,5 @@
+import { sendApiError } from "../utils/apiResponses.js";
+
 export class ServicesController {
   constructor(repository) {
     this.repository = repository;
@@ -14,7 +16,7 @@ export class ServicesController {
   get = async (req, res, next) => {
     try {
       const service = await this.repository.findBySlug(req.params.slug);
-      if (!service) return res.status(404).json({ message: "Service not found" });
+      if (!service) return sendApiError(res, 404, "Service not found");
       return res.json(service);
     } catch (error) {
       return next(error);

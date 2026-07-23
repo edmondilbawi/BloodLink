@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { rateLimit } from "express-rate-limit";
+import { normalizeRole } from "../utils/roles.js";
 
 const SESSION_COOKIE = "mh_session";
 const CSRF_COOKIE = "mh_csrf";
@@ -36,11 +37,6 @@ const appendCookie = (res, value) => {
   res.setHeader("Set-Cookie", [...cookies, value]);
 };
 
-const safeRole = (role) => {
-  const normalized = String(role || "patient").toLowerCase();
-  return ["patient", "donor", "admin", "user"].includes(normalized) ? normalized : "patient";
-};
-
 const purgeExpiredSessions = () => {
   const now = Date.now();
   for (const [token, session] of sessions.entries()) {
@@ -62,7 +58,7 @@ export const createSession = (res, user) => {
     full_name: user.full_name,
     email: user.email,
     phone: user.phone,
-    role: safeRole(user.role),
+    role: normalizeRole(user.role),
     blood_type: user.blood_type,
     rhesus: user.rhesus,
     expiresAt: Date.now() + SESSION_TTL_MS
@@ -93,7 +89,7 @@ export const updateSession = (req, updates) => {
   const updated = {
     ...session,
     ...updates,
-    role: updates.role ? safeRole(updates.role) : session.role,
+    role: updates.role ? normalizeRole(updates.role) : session.role,
     expiresAt: Date.now() + SESSION_TTL_MS
   };
   sessions.set(token, updated);
@@ -130,12 +126,6 @@ export const requireWebAuth = (allowedRoles = []) => (req, res, next) => {
   return next();
 };
 
-export const requireApiAuth = (req, res, next) => {
-  if (!req.session) return res.status(401).json({ message: "Authentication required" });
-  req.authMethod = "session";
-  return next();
-};
-
 const timingSafeMatch = (left, right) => {
   const leftBuffer = Buffer.from(String(left || ""));
   const rightBuffer = Buffer.from(String(right || ""));
@@ -153,14 +143,14 @@ export const requireAdminApi = (req, res, next) => {
     req.authMethod = "session";
     return next();
   }
-  return res.status(req.session ? 403 : 401).json({ message: "Administrator access required" });
+  return res.status(req.session ? 403 : 401).json({ error: "Administrator access required" });
 };
 
 export const requireSelfOrAdmin = (req, res, next) => {
-  if (!req.session) return res.status(401).json({ message: "Authentication required" });
+  if (!req.session) return res.status(401).json({ error: "Authentication required" });
   const isAdmin = req.session.role === "admin";
   const isSelf = String(req.session.userId) === String(req.params.id);
-  if (!isAdmin && !isSelf) return res.status(403).json({ message: "Access denied" });
+  if (!isAdmin && !isSelf) return res.status(403).json({ error: "Access denied" });
   req.authMethod = "session";
   return next();
 };

@@ -1,4 +1,5 @@
 import { body, param } from "express-validator";
+import { SUPPORTED_ROLES } from "../utils/roles.js";
 
 /**
  * @module validators/UserValidators
@@ -57,8 +58,8 @@ export const upsertUser = [
 
   body("role")
     .isString()
-    .isIn(["patient", "donor", "user", "admin"])
-    .withMessage("role must be one of: patient, donor, user, or admin"),
+    .isIn(SUPPORTED_ROLES)
+    .withMessage("role must be one of: patient, donor, or admin"),
 
   body("home_address")
     .isString()

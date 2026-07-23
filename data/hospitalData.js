@@ -12,7 +12,7 @@ export const HOSPITAL = {
 
 export const BLOOD_GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
 
-let doctors = [
+const doctors = [
   {
     id: 1,
     name: "Dr. Maya Haddad",
@@ -111,7 +111,7 @@ let doctors = [
   }
 ];
 
-let services = [
+const services = [
   {
     slug: "cardiology",
     name: "Cardiology",
@@ -184,7 +184,7 @@ let services = [
   }
 ];
 
-let bloodInventory = [
+const bloodInventory = [
   { blood_type: "A+", units: 18 },
   { blood_type: "A-", units: 6 },
   { blood_type: "B+", units: 13 },
@@ -284,70 +284,13 @@ export const getDoctors = (filters = {}) => {
   });
 };
 
-export const addDoctor = (data) => {
-  const doctor = {
-    id: doctors.length ? Math.max(...doctors.map((item) => item.id)) + 1 : 1,
-    name: data.name,
-    specialty: data.specialty,
-    gender: data.gender || "Not specified",
-    availability: data.availability || "This week",
-    experience_years: Number(data.experience_years || 0),
-    working_hours: data.working_hours || "09:00 - 17:00",
-    days_available: String(data.days_available || "Mon, Tue, Wed").split(",").map((day) => day.trim()).filter(Boolean),
-    bio: data.bio || "Hospital consultant supporting patient care and specialist treatment planning.",
-    consultation_fee: Number(data.consultation_fee || 0),
-    phone: data.phone || HOSPITAL.phone,
-    email: data.email || HOSPITAL.email,
-    profile_image: data.profile_image || "https://randomuser.me/api/portraits/lego/1.jpg",
-    service_slug: data.service_slug || slugify(data.specialty || "general")
-  };
-  doctors = [doctor, ...doctors];
-  return doctor;
-};
-
-export const getDoctorMeta = () => ({
-  specialties: [...new Set(doctors.map((doctor) => doctor.specialty))].sort(),
-  availabilityOptions: [...new Set(doctors.map((doctor) => doctor.availability))].sort(),
-  genderOptions: [...new Set(doctors.map((doctor) => doctor.gender))].sort()
-});
-
 export const getServices = () => services;
-
-export const getServiceBySlug = (slug) => services.find((service) => service.slug === slug);
-
-export const addService = (data) => {
-  const service = {
-    slug: slugify(data.name),
-    name: data.name,
-    summary: data.summary || "Specialist hospital service.",
-    description: data.description || data.summary || "Specialist hospital service delivered by My Hospital clinicians.",
-    image: data.image || "https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=1000&q=80",
-    treatments: String(data.treatments || "").split(",").map((item) => item.trim()).filter(Boolean),
-    tests: String(data.tests || "").split(",").map((item) => item.trim()).filter(Boolean),
-    doctorIds: []
-  };
-  services = [service, ...services];
-  return service;
-};
-
-export const getDoctorsForService = (service) => {
-  if (!service) return [];
-  return doctors.filter((doctor) => service.doctorIds.includes(doctor.id) || doctor.service_slug === service.slug);
-};
 
 export const getInventory = () =>
   bloodInventory.map((item) => ({
     ...item,
     status: getInventoryStatus(item.units)
   }));
-
-export const updateInventory = (bloodType, units) => {
-  const normalized = String(bloodType).toUpperCase();
-  bloodInventory = bloodInventory.map((item) =>
-    item.blood_type === normalized ? { ...item, units: Number(units) } : item
-  );
-  return getInventory();
-};
 
 export const getInventoryStatus = (units) => {
   if (Number(units) <= 3) return "Critical";
@@ -446,10 +389,3 @@ const createNotification = (donor, request) => {
     created_at: new Date().toISOString()
   };
 };
-
-const slugify = (value = "") =>
-  String(value)
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");

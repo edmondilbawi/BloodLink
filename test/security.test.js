@@ -125,5 +125,6 @@ test("public registration rejects a client-selected administrator role", async (
 
   assert.equal(response.status, 400);
   const payload = await response.json();
-  assert.ok(payload.errors.some((error) => error.path === "role"));
+  assert.equal(payload.error, "Validation failed");
+  assert.ok(payload.details.some((error) => error.path === "role"));
 });

@@ -19,11 +19,11 @@
     <% if (formError) { %>
       <div class="alert alert-danger"><%= formError %></div>
     <% } %>
-    <% if (broadcastSummary) { %>
+    <% if (outreachSummary) { %>
       <div class="alert alert-info">
-        Outreach drafts prepared for <strong><%= broadcastSummary.donorCount %></strong> compatible verified donors. No messages were sent:
-        <strong><%= broadcastSummary.units %> unit(s) of <%= broadcastSummary.bloodGroup %></strong>,
-        urgency <strong><%= broadcastSummary.urgency %></strong>.
+        Outreach drafts prepared for <strong><%= outreachSummary.donorCount %></strong> compatible verified donors. No messages were sent:
+        <strong><%= outreachSummary.units %> unit(s) of <%= outreachSummary.bloodGroup %></strong>,
+        urgency <strong><%= outreachSummary.urgency %></strong>.
       </div>
     <% } %>
 

@@ -15,7 +15,7 @@ export class UserRepository {
    * @param {string} data.email - User's email address.
    * @param {string} data.phone - User's contact phone number.
    * @param {string} data.password_hash - Hashed password for authentication.
-   * @param {string} data.role - Role of the user (e.g., "donor", "recipient", "admin").
+   * @param {string} data.role - Supported role: "patient", "donor", or "admin".
    * @param {string} data.home_address - User’s home address.
    * @param {string} data.blood_type - User’s blood type (e.g., "A", "B", "O", "AB").
    * @param {string} data.rhesus - Rhesus factor ("+" or "-").

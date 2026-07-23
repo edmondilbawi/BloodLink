@@ -1,4 +1,5 @@
 import { validationResult } from "express-validator";
+import { sendApiError, sendValidationErrors } from "../utils/apiResponses.js";
 
 /**
  * @class DonorPledgesController
@@ -25,7 +26,7 @@ export class DonorPledgesController {
   _validate(req, res) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      res.status(400).json({ errors: errors.array() });
+      sendValidationErrors(res, errors);
       return true;
     }
     return false;
@@ -63,7 +64,7 @@ export class DonorPledgesController {
     try {
       if (this._validate(req, res)) return;
       const pledge = await this.service.getPledge(req.params.id);
-      if (!pledge) return res.status(404).json({ message: "Not Found" });
+      if (!pledge) return sendApiError(res, 404, "Donor pledge not found");
       res.json(pledge);
     } catch (e) {
       next(e);
@@ -103,7 +104,7 @@ export class DonorPledgesController {
     try {
       if (this._validate(req, res)) return;
       const updated = await this.service.updatePledge(req.params.id, req.body);
-      if (!updated) return res.status(404).json({ message: "No data found" });
+      if (!updated) return sendApiError(res, 404, "Donor pledge not found");
       res.json(updated);
     } catch (e) {
       next(e);
@@ -124,7 +125,7 @@ export class DonorPledgesController {
     try {
       if (this._validate(req, res)) return;
       const ok = await this.service.deletePledge(req.params.id);
-      if (!ok) return res.status(404).json({ message: "Not Found" });
+      if (!ok) return sendApiError(res, 404, "Donor pledge not found");
       res.status(204).send();
     } catch (e) {
       next(e);

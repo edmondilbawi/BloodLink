@@ -12,7 +12,7 @@ export class UserModel {
    * @param {string} entity.email - User's email address, used for login and communication.
    * @param {string} entity.phone - User’s contact phone number.
    * @param {string} entity.password_hash - Hashed password stored securely in the database.
-   * @param {string} entity.role - Role of the user (e.g., "donor", "recipient", "admin").
+   * @param {string} entity.role - Supported role: "patient", "donor", or "admin".
    * @param {string} entity.home_address - User’s home address.
    * @param {string} entity.blood_type - User’s blood type (e.g., "A", "B", "AB", "O").
    * @param {string} entity.rhesus - User’s Rhesus factor ("+" or "-").

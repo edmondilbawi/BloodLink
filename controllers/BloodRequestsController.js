@@ -1,4 +1,5 @@
 import { validationResult } from "express-validator";
+import { sendApiError, sendValidationErrors } from "../utils/apiResponses.js";
 
 /**
  * Controller class for handling HTTP requests related to Blood Requests.
@@ -23,7 +24,7 @@ export class BloodRequestsController {
   _validate(req, res) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      res.status(400).json({ errors: errors.array() });
+      sendValidationErrors(res, errors);
       return true;
     }
     return false;
@@ -53,7 +54,7 @@ export class BloodRequestsController {
     try {
       const result = await this.service.getRequest(req.params.id);
       if (!result) {
-        return res.status(404).json({ message: "Not Found" });
+        return sendApiError(res, 404, "Blood request not found");
       }
       res.json(result);
     } catch (error) {
@@ -86,7 +87,7 @@ export class BloodRequestsController {
     try {
       const result = await this.service.updateRequest(req.params.id, req.body);
       if (!result) {
-        return res.status(404).json({ message: "Not Found" });
+        return sendApiError(res, 404, "Blood request not found");
       }
       res.json(result);
     } catch (error) {
@@ -104,7 +105,7 @@ export class BloodRequestsController {
     try {
       const ok = await this.service.deleteRequest(req.params.id);
       if (!ok) {
-        return res.status(404).json({ message: "Not Found" });
+        return sendApiError(res, 404, "Blood request not found");
       }
       res.status(204).send();
     } catch (error) {

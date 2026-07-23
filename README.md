@@ -22,6 +22,21 @@ BloodLink is a hospital blood donation and request management platform built wit
 - Helmet and `express-rate-limit`
 - A small application-owned session and double-submit CSRF layer
 
+## Project structure
+
+Server-rendered routes are grouped by responsibility under `routes/web/`:
+
+- `publicRoutes.js` — public hospital pages and request listings
+- `authRoutes.js` — browser registration, login, logout, and role redirects
+- `patientRoutes.js` — patient dashboard and compatibility redirects
+- `donorRoutes.js` — donor profile setup and dashboard
+- `adminRoutes.js` — canonical admin workflow and protected mutations
+- `context.js` — shared repositories, data composition, and rendering helpers
+
+JSON API errors use `{ "error": "Message" }`. Validation failures also include a
+`details` array. Unexpected errors remain generic to clients and are logged only
+on the server.
+
 ## Requirements
 
 - Node.js 20 or newer
@@ -110,6 +125,8 @@ Curated hospital content is included as starter data and is merged with PostgreS
 
 - Sessions and prepared donor notifications are held in process memory, so they do not survive a server restart and are not suitable for multi-instance deployment without a shared session/queue service.
 - Notification records prepare email and WhatsApp-ready content but do not call an external delivery provider.
+- Donations and donor pledges currently have protected administrator APIs but no complete browser workflow.
+- The `patients` table is reserved for future medical-record integration; current patient pages use the account role and do not implement a clinical record system.
 - The supplied hospital text and external image URLs are demonstration content and should be replaced before representing a real medical institution.
 - This is an academic/demo application, not a production medical system; it does not provide clinical decision support or regulatory compliance guarantees.
 

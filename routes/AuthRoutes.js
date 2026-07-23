@@ -1,8 +1,11 @@
 import { Router } from "express";
-import bcrypt from "bcryptjs";
-import { body, validationResult } from "express-validator";
+import { validationResult } from "express-validator";
 import { UserRepository } from "../repositories/UserRepository.js";
 import { authRateLimiter, createSession, registrationRateLimiter, verifyCsrf } from "../middleware/security.js";
+import { apiRegistrationValidators, loginValidators } from "../validators/AuthValidators.js";
+import { normalizePublicRole } from "../utils/roles.js";
+import { sendApiError, sendValidationErrors } from "../utils/apiResponses.js";
+import { hashPassword, passwordMatches } from "../utils/passwords.js";
 
 const repo = new UserRepository();
 export const authRoutes = Router();
@@ -28,31 +31,22 @@ authRoutes.post(
   "/register",
   registrationRateLimiter,
   verifyCsrf,
-  [
-    body("full_name").trim().notEmpty(),
-    body("email").trim().isEmail().normalizeEmail(),
-    body("phone").trim().isString().notEmpty(),
-    body("password").isLength({ min: 8 }),
-    body("role").optional().isIn(["patient", "donor"]),
-    body("home_address").trim().isString().notEmpty(),
-    body("blood_type").isIn(["A", "B", "AB", "O"]),
-    body("rhesus").isIn(["+", "-"])
-  ],
-  async (req, res) => {
+  apiRegistrationValidators(),
+  async (req, res, next) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    if (!errors.isEmpty()) return sendValidationErrors(res, errors);
 
     try {
       const existingUser = await repo.findByEmail(req.body.email);
-      if (existingUser) return res.status(409).json({ message: "Email already registered" });
+      if (existingUser) return sendApiError(res, 409, "Email already registered");
 
-      const hashed = bcrypt.hashSync(req.body.password, 10);
+      const hashed = hashPassword(req.body.password);
       const userData = {
         full_name: req.body.full_name,
         email: req.body.email,
         phone: req.body.phone,
         password_hash: hashed,
-        role: req.body.role === "donor" ? "donor" : "patient",
+        role: normalizePublicRole(req.body.role),
         home_address: req.body.home_address,
         blood_type: req.body.blood_type,
         rhesus: req.body.rhesus
@@ -62,8 +56,7 @@ authRoutes.post(
       createSession(res, newUser);
       return res.status(201).json({ user: newUser.toSafeObject() });
     } catch (error) {
-      console.error(error);
-      return res.status(500).json({ message: "Server error during registration" });
+      return next(error);
     }
   }
 );
@@ -84,27 +77,23 @@ authRoutes.post(
   "/login",
   authRateLimiter,
   verifyCsrf,
-  [
-    body("email").isEmail(),
-    body("password").isString()
-  ],
-  async (req, res) => {
+  loginValidators(),
+  async (req, res, next) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    if (!errors.isEmpty()) return sendValidationErrors(res, errors);
 
     try {
       const user = await repo.findByEmail(req.body.email);
 
-      if (!user) return res.status(401).json({ message: "Invalid email or password" });
+      if (!user) return sendApiError(res, 401, "Invalid email or password");
 
-      const validPassword = bcrypt.compareSync(req.body.password, user.password_hash);
-      if (!validPassword) return res.status(401).json({ message: "Invalid email or password" });
+      const validPassword = passwordMatches(req.body.password, user.password_hash);
+      if (!validPassword) return sendApiError(res, 401, "Invalid email or password");
 
       createSession(res, user);
       return res.json({ message: "Login successful", user: user.toSafeObject() });
     } catch (error) {
-      console.error(error);
-      return res.status(500).json({ message: "Server error during login" });
+      return next(error);
     }
   }
 );

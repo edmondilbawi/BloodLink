@@ -70,10 +70,13 @@ app.get("/health", async (req, res) => {
     if (healthy) {
       res.status(200).json({ status: "UP", db: "CONNECTED" });
     } else {
-      res.status(500).json({ status: "DOWN", db: "FAILED" });
+      res
+        .status(500)
+        .json({ status: "DOWN", db: "FAILED", error: "Health check failed" });
     }
-  } catch (err) {
-    res.status(500).json({ status: "DOWN", error: err.message });
+  } catch (error) {
+    console.error("Health check failed:", error);
+    res.status(500).json({ status: "DOWN", error: "Health check failed" });
   }
 });
 
@@ -125,7 +128,9 @@ export const errorHandler = (err, req, res, next) => {
   }
 
   if (isApiRoute || req.accepts(["html", "json"]) === "json") {
-    return res.status(status).json({ error: message });
+    const payload = { error: message };
+    if (!isUnexpected && err?.details) payload.details = err.details;
+    return res.status(status).json(payload);
   }
 
   return res.status(status).render("pages/error", {
