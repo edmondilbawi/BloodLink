@@ -1,57 +1,155 @@
-# BloodLink Web
+# BloodLink
 
-BloodLink is a hospital blood donation and request management platform built
-with Express, EJS, Bootstrap, and PostgreSQL. It combines sample information for
-**Ilbawi's Hospital** with role-protected patient, donor, and administrator
-experiences.
+BloodLink is a hospital blood donation and donor outreach management platform built with Express, EJS, PostgreSQL, and role-based access control.
 
-## Demo identity and project contact
+## Overview
 
-- Product/platform: **BloodLink**
-- Demo hospital: **Ilbawi's Hospital**
-- Project contact: **Edmond Ilbawi**
-- Email: [edmondilbawi@gmail.com](mailto:edmondilbawi@gmail.com)
-- LinkedIn: [www.linkedin.com/in/edmond-ilbawi-ba2788300](https://www.linkedin.com/in/edmond-ilbawi-ba2788300)
-- GitHub: [github.com/edmondilbawi](https://github.com/edmondilbawi)
-- Location: **Lebanon**
+BloodLink brings core blood-donation coordination workflows into one structured web application. Patients and donors can create role-specific accounts, donors can complete profiles with blood-group and availability information, and hospital administrators can review operational data through a protected dashboard.
 
-Ilbawi's Hospital is the demo hospital identity used by this academic showcase.
-No telephone number is published as a hospital or project contact.
+The platform combines blood inventory tracking, emergency blood request management, donor eligibility checks, ABO/Rh compatibility matching, administrator review, and outreach draft preparation. Its server-rendered interface keeps public hospital information and authenticated workflows consistent across desktop and mobile layouts.
+
+BloodLink is implemented for **Ilbawi's Hospital** as an academic software engineering showcase.
+
+> BloodLink was built as an academic software engineering project and is designed for local showcase and review. It is not intended for real emergency use or clinical deployment without further compliance, auditing, and production infrastructure.
+
+## Screenshots
+
+### Landing Page
+
+![BloodLink landing page](docs/screenshots/landing-page.png)
+
+Public hospital overview with BloodLink identity and primary patient and donor actions.
+
+### Doctor Directory
+
+![BloodLink doctor directory](docs/screenshots/doctor-directory.png)
+
+Filterable clinical directory with locally maintained specialty artwork.
+
+### Donor Registration
+
+![BloodLink donor registration](docs/screenshots/donor-registration.png)
+
+Role-specific account creation leading into donor profile completion and eligibility review.
+
+### Admin Dashboard
+
+![BloodLink administrator dashboard](docs/screenshots/admin-dashboard.png)
+
+Protected operational view for local-review requests, donor eligibility, hospital data, and outreach preparation.
+
+### Blood Inventory Management
+
+![BloodLink blood inventory management](docs/screenshots/inventory-management.png)
+
+Structured inventory controls and status indicators for all eight ABO/Rh blood groups.
 
 ## Features
 
-- Public hospital landing page, services, doctor directory, inventory summary, and emergency request list
-- Patient and donor registration and password-based login
-- Donor profile setup with blood group, location, eligibility, and 56-day cooldown tracking
-- Administrator dashboard for blood inventory, doctors, services, donors, and emergency outreach drafts
-- ABO/Rh compatibility matching across every donor/recipient combination
-- PostgreSQL-backed accounts, donor profiles, blood requests, inventory, doctors, and services
-- Protected JSON APIs with administrator or owner authorization
-- Password hashing, opaque HTTP-only sessions, CSRF protection, authentication rate limiting, and security headers
+### Public Portal
 
-## Tech stack
+- Hospital landing page
+- Doctor directory
+- Services directory
+- Patient and donor registration
+- Contact page
+- Public blood inventory summary and emergency request view
 
-- Node.js and Express 5
-- EJS and Bootstrap 5
-- PostgreSQL with `pg`
-- `bcryptjs` for password hashing
-- Helmet and `express-rate-limit`
-- A small application-owned session and double-submit CSRF layer
+### Donor Workflow
 
-## Project structure
+- Donor profile completion
+- Blood group and eligibility fields
+- Availability and 56-day donation-cooldown tracking
+- Hospital verification requirement before matching
+- Role-aware donor dashboard
 
-Server-rendered routes are grouped by responsibility under `routes/web/`:
+### Admin Workflow
 
-- `publicRoutes.js` — public hospital pages and request listings
-- `authRoutes.js` — browser registration, login, logout, and role redirects
-- `patientRoutes.js` — patient dashboard and compatibility redirects
-- `donorRoutes.js` — donor profile setup and dashboard
-- `adminRoutes.js` — canonical admin workflow and protected mutations
-- `context.js` — shared repositories, data composition, and rendering helpers
+- Protected administrator authentication
+- Emergency blood request management
+- Blood inventory controls
+- Doctor and service management
+- Eligibility and blood-compatibility review
+- Eligible donor outreach draft preparation
 
-JSON API errors use `{ "error": "Message" }`. Validation failures also include a
-`details` array. Unexpected errors remain generic to clients and are logged only
-on the server.
+### Security and Reliability
+
+- Password hashing
+- Session-based authentication
+- Role-based access control
+- CSRF protection
+- Login and registration rate limiting
+- Generic server error responses
+- PostgreSQL persistence
+- Automated test coverage
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | Node.js, Express 5 |
+| Frontend | EJS, Bootstrap 5, local SVG assets |
+| Database | PostgreSQL with `pg` |
+| Security | `bcryptjs`, Helmet, CSRF protection, rate limiting |
+| Testing | Node test suite, project smoke checks, compatibility tests |
+
+## Architecture Overview
+
+BloodLink uses a layered Express architecture that separates HTTP concerns from persistence and domain rules:
+
+- **Express application** registers shared middleware, web routes, JSON API routes, static assets, health checks, and centralized error handling.
+- **EJS views** render the public portal and authenticated patient, donor, and administrator workflows on the server.
+- **Web route modules** under `routes/web/` are separated by public, authentication, patient, donor, and administrator responsibility.
+- **API route modules** expose domain-specific JSON endpoints for users, donor profiles, pledges, donations, blood requests, doctors, services, and inventory.
+- **Middleware** manages opaque sessions, CSRF verification, role authorization, administrator API access, and authentication throttling.
+- **Repositories** isolate PostgreSQL operations for each domain and keep persistence logic out of route handlers.
+- **Compatibility logic** applies ABO/Rh rules and fail-closed donor eligibility requirements before a donor can be included in outreach preparation.
+
+```mermaid
+flowchart LR
+    Browser["Browser"] --> Web["Web routes"]
+    ApiClient["API client"] --> API["JSON API routes"]
+    Web --> Security["Session, CSRF, authorization, and rate-limit middleware"]
+    API --> Security
+    Security --> Services["Controllers and domain services"]
+    Services --> Matching["Eligibility and compatibility logic"]
+    Services --> Repositories["PostgreSQL repositories"]
+    Repositories --> Database[("PostgreSQL")]
+    Web --> Views["Server-rendered EJS views"]
+```
+
+## Security Highlights
+
+- Password hashes are never serialized in API responses.
+- Public registration accepts patient and donor roles and cannot create administrator accounts.
+- Administrator web routes require an authenticated administrator session.
+- CSRF protection is applied to browser forms and session-authenticated protected API mutations.
+- Login and registration throttling reduce brute-force and automated account-creation attempts.
+- Donor matching fails closed unless profile completeness, blood group, eligibility, availability, cooldown, and hospital verification requirements are satisfied.
+- Internal server errors are logged server-side and sanitized before reaching clients.
+- Session cookies are opaque and HTTP-only, with `SameSite=Lax`; production mode also enables the `Secure` attribute.
+- Helmet supplies baseline HTTP security headers.
+
+## Project Structure
+
+```text
+BloodLink/
+├── config/          # Database configuration and health checks
+├── controllers/     # JSON API request handling
+├── data/            # Curated hospital presentation data
+├── database/        # PostgreSQL schema
+├── middleware/      # Sessions, CSRF, authorization, and rate limits
+├── models/          # Domain model mapping
+├── public/          # Styles, favicon assets, and local illustrations
+├── repositories/    # PostgreSQL data access
+├── routes/
+│   └── web/         # Public and role-specific browser routes
+├── scripts/         # Project validation and database setup
+├── services/        # Application and domain services
+├── test/            # Security and critical-workflow tests
+├── utils/           # Matching, roles, navigation, and API helpers
+└── views/           # EJS layouts, pages, and reusable partials
+```
 
 ## Requirements
 
@@ -59,55 +157,53 @@ on the server.
 - npm
 - PostgreSQL 14 or newer
 
-## Local setup
+## Getting Started
 
-1. Clone this branch and enter the project directory:
+Clone the repository, switch to the Express web branch, and install dependencies:
 
-   ```bash
-   git clone --branch express-web-version https://github.com/edmondilbawi/BloodLink.git
-   cd BloodLink
-   ```
+```bash
+git clone https://github.com/edmondilbawi/BloodLink.git
+cd BloodLink
+git checkout express-web-version
+npm install
+copy .env.example .env
+```
 
-2. Install dependencies:
+Open `.env` and replace every example value with local configuration. Use long, unique values for `ADMIN_PASSWORD` and `ADMIN_API_KEY`, and never commit the completed file.
 
-   ```bash
-   npm install
-   ```
+Create the PostgreSQL database named by `PGDATABASE`, apply the schema, and start BloodLink:
 
-3. Copy `.env.example` to `.env` and replace every placeholder with a local value. Use long random values for `ADMIN_PASSWORD` and `ADMIN_API_KEY`.
+```bash
+npm run db:setup
+npm start
+```
 
-4. Create the PostgreSQL database named in `PGDATABASE`, then apply the schema:
+Open `http://localhost:4000`. The application health endpoint is available at `http://localhost:4000/health`. For automatic restart during development, run `npm run dev`.
 
-   ```bash
-   npm run db:setup
-   ```
-
-5. Start the application:
-
-   ```bash
-   npm start
-   ```
-
-6. Open `http://localhost:4000`. The health endpoint is available at `http://localhost:4000/health`.
-
-For automatic restart during development, use `npm run dev`.
-
-## Environment variables
+### Environment Variables
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT` | HTTP port; defaults to `4000` |
-| `NODE_ENV` | Use `production` to enable secure cookies and disable demo fallbacks |
-| `DEMO_MODE` | Optional local-only curated-data fallback (`true`/`false`) |
-| `ADMIN_PASSWORD` | Local administrator dashboard password; no default exists |
-| `ADMIN_API_KEY` | Optional key for administrative API automation |
+| `PORT` | Application port; defaults to `4000` |
+| `NODE_ENV` | Runtime environment; production mode enables secure-cookie behavior |
+| `DEMO_MODE` | Optional local showcase-data fallback, disabled in production |
+| `ADMIN_PASSWORD` | Local administrator dashboard credential; no default is provided |
+| `ADMIN_API_KEY` | Optional credential for authorized administrative API automation |
 | `PGHOST` | PostgreSQL host |
 | `PGPORT` | PostgreSQL port |
 | `PGDATABASE` | PostgreSQL database name |
 | `PGUSER` | PostgreSQL user |
 | `PGPASSWORD` | PostgreSQL password |
 
-## Verification
+## Application Access
+
+Patients and donors register through `/register`. Donors are directed to profile completion after account creation, and matching begins after hospital verification and all eligibility conditions are satisfied.
+
+The administrator signs in through `/admin` using the locally configured `ADMIN_PASSWORD`. No account password or administrator credential is committed to the repository. Administrative API requests may use an administrator session or the configured `ADMIN_API_KEY` in the `x-admin-key` header; session-authenticated mutations also require the CSRF token issued by BloodLink.
+
+## Testing
+
+Run the complete local verification sequence:
 
 ```bash
 npm run check
@@ -115,76 +211,54 @@ npm test
 npm audit
 ```
 
-The automated suite checks JavaScript and EJS syntax, password serialization, all 64 blood compatibility combinations, fail-closed donor eligibility, throttling, access control, CSRF enforcement, safe error responses, and baseline headers.
+The current suite covers:
 
-## Accounts and administration
+- All 64 ABO/Rh blood compatibility combinations
+- Login and registration throttling
+- Fail-closed donor eligibility matching
+- CSRF behavior for JSON and browser requests
+- Consistent API error formats
+- Administrator route protection
+- Role normalization and safe role-aware navigation
+- Password serialization safeguards
+- Generic handling of unexpected server errors
+- Local visual-asset and approved-contact checks
 
-Patients and donors register through `/register`. Donors are then directed to profile setup. A donor is matchable only when the persisted profile has a valid blood group, explicit `Available` status, eligibility set to true, a satisfied cooldown, and `is_verified=true`; new profiles require hospital verification. The local administrator signs in at `/admin` using `ADMIN_PASSWORD`; there is no hardcoded or default administrator credential.
+`npm run check` validates JavaScript and EJS syntax in addition to the automated Node test suite.
 
-The JSON APIs use the same role checks. Administrative API requests may authenticate with an administrator session, or with the locally configured `ADMIN_API_KEY` sent in the `x-admin-key` header. Session-authenticated mutations also require the CSRF token issued by the application.
+## Data and Outreach Behavior
 
-## Demo accounts
+PostgreSQL stores accounts, donor profiles, blood requests, blood inventory, doctors, services, pledges, and donation records. A failed write is surfaced to the user and is never presented as a successful operation.
 
-No account password is committed. Create a patient or donor locally through `/register`, and configure the local administrator password through `ADMIN_PASSWORD`.
+Administrator-created emergency requests are evaluated against donor blood compatibility and eligibility rules. BloodLink prepares email and WhatsApp-ready outreach content for eligible donors; delivery through external providers remains an explicit production integration boundary. Any user-initiated WhatsApp preview link is never opened automatically.
 
-## Screenshots
+Hospital and clinical artwork is stored locally under `public/assets/illustrations/`. Bootstrap and Bootstrap Icons are the current browser-delivered UI dependencies.
 
-No screenshots are committed yet. This avoids accidentally publishing local
-account details, donor contact data, or administrator credentials. The planned
-portfolio set is:
+## Current Scope and Production Considerations
 
-- `docs/screenshots/01-landing-desktop.png` — public BloodLink landing page at
-  1440 px
-- `docs/screenshots/02-landing-mobile.png` — public landing page at 390 px
-- `docs/screenshots/03-patient-dashboard.png` — patient navigation and sample
-  doctor cards
-- `docs/screenshots/04-donor-profile.png` — donor profile setup using fictional
-  values
-- `docs/screenshots/05-admin-overview.png` — admin metrics and empty/prepared
-  request states with fictional data only
-- `docs/screenshots/06-admin-inventory.png` — sample inventory and confirmation
-  feedback
+BloodLink is ready for local review and portfolio presentation. Before any real deployment, the following would be required:
 
-Before adding any screenshot, start from a clean local database or curated demo
-data, use only `.example` addresses and fictional phone numbers, hide browser
-password prompts, and review the full image for tokens, cookies, personal data,
-and local filesystem paths.
+- Persistent distributed session storage
+- External email and WhatsApp provider integration
+- Production logging, monitoring, and alerting
+- Deployment and infrastructure hardening
+- Healthcare compliance, security auditing, and privacy review
+- Real hospital identity and operational data integration
+- Backup, restore, and disaster-recovery strategy
+- Multi-instance coordination for outreach records and background work
 
-## Data behavior
+These boundaries keep the current implementation focused on a reviewable software-engineering scope while documenting the operational controls expected of a production healthcare platform.
 
-Normal operation requires PostgreSQL. A failed write is surfaced to the user and is never presented as a successful save. Set `DEMO_MODE=true` only for a local presentation without a database; production mode always disables demo fallbacks.
+## Contact
 
-Curated, explicitly fictional hospital content is included as starter data and
-is merged with PostgreSQL-backed doctors, services, and inventory.
-Administrator changes are stored in PostgreSQL. Doctor, service, and hospital
-artwork uses lightweight repository-owned SVG illustrations under
-`public/assets/illustrations/`.
+BloodLink uses **Ilbawi's Hospital** as its consistent project hospital identity.
 
-## External dependencies in the browser
-
-Clinical and profile imagery is local, so the interface does not depend on
-third-party photo hosts. The browser still loads Bootstrap 5.3.3 CSS and
-JavaScript plus Bootstrap Icons 1.11.3 from the jsDelivr CDN. Prepared outreach
-records can expose a user-initiated `wa.me` preview link in authenticated
-dashboards; BloodLink does not open it automatically and does not send a
-message. These are the only intentional external browser resources/actions in
-the current showcase.
-
-## Current limitations
-
-- Sessions and prepared donor notifications are held in process memory, so they do not survive a server restart and are not suitable for multi-instance deployment without a shared session/queue service.
-- Notification records prepare email and WhatsApp-ready content but do not call an external delivery provider.
-- Donations and donor pledges currently have protected administrator APIs but no complete browser workflow.
-- The `patients` table is reserved for future medical-record integration; current patient pages use the account role and do not implement a clinical record system.
-- Ilbawi's Hospital is a demo identity; its doctors, services, inventory,
-  requests, and schedules are demonstration content and must not be represented
-  as a real operating medical institution.
-- This is an academic/demo application, not a production medical system; it does not provide clinical decision support or regulatory compliance guarantees.
-
-## Security notes
-
-Passwords are hashed, sensitive routes require role-aware authorization, user API responses are sanitized, form mutations use CSRF protection, and authentication endpoints are rate-limited. Never commit `.env`, database exports, logs, private keys, or real patient/donor data. The repository ignores these files by default. Rotate any credential that may previously have been shared outside the local machine.
+- **Edmond Ilbawi**
+- [edmondilbawi@gmail.com](mailto:edmondilbawi@gmail.com)
+- [www.linkedin.com/in/edmond-ilbawi-ba2788300](https://www.linkedin.com/in/edmond-ilbawi-ba2788300)
+- [https://github.com/edmondilbawi](https://github.com/edmondilbawi)
+- **Lebanon**
 
 ## License
 
-MIT
+This project is available under the [MIT License](LICENSE).
