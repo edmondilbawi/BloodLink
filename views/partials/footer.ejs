@@ -3,10 +3,10 @@
     <div class="row g-4 align-items-start">
       <div class="col-12 col-lg-5">
         <div class="brand-mark footer-brand mb-3">
-          <span class="brand-icon"><i class="bi bi-plus-lg"></i></span>
+          <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
           <span>
-            <strong>My Hospital</strong>
-            <small>Hospital portal and BloodLink network</small>
+            <strong>BloodLink</strong>
+            <small>Academic hospital showcase</small>
           </span>
         </div>
         <p class="footer-copy mb-0">
@@ -21,20 +21,20 @@
       </div>
       <div class="col-6 col-lg-2">
         <h2 class="footer-heading">BloodLink</h2>
-        <a href="/donor/register">Donor registration</a>
+        <a href="<%= donorCta.href %>"><%= donorCta.label %></a>
         <a href="/donor/dashboard">Donor dashboard</a>
         <a href="/admin">Hospital admin</a>
       </div>
       <div class="col-12 col-lg-3">
         <h2 class="footer-heading">Contact</h2>
-        <p class="mb-1">Emergency: <a href="tel:+15559112222">+1 555 911 2222</a></p>
-        <p class="mb-1">Main line: <a href="tel:+15550148200">+1 555 014 8200</a></p>
-        <p class="mb-0"><a href="mailto:care@myhospital.example">care@myhospital.example</a></p>
+        <p class="mb-1">Sample emergency: <a href="tel:+15550100911">+1 555 010 0911</a></p>
+        <p class="mb-1">Sample main line: <a href="tel:+15550100200">+1 555 010 0200</a></p>
+        <p class="mb-0"><a href="mailto:portal@bloodlink.example">portal@bloodlink.example</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <%= new Date().getFullYear() %> My Hospital.</span>
-      <span>Built for responsive web deployment.</span>
+      <span>&copy; <%= new Date().getFullYear() %> BloodLink academic showcase.</span>
+      <span>Sample data only · Not a production medical system.</span>
     </div>
   </div>
 </footer>

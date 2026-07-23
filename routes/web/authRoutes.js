@@ -84,7 +84,11 @@ export const registerAuthRoutes = (router) => {
   });
 
   router.get("/register", (req, res) => {
-    renderRegisterForm(res, { values: { role: "patient" } });
+    const role = req.query.role === "donor" ? "donor" : "patient";
+    renderRegisterForm(res, {
+      values: { role },
+      donorIntent: role === "donor"
+    });
   });
 
   router.post(
@@ -104,6 +108,7 @@ export const registerAuthRoutes = (router) => {
 
       if (!validation.isEmpty()) {
         return renderRegisterForm(res, {
+          status: 400,
           errors: formatErrors(validation),
           values
         });
@@ -113,6 +118,7 @@ export const registerAuthRoutes = (router) => {
         const existingUser = await safeFindUserByEmail(values.email);
         if (existingUser) {
           return renderRegisterForm(res, {
+            status: 409,
             errors: { email: "This email address is already registered" },
             values
           });
@@ -137,6 +143,7 @@ export const registerAuthRoutes = (router) => {
       } catch (error) {
         console.error("Failed to register user via UI:", error);
         return renderRegisterForm(res, {
+          status: 503,
           formError:
             "Unable to create your account right now. Please try again later.",
           values

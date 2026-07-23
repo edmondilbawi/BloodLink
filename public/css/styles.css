@@ -18,7 +18,15 @@
 body {
   background: #fff;
   color: var(--hospital-ink);
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 a {
@@ -29,6 +37,28 @@ a {
 a:hover,
 a:focus {
   color: var(--hospital-blue-dark);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(11, 92, 171, 0.45);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  background: #fff;
+  border: 2px solid var(--hospital-blue);
+  border-radius: 0 0 8px 0;
+  left: 0;
+  padding: 0.65rem 1rem;
+  position: fixed;
+  top: 0;
+  transform: translateY(-140%);
+  transition: transform 120ms ease;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 .site-main {
@@ -43,6 +73,22 @@ a:focus {
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid rgba(217, 227, 238, 0.85);
   backdrop-filter: blur(16px);
+}
+
+.demo-banner {
+  background: #eef6ff;
+  border-bottom: 1px solid #cfe2f5;
+  color: #24496e;
+  font-size: 0.84rem;
+  padding: 0.55rem 0;
+}
+
+.demo-banner .container {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  text-align: center;
 }
 
 .brand-mark {
@@ -106,6 +152,11 @@ a:focus {
 .btn {
   border-radius: 8px;
   font-weight: 700;
+  min-height: 44px;
+}
+
+.btn-sm {
+  min-height: 38px;
 }
 
 .btn-primary,
@@ -183,8 +234,8 @@ a:focus {
 
 .hero {
   background:
-    linear-gradient(90deg, rgba(7, 44, 84, 0.9), rgba(8, 77, 133, 0.64) 48%, rgba(7, 44, 84, 0.3)),
-    url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1800&q=82") center/cover;
+    radial-gradient(circle at 82% 18%, rgba(72, 196, 220, 0.35), transparent 31%),
+    linear-gradient(125deg, #072c54 0%, #0b5cab 58%, #0c7f98 100%);
   color: #fff;
   min-height: calc(100vh - 74px);
   padding: 7rem 0 4rem;
@@ -284,7 +335,6 @@ a:focus {
 .info-card,
 .doctor-card,
 .service-card,
-.testimonial-card,
 .metric-card,
 .dashboard-panel,
 .auth-card,
@@ -299,7 +349,6 @@ a:focus {
 }
 
 .info-card,
-.testimonial-card,
 .metric-card,
 .dashboard-panel {
   height: 100%;
@@ -409,6 +458,7 @@ a:focus {
 .form-select {
   border-color: #cbd8e5;
   border-radius: 8px;
+  min-height: 44px;
 }
 
 .form-control:focus,
@@ -420,8 +470,8 @@ a:focus {
 .auth-shell {
   align-items: center;
   background:
-    linear-gradient(90deg, rgba(246, 249, 252, 0.94), rgba(246, 249, 252, 0.88)),
-    url("https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1600&q=80") center/cover;
+    radial-gradient(circle at 15% 20%, rgba(12, 138, 166, 0.12), transparent 34%),
+    linear-gradient(135deg, #f6f9fc, #eef6ff);
   display: flex;
   min-height: calc(100vh - 74px);
   padding: 4rem 0;
@@ -440,6 +490,40 @@ a:focus {
 .required-star {
   color: var(--hospital-red);
   font-weight: 700;
+}
+
+.demo-notice {
+  background: #f7faff;
+  border: 1px solid #cfe2f5;
+  border-left: 4px solid var(--hospital-blue);
+  border-radius: 8px;
+  color: #385470;
+  padding: 0.9rem 1rem;
+}
+
+.empty-state {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px dashed #b9c9d9;
+  border-radius: 8px;
+  color: var(--hospital-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 150px;
+  padding: 1.4rem;
+  text-align: center;
+}
+
+.empty-state > .bi {
+  color: var(--hospital-blue);
+  font-size: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.empty-state h2,
+.empty-state h3 {
+  color: var(--hospital-ink);
 }
 
 .badge.bg-high,
@@ -489,6 +573,7 @@ a:focus {
 
 .table {
   --bs-table-color: var(--hospital-ink);
+  min-width: 560px;
 }
 
 .table thead th {
@@ -562,6 +647,11 @@ a:focus {
     width: 100%;
   }
 
+  .navbar-collapse {
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+
   .hero {
     min-height: auto;
     padding: 5.5rem 0 3rem;
@@ -578,11 +668,12 @@ a:focus {
   }
 
   .section-band {
-    padding: 3.2rem 0;
+    padding: 2.8rem 0;
   }
 
   .hero h1 {
-    font-size: 2.6rem;
+    font-size: clamp(2.25rem, 12vw, 3rem);
+    line-height: 1;
   }
 
   .hero-actions .btn {
@@ -595,5 +686,32 @@ a:focus {
 
   .auth-card {
     padding: 1rem;
+  }
+
+  .auth-shell {
+    align-items: flex-start;
+    min-height: auto;
+    padding: 2.5rem 0;
+  }
+
+  .demo-banner {
+    font-size: 0.76rem;
+  }
+
+  .dashboard-panel {
+    padding: 1rem;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

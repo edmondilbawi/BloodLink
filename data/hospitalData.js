@@ -1,13 +1,13 @@
 import { isBloodCompatible } from "../services/utils/bloodMatching.js";
 
 export const HOSPITAL = {
-  name: "My Hospital",
-  tagline: "Advanced care. Faster emergency response.",
-  phone: "+1 555 014 8200",
-  emergencyPhone: "+1 555 911 2222",
-  email: "care@myhospital.example",
-  address: "1200 Wellness Avenue, Medical District",
-  hours: "24/7 emergency care, outpatient clinics Mon-Sat"
+  name: "BloodLink Sample Hospital",
+  tagline: "Academic hospital and donor-workflow showcase.",
+  phone: "+1 555 010 0200",
+  emergencyPhone: "+1 555 010 0911",
+  email: "portal@bloodlink.example",
+  address: "100 Demo Avenue, Sample Medical District",
+  hours: "Sample hours: Mon-Sat, 08:00-18:00"
 };
 
 export const BLOOD_GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
@@ -25,8 +25,8 @@ const doctors = [
     bio: "Consultant cardiologist focused on preventive cardiology, heart failure, and post-ICU cardiac recovery.",
     consultation_fee: 145,
     phone: "+15550148201",
-    email: "maya.haddad@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/women/68.jpg",
+    email: "maya.haddad@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "cardiology"
   },
   {
@@ -41,8 +41,8 @@ const doctors = [
     bio: "Neurologist specializing in stroke care, epilepsy, migraine clinics, and neurodiagnostic planning.",
     consultation_fee: 160,
     phone: "+15550148202",
-    email: "daniel.brooks@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/men/32.jpg",
+    email: "daniel.brooks@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "neurology"
   },
   {
@@ -57,8 +57,8 @@ const doctors = [
     bio: "Pediatrician providing newborn care, childhood immunization, and acute pediatric assessment.",
     consultation_fee: 95,
     phone: "+15550148203",
-    email: "leila.mansour@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/women/44.jpg",
+    email: "leila.mansour@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "pediatrics"
   },
   {
@@ -73,8 +73,8 @@ const doctors = [
     bio: "Orthopedic surgeon for sports injuries, trauma stabilization, joint pain, and post-fracture recovery.",
     consultation_fee: 155,
     phone: "+15550148204",
-    email: "omar.khalil@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/men/45.jpg",
+    email: "omar.khalil@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "orthopedics"
   },
   {
@@ -89,8 +89,8 @@ const doctors = [
     bio: "Medical oncologist coordinating diagnosis, chemotherapy plans, and multidisciplinary tumor boards.",
     consultation_fee: 175,
     phone: "+15550148205",
-    email: "sofia.alvarez@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/women/52.jpg",
+    email: "sofia.alvarez@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "oncology"
   },
   {
@@ -105,8 +105,8 @@ const doctors = [
     bio: "Diagnostic radiologist overseeing MRI, CT, ultrasound, and emergency imaging protocols.",
     consultation_fee: 120,
     phone: "+15550148206",
-    email: "karim.nassar@myhospital.example",
-    profile_image: "https://randomuser.me/api/portraits/men/57.jpg",
+    email: "karim.nassar@bloodlink.example",
+    profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "radiology"
   }
 ];
@@ -117,7 +117,7 @@ const services = [
     name: "Cardiology",
     summary: "Heart diagnostics, interventional planning, and chronic cardiac care.",
     description: "Our cardiology department combines rapid diagnostics, consultant-led treatment planning, and long-term prevention programs for cardiac patients.",
-    image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Heart failure management", "Chest pain assessment", "Hypertension clinics", "Cardiac rehabilitation"],
     tests: ["ECG", "Echocardiogram", "Stress Test", "Blood Test"],
     doctorIds: [1]
@@ -127,7 +127,7 @@ const services = [
     name: "Neurology",
     summary: "Specialist care for stroke, epilepsy, headaches, and nerve disorders.",
     description: "Neurology teams support emergency stroke pathways, outpatient diagnostics, and coordinated care for complex neurological disease.",
-    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Stroke assessment", "Epilepsy care", "Migraine clinics", "Neuro-rehabilitation"],
     tests: ["MRI", "CT Scan", "EEG", "Blood Test"],
     doctorIds: [2]
@@ -137,7 +137,7 @@ const services = [
     name: "Orthopedics",
     summary: "Bone, joint, trauma, spine, and sports injury care.",
     description: "Orthopedics handles fracture stabilization, joint pain programs, sports medicine, and coordinated rehabilitation after injury or surgery.",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Fracture care", "Joint pain treatment", "Sports injury clinics", "Post-surgery rehabilitation"],
     tests: ["X-Ray", "MRI", "CT Scan", "Ultrasound"],
     doctorIds: [4]
@@ -147,7 +147,7 @@ const services = [
     name: "Radiology",
     summary: "MRI, CT, X-Ray, ultrasound, and emergency imaging.",
     description: "Radiology provides high-resolution imaging with fast reporting for emergency, inpatient, and outpatient care pathways.",
-    image: "https://images.unsplash.com/photo-1583912267550-d6c2ac7a61e2?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Diagnostic imaging", "Emergency scan protocols", "Image-guided referrals", "Preventive screening"],
     tests: ["MRI", "CT Scan", "X-Ray", "Ultrasound"],
     doctorIds: [6]
@@ -157,7 +157,7 @@ const services = [
     name: "Oncology",
     summary: "Cancer diagnosis, chemotherapy planning, and follow-up clinics.",
     description: "The oncology service coordinates diagnostics, treatment plans, infusion services, and survivorship follow-up through multidisciplinary teams.",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Chemotherapy planning", "Tumor board review", "Symptom control", "Survivorship care"],
     tests: ["CT Scan", "MRI", "Blood Test", "Ultrasound"],
     doctorIds: [5]
@@ -165,9 +165,9 @@ const services = [
   {
     slug: "emergency",
     name: "Emergency",
-    summary: "24/7 triage, trauma stabilization, and urgent transfusion coordination.",
-    description: "Emergency medicine provides immediate triage, resuscitation, diagnostic access, and direct coordination with the BloodLink donor alert system.",
-    image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80",
+    summary: "Sample triage, trauma stabilization, and urgent transfusion coordination.",
+    description: "This sample emergency service demonstrates triage, resuscitation, diagnostic access, and coordination with BloodLink donor-outreach drafts.",
+    image: "/assets/clinical-service.svg",
     treatments: ["Trauma stabilization", "Critical care triage", "Urgent transfusion support", "Observation care"],
     tests: ["Blood Test", "ECG", "X-Ray", "CT Scan"],
     doctorIds: []
@@ -177,7 +177,7 @@ const services = [
     name: "Pediatrics",
     summary: "Child health, newborn care, vaccination, and pediatric emergency assessment.",
     description: "Pediatric care covers newborn follow-up, child development, vaccination, acute illness, and coordination with specialty teams.",
-    image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/clinical-service.svg",
     treatments: ["Newborn care", "Vaccination", "Childhood illness clinics", "Growth monitoring"],
     tests: ["Blood Test", "Ultrasound", "X-Ray", "ECG"],
     doctorIds: [3]

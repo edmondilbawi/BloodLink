@@ -1,6 +1,10 @@
 import crypto from "node:crypto";
 import { rateLimit } from "express-rate-limit";
 import { normalizeRole } from "../utils/roles.js";
+import {
+  accountNavigationForSession,
+  donorCtaForSession
+} from "../utils/navigation.js";
 
 const SESSION_COOKIE = "mh_session";
 const CSRF_COOKIE = "mh_csrf";
@@ -109,6 +113,8 @@ export const destroySession = (req, res) => {
 export const attachSession = (req, res, next) => {
   req.session = getSession(req);
   res.locals.session = req.session;
+  res.locals.donorCta = donorCtaForSession(req.session);
+  res.locals.accountNavigation = accountNavigationForSession(req.session);
   next();
 };
 

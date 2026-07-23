@@ -5,13 +5,14 @@
       <div class="col-12 col-lg-7">
         <p class="section-kicker">Find a Doctor</p>
         <h1 class="section-title display-6 mb-2">Doctor directory</h1>
-        <p class="section-copy mb-0">Browse hospital doctors. This is display-only; call the hospital manually for appointments.</p>
+        <p class="section-copy mb-0">Browse fictional doctor profiles. This is display-only and does not book appointments.</p>
       </div>
       <div class="col-12 col-lg-5 text-lg-end">
         <a class="btn btn-danger" href="/contact"><i class="bi bi-telephone me-2"></i>Call hospital</a>
       </div>
     </div>
 
+    <div class="demo-notice mb-4" role="note">Names, contact details, schedules, availability, and fees are sample data for this academic showcase.</div>
     <form class="filter-panel mb-4" method="get" action="/doctors">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-md-6 col-xl-3">
@@ -59,13 +60,18 @@
     <div class="row g-4">
       <% if (!doctors.length) { %>
         <div class="col-12">
-          <div class="alert alert-light border">No doctors match these filters.</div>
+          <div class="empty-state">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h2 class="h5">No sample doctors match</h2>
+            <p class="mb-3">Try clearing one or more filters to see the full directory.</p>
+            <a class="btn btn-outline-primary" href="/doctors">Clear filters</a>
+          </div>
         </div>
       <% } %>
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="<%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Sample profile illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <div class="d-flex justify-content-between gap-2 mb-2">
                 <div>
@@ -75,10 +81,10 @@
                 <span class="badge bg-light text-dark border align-self-start"><%= doc.gender %></span>
               </div>
               <div class="doctor-details mb-3">
-                <div><i class="bi bi-clock me-1"></i><%= doc.working_hours %></div>
-                <div><i class="bi bi-calendar-week me-1"></i><%= doc.days_available.join(', ') %></div>
-                <div><i class="bi bi-briefcase me-1"></i><%= doc.experience_years %> years experience</div>
-                <div><i class="bi bi-check-circle me-1"></i><%= doc.availability %></div>
+                <div><i class="bi bi-clock me-1" aria-hidden="true"></i><%= doc.working_hours %></div>
+                <div><i class="bi bi-calendar-week me-1" aria-hidden="true"></i><%= doc.days_available.join(', ') %></div>
+                <div><i class="bi bi-briefcase me-1" aria-hidden="true"></i><%= doc.experience_years %> years experience</div>
+                <div><i class="bi bi-check-circle me-1" aria-hidden="true"></i><%= doc.availability %></div>
               </div>
               <p class="doctor-bio"><%= doc.bio %></p>
               <% if (doc.consultation_fee) { %>

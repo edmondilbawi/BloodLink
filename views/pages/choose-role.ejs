@@ -3,17 +3,17 @@
   <div class="container">
     <p class="section-kicker text-center">Welcome back</p>
     <h1 class="h3 fw-bold text-center mb-2">Hi <%= fullName %>, choose your workspace.</h1>
-    <p class="text-secondary text-center mb-5">Doctors do not have a login role. Hospital blood requests are admin-only.</p>
+    <p class="text-secondary text-center mb-5">Access remains limited to your signed-in role. Sample blood requests are admin-only.</p>
 
     <div class="row g-4 justify-content-center">
       <% [
         { title: 'Patient', icon: 'bi-heart-pulse', description: 'Browse doctors, services, contact details, and hospital information.', href: '/patient/dashboard', cta: 'Open patient dashboard', style: 'btn-primary' },
         { title: 'Donor', icon: 'bi-droplet-half', description: 'Submit donor eligibility and view profile verification and outreach drafts.', href: '/donor/dashboard', cta: 'Open donor dashboard', style: 'btn-danger' },
-        { title: 'Admin', icon: 'bi-shield-lock', description: 'Manage doctors, services, donors, inventory, analytics, and urgent blood broadcasts.', href: '/admin', cta: 'Open admin portal', style: 'btn-outline-primary' }
+        { title: 'Admin', icon: 'bi-shield-lock', description: 'Manage sample records and prepare donor-outreach drafts without external delivery.', href: '/admin', cta: 'Open admin portal', style: 'btn-outline-primary' }
       ].forEach((role) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="role-card h-100 p-4">
-            <div class="icon-badge mb-3"><i class="bi <%= role.icon %>"></i></div>
+            <div class="icon-badge mb-3"><i class="bi <%= role.icon %>" aria-hidden="true"></i></div>
             <h2 class="h4 fw-bold"><%= role.title %></h2>
             <p class="text-secondary"><%= role.description %></p>
             <a class="btn <%= role.style %> w-100 mt-2" href="<%= role.href %>"><%= role.cta %></a>

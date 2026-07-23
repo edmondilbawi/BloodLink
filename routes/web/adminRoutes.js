@@ -22,6 +22,12 @@ import {
 
 const requireAdmin = requireWebAuth(["admin"]);
 
+const adminSuccessMessages = Object.freeze({
+  inventory: "Blood inventory updated successfully.",
+  doctor: "Sample doctor profile added successfully.",
+  service: "Sample hospital service added successfully."
+});
+
 export const registerAdminRoutes = (router) => {
   router.get(["/admin/login", "/admin/dashboard"], (req, res) => {
     res.redirect("/admin");
@@ -42,7 +48,11 @@ export const registerAdminRoutes = (router) => {
         message: "You do not have permission to view the admin dashboard."
       });
     }
-    return renderAdminDashboard(res);
+    return renderAdminDashboard(res, {
+      successMessage: Object.hasOwn(adminSuccessMessages, req.query.success)
+        ? adminSuccessMessages[req.query.success]
+        : null
+    });
   });
 
   router.post(
@@ -63,7 +73,7 @@ export const registerAdminRoutes = (router) => {
       createSession(res, {
         userId: "admin",
         full_name: "Hospital Admin",
-        email: "admin@myhospital.example",
+        email: "admin@bloodlink.example",
         phone: HOSPITAL.phone,
         role: "admin",
         blood_type: null,
@@ -153,11 +163,29 @@ export const registerAdminRoutes = (router) => {
     requireAdmin,
     verifyCsrf,
     async (req, res) => {
-      await bloodInventoryRepository.update(
-        req.body.blood_type,
-        req.body.units
-      );
-      res.redirect("/admin#inventory");
+      const units = Number(req.body.units);
+      if (
+        !["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].includes(
+          req.body.blood_type
+        ) ||
+        !Number.isInteger(units) ||
+        units < 0
+      ) {
+        return renderAdminDashboard(res, {
+          status: 400,
+          formError: "Choose a valid blood type and enter a non-negative whole number of units."
+        });
+      }
+      try {
+        await bloodInventoryRepository.update(req.body.blood_type, units);
+        return res.redirect("/admin?success=inventory#inventory");
+      } catch (error) {
+        console.error("Inventory update failed:", error);
+        return renderAdminDashboard(res, {
+          status: 503,
+          formError: "The inventory update could not be saved. Please try again."
+        });
+      }
     }
   );
 
@@ -166,8 +194,22 @@ export const registerAdminRoutes = (router) => {
     requireAdmin,
     verifyCsrf,
     async (req, res) => {
-      await doctorRepository.create(req.body);
-      res.redirect("/admin#doctors");
+      if (!String(req.body.name || "").trim() || !String(req.body.specialty || "").trim()) {
+        return renderAdminDashboard(res, {
+          status: 400,
+          formError: "Doctor name and specialty are required."
+        });
+      }
+      try {
+        await doctorRepository.create(req.body);
+        return res.redirect("/admin?success=doctor#doctors");
+      } catch (error) {
+        console.error("Doctor creation failed:", error);
+        return renderAdminDashboard(res, {
+          status: 503,
+          formError: "The doctor profile could not be saved. Check the form and try again."
+        });
+      }
     }
   );
 
@@ -176,8 +218,22 @@ export const registerAdminRoutes = (router) => {
     requireAdmin,
     verifyCsrf,
     async (req, res) => {
-      await serviceRepository.create(req.body);
-      res.redirect("/admin#services");
+      if (!String(req.body.name || "").trim()) {
+        return renderAdminDashboard(res, {
+          status: 400,
+          formError: "Service name is required."
+        });
+      }
+      try {
+        await serviceRepository.create(req.body);
+        return res.redirect("/admin?success=service#services");
+      } catch (error) {
+        console.error("Service creation failed:", error);
+        return renderAdminDashboard(res, {
+          status: 503,
+          formError: "The service could not be saved. Check the form and try again."
+        });
+      }
     }
   );
 };

@@ -5,17 +5,21 @@
       <div class="col-12 col-lg-8">
         <p class="section-kicker">BloodLink</p>
         <h1 class="section-title display-6 mb-2">Emergency blood requests</h1>
-        <p class="section-copy mb-0">Hospital-created urgent requests. Donors are notified and contact the hospital independently.</p>
+        <p class="section-copy mb-0">Sample hospital-created requests. BloodLink prepares compatible-donor drafts, but sends no external messages.</p>
       </div>
       <div class="col-12 col-lg-4 text-lg-end">
-        <a class="btn btn-danger" href="/donor/register"><i class="bi bi-droplet-half me-2"></i>Register as donor</a>
+        <a class="btn btn-danger" href="<%= donorCta.href %>"><i class="bi bi-droplet-half me-2" aria-hidden="true"></i><%= donorCta.label %></a>
       </div>
     </div>
 
     <div class="row g-4">
       <% if (!requests.length) { %>
         <div class="col-12">
-          <div class="alert alert-light border">No emergency requests are currently available.</div>
+          <div class="empty-state">
+            <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
+            <h2 class="h5">No prepared requests</h2>
+            <p class="mb-0">Hospital administrators have not created any sample emergency blood requests yet.</p>
+          </div>
         </div>
       <% } %>
       <% requests.forEach((request) => { %>

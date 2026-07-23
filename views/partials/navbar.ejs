@@ -1,10 +1,10 @@
 <nav class="navbar navbar-expand-lg site-navbar sticky-top">
   <div class="container">
-    <a class="navbar-brand brand-mark" href="/" aria-label="My Hospital home">
-      <span class="brand-icon"><i class="bi bi-plus-lg"></i></span>
+    <a class="navbar-brand brand-mark" href="/" aria-label="BloodLink home">
+      <span class="brand-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span>
       <span>
-        <strong>My Hospital</strong>
-        <small>BloodLink Emergency Network</small>
+        <strong>BloodLink</strong>
+        <small>Academic hospital portal</small>
       </span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar" aria-controls="siteNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -16,19 +16,20 @@
           { href: '/', label: 'Home' },
           { href: '/doctors', label: 'Find a Doctor' },
           { href: '/services', label: 'Services' },
-          { href: '/donor/register', label: 'Donate Blood' },
+          { href: donorCta.href, label: donorCta.label, donor: true },
           { href: '/contact', label: 'Contact' }
         ]; %>
         <% links.forEach((link) => { %>
           <li class="nav-item">
-            <a class="nav-link <%= currentPath === link.href || (link.href !== '/' && currentPath && currentPath.startsWith(link.href)) ? 'active' : '' %>" href="<%= link.href %>"><%= link.label %></a>
+            <% const isActive = link.donor ? currentPath?.startsWith('/donor') : currentPath === link.href || (link.href !== '/' && currentPath && currentPath.startsWith(link.href)); %>
+            <a class="nav-link <%= isActive ? 'active' : '' %>" href="<%= link.href %>" <%- isActive ? 'aria-current="page"' : '' %>><%= link.label %></a>
           </li>
         <% }) %>
         <li class="nav-item ms-lg-2">
-          <a class="btn btn-sm btn-outline-primary nav-action" href="/login"><i class="bi bi-person-circle"></i><span>Sign in</span></a>
+          <a class="btn btn-sm btn-outline-primary nav-action" href="<%= accountNavigation.href %>"><i class="bi bi-person-circle" aria-hidden="true"></i><span><%= accountNavigation.label %></span></a>
         </li>
         <li class="nav-item">
-          <a class="btn btn-sm btn-danger nav-action" href="/admin"><i class="bi bi-shield-lock"></i><span>Admin</span></a>
+          <a class="btn btn-sm btn-danger nav-action" href="/admin"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Admin</span></a>
         </li>
       </ul>
     </div>

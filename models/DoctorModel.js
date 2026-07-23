@@ -14,7 +14,11 @@ export class DoctorModel {
     this.consultation_fee = Number(entity.consultation_fee || 0);
     this.phone = entity.phone;
     this.email = entity.email;
-    this.profile_image = entity.profile_image;
+    this.profile_image =
+      typeof entity.profile_image === "string" &&
+      entity.profile_image.startsWith("/assets/")
+        ? entity.profile_image
+        : "/assets/doctor-placeholder.svg";
     this.service_slug = entity.service_slug;
   }
 

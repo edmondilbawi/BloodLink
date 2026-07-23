@@ -5,18 +5,28 @@
       <div class="col-12 col-lg-8">
         <p class="section-kicker">Hospital Services</p>
         <h1 class="section-title display-6 mb-2">Treatments, scans, and tests</h1>
-        <p class="section-copy mb-0">Explore core departments and the diagnostics offered by My Hospital.</p>
+        <p class="section-copy mb-0">Explore fictional department records included to demonstrate the BloodLink interface.</p>
       </div>
       <div class="col-12 col-lg-4 text-lg-end">
         <a class="btn btn-outline-primary" href="/doctors"><i class="bi bi-search me-2"></i>Find available doctors</a>
       </div>
     </div>
 
+    <div class="demo-notice mb-4" role="note">All services, treatments, tests, and schedules shown here are sample content—not medical advice or live availability.</div>
     <div class="row g-4">
+      <% if (!services.length) { %>
+        <div class="col-12">
+          <div class="empty-state">
+            <i class="bi bi-hospital" aria-hidden="true"></i>
+            <h2 class="h5">No services are available</h2>
+            <p class="mb-0">An administrator can add a sample service from the dashboard.</p>
+          </div>
+        </div>
+      <% } %>
       <% services.forEach((service) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="service-card h-100">
-            <img src="<%= service.image %>" alt="<%= service.name %>" loading="lazy" />
+            <img src="<%= service.image %>" alt="Sample illustration for <%= service.name %>" loading="lazy" />
             <div class="service-card-body">
               <h2 class="h5 fw-bold"><%= service.name %></h2>
               <p class="text-secondary"><%= service.summary %></p>

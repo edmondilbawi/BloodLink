@@ -5,13 +5,13 @@
       <div class="auth-card__inner">
         <p class="section-kicker text-center">BloodLink donor network</p>
         <h1 class="h3 fw-bold text-center mb-2">Donor registration</h1>
-        <p class="text-secondary text-center mb-4">Eligible donors receive email and WhatsApp-ready alerts when the hospital creates a compatible urgent request.</p>
+        <p class="text-secondary text-center mb-4">Eligible, verified profiles may appear in prepared outreach drafts for compatible sample requests. No external messages are sent.</p>
 
         <% if (successMessage) { %>
-          <div class="alert alert-success"><%= successMessage %></div>
+          <div class="alert alert-success" role="status"><%= successMessage %></div>
         <% } %>
         <% if (formError) { %>
-          <div class="alert alert-danger"><%= formError %></div>
+          <div class="alert alert-danger" role="alert"><%= formError %></div>
         <% } %>
 
         <form method="post" action="/donor/register" class="d-flex flex-column gap-3">
@@ -54,7 +54,7 @@
             <% if (errors.eligibility) { %><div class="invalid-feedback d-block"><%= errors.eligibility %></div><% } %>
           </div>
 
-          <button class="btn btn-danger btn-lg w-100" type="submit"><i class="bi bi-droplet-half me-2"></i>Save donor profile</button>
+          <button class="btn btn-danger btn-lg w-100" type="submit"><i class="bi bi-droplet-half me-2" aria-hidden="true"></i>Save donor profile</button>
           <a class="btn btn-outline-primary w-100" href="/donor/dashboard">Open donor dashboard</a>
         </form>
       </div>

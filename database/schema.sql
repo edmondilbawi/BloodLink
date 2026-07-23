@@ -1,4 +1,4 @@
--- PostgreSQL schema for My Hospital + BloodLink.
+-- PostgreSQL schema for the BloodLink academic showcase.
 -- Keeps the original BloodLink column names used by the existing repositories.
 
 CREATE TABLE IF NOT EXISTS users (

@@ -4,14 +4,14 @@
     <div class="auth-card">
       <div class="auth-card__inner">
         <p class="section-kicker text-center">Secure access</p>
-        <h1 class="h3 fw-bold text-center mb-2">Sign in to My Hospital</h1>
+        <h1 class="h3 fw-bold text-center mb-2">Sign in to BloodLink</h1>
         <p class="text-secondary text-center mb-4">Access patient or donor dashboards. Hospital admin uses the admin portal.</p>
 
         <% if (successMessage) { %>
-          <div class="alert alert-success"><%= successMessage %></div>
+          <div class="alert alert-success" role="status"><%= successMessage %></div>
         <% } %>
         <% if (formError) { %>
-          <div class="alert alert-danger"><%= formError %></div>
+          <div class="alert alert-danger" role="alert"><%= formError %></div>
         <% } %>
 
         <form class="d-flex flex-column gap-3" method="post" action="/login">
@@ -41,12 +41,12 @@
             />
             <% if (errors.password) { %><div class="invalid-feedback"><%= errors.password %></div><% } %>
           </div>
-          <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Sign in</button>
+          <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Sign in</button>
         </form>
 
         <div class="d-grid gap-2 mt-3">
           <a class="btn btn-outline-primary" href="/register">Create account</a>
-          <a class="btn btn-outline-danger" href="/donor/register">Register as blood donor</a>
+          <a class="btn btn-outline-danger" href="/register?role=donor">Register as blood donor</a>
         </div>
       </div>
     </div>

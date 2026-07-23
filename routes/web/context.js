@@ -246,12 +246,14 @@ export const doctorMetadata = (doctors) => ({
 });
 
 export const renderRegisterForm = (res, options = {}) => {
-  res.render("pages/register", {
+  res.status(options.status || 200).render("pages/register", {
     title: "Create account",
     currentPath: "/register",
     errors: options.errors || {},
     values: options.values || {},
     formError: options.formError || null,
+    donorIntent:
+      options.donorIntent === true || options.values?.role === "donor",
     roleOptions: PUBLIC_ROLES
   });
 };
@@ -304,7 +306,7 @@ export const renderAdminDashboard = async (res, options = {}) => {
     urgencyVariant: urgencyVariant(notification.urgency)
   }));
 
-  res.render("pages/admin-dashboard", {
+  res.status(options.status || 200).render("pages/admin-dashboard", {
     title: "Admin Dashboard",
     currentPath: "/admin",
     stats: {

@@ -113,13 +113,45 @@ No account password is committed. Create a patient or donor locally through `/re
 
 ## Screenshots
 
-Screenshots will be added after the final portfolio visual review.
+No screenshots are committed yet. This avoids accidentally publishing local
+account details, donor contact data, or administrator credentials. The planned
+portfolio set is:
+
+- `docs/screenshots/01-landing-desktop.png` — public BloodLink landing page at
+  1440 px
+- `docs/screenshots/02-landing-mobile.png` — public landing page at 390 px
+- `docs/screenshots/03-patient-dashboard.png` — patient navigation and sample
+  doctor cards
+- `docs/screenshots/04-donor-profile.png` — donor profile setup using fictional
+  values
+- `docs/screenshots/05-admin-overview.png` — admin metrics and empty/prepared
+  request states with fictional data only
+- `docs/screenshots/06-admin-inventory.png` — sample inventory and confirmation
+  feedback
+
+Before adding any screenshot, start from a clean local database or curated demo
+data, use only `.example` addresses and fictional phone numbers, hide browser
+password prompts, and review the full image for tokens, cookies, personal data,
+and local filesystem paths.
 
 ## Data behavior
 
 Normal operation requires PostgreSQL. A failed write is surfaced to the user and is never presented as a successful save. Set `DEMO_MODE=true` only for a local presentation without a database; production mode always disables demo fallbacks.
 
-Curated hospital content is included as starter data and is merged with PostgreSQL-backed doctors, services, and inventory. Administrator changes are stored in PostgreSQL.
+Curated, explicitly fictional hospital content is included as starter data and
+is merged with PostgreSQL-backed doctors, services, and inventory.
+Administrator changes are stored in PostgreSQL. Doctor, service, and hospital
+artwork uses repository-owned SVG placeholders under `public/assets/`.
+
+## External dependencies in the browser
+
+Clinical and profile imagery is local, so the interface does not depend on
+third-party photo hosts. The browser still loads Bootstrap 5.3.3 CSS and
+JavaScript plus Bootstrap Icons 1.11.3 from the jsDelivr CDN. Prepared outreach
+records can expose a user-initiated `wa.me` preview link in authenticated
+dashboards; BloodLink does not open it automatically and does not send a
+message. These are the only intentional external browser resources/actions in
+the current showcase.
 
 ## Current limitations
 
@@ -127,7 +159,9 @@ Curated hospital content is included as starter data and is merged with PostgreS
 - Notification records prepare email and WhatsApp-ready content but do not call an external delivery provider.
 - Donations and donor pledges currently have protected administrator APIs but no complete browser workflow.
 - The `patients` table is reserved for future medical-record integration; current patient pages use the account role and do not implement a clinical record system.
-- The supplied hospital text and external image URLs are demonstration content and should be replaced before representing a real medical institution.
+- The supplied hospital, doctor, service, inventory, telephone, and email
+  details are fictional demonstration content and must not be represented as a
+  real medical institution.
 - This is an academic/demo application, not a production medical system; it does not provide clinical decision support or regulatory compliance guarantees.
 
 ## Security notes

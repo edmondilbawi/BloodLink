@@ -27,7 +27,13 @@
           <tbody>
             <% if (!donors.length) { %>
               <tr>
-                <td colspan="7" class="text-center text-secondary py-4">No donors registered.</td>
+                <td colspan="7">
+                  <div class="empty-state my-2">
+                    <i class="bi bi-people" aria-hidden="true"></i>
+                    <h2 class="h6">No donor accounts</h2>
+                    <p class="mb-0">Donors will appear after creating an account and completing profile setup.</p>
+                  </div>
+                </td>
               </tr>
             <% } %>
             <% donors.forEach((donor) => { %>

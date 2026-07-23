@@ -5,32 +5,32 @@
       <div>
         <p class="section-kicker">Donor Dashboard</p>
         <h1 class="section-title mb-1"><%= donor ? donor.full_name : 'Blood donor' %></h1>
-        <p class="text-secondary mb-0">Profile status, next eligible date, and outreach drafts.</p>
+        <p class="text-secondary mb-0">Profile status, modeled eligibility date, and prepared outreach drafts.</p>
       </div>
       <form method="post" action="/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
-        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button>
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Sign out</button>
       </form>
     </div>
 
     <div class="row g-4 mb-4">
       <div class="col-12 col-lg-4">
         <article class="metric-card">
-          <span class="icon-badge mb-3"><i class="bi bi-droplet-half"></i></span>
+          <span class="icon-badge mb-3"><i class="bi bi-droplet-half" aria-hidden="true"></i></span>
           <strong><%= donor ? donor.blood_group : 'N/A' %></strong>
           <span>Registered blood type</span>
         </article>
       </div>
       <div class="col-12 col-lg-4">
         <article class="metric-card">
-          <span class="icon-badge mb-3"><i class="bi bi-calendar-check"></i></span>
+          <span class="icon-badge mb-3"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
           <strong class="h2"><%= nextEligibleDate %></strong>
           <span>Next eligible donation date</span>
         </article>
       </div>
       <div class="col-12 col-lg-4">
         <article class="metric-card">
-          <span class="icon-badge mb-3"><i class="bi bi-shield-check"></i></span>
+          <span class="icon-badge mb-3"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
           <strong><%= donor && donor.profile_complete ? (donor.is_verified ? 'Verified' : 'Pending') : 'Incomplete' %></strong>
           <span>Hospital verification status</span>
         </article>
@@ -41,19 +41,27 @@
       <div class="col-12 col-xl-7">
         <section class="dashboard-panel">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="h5 fw-bold mb-0">Showcase limitation</h2>
+            <h2 class="h5 fw-bold mb-0">Donation activity</h2>
           </div>
-          <p class="text-secondary mb-0">Donation history, rewards, badges, and clinical outcome tracking are not implemented.</p>
+          <div class="empty-state">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            <h3 class="h6">No donation history recorded</h3>
+            <p class="mb-0">Donation events, rewards, badges, and clinical outcomes are outside this showcase and are not stored here.</p>
+          </div>
         </section>
       </div>
       <div class="col-12 col-xl-5">
         <section class="dashboard-panel">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h5 fw-bold mb-0">Outreach drafts</h2>
-            <a class="btn btn-sm btn-outline-danger" href="/donor/register">Update donor info</a>
+            <a class="btn btn-sm btn-outline-danger" href="/donor/register">Update donor profile</a>
           </div>
           <% if (!notifications.length) { %>
-            <p class="text-secondary mb-0">No donor-outreach draft has been prepared for this donor.</p>
+            <div class="empty-state">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <h3 class="h6">No matching outreach drafts</h3>
+              <p class="mb-0">Drafts appear only when an administrator prepares a compatible sample request. BloodLink does not send messages.</p>
+            </div>
           <% } else { %>
             <div class="d-flex flex-column gap-3">
               <% notifications.forEach((notification) => { %>

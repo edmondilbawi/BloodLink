@@ -6,10 +6,11 @@
         <p class="section-kicker">Service</p>
         <h1 class="section-title display-6 mb-3"><%= service.name %></h1>
         <p class="section-copy"><%= service.description %></p>
+        <div class="demo-notice mb-3" role="note">This service, its clinical details, and every listed profile are fictional sample content.</div>
         <a class="btn btn-danger" href="/contact"><i class="bi bi-telephone me-2"></i>Call hospital</a>
       </div>
       <div class="col-12 col-lg-6">
-        <img class="service-hero-image rounded" src="<%= service.image %>" alt="<%= service.name %>" loading="lazy" />
+        <img class="service-hero-image rounded" src="<%= service.image %>" alt="Sample illustration for <%= service.name %>" loading="lazy" />
       </div>
     </div>
 
@@ -52,13 +53,17 @@
     <div class="row g-4">
       <% if (!doctors.length) { %>
         <div class="col-12">
-          <div class="alert alert-light border">No doctors are currently assigned to this public service page.</div>
+          <div class="empty-state">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <h3 class="h6">No sample doctors assigned</h3>
+            <p class="mb-0">This service does not currently have a linked doctor profile.</p>
+          </div>
         </div>
       <% } %>
       <% doctors.forEach((doc) => { %>
         <div class="col-12 col-md-6 col-lg-4">
           <article class="doctor-card">
-            <img src="<%= doc.profile_image %>" class="doctor-image" alt="<%= doc.name %>" loading="lazy" />
+            <img src="<%= doc.profile_image %>" class="doctor-image" alt="Sample profile illustration for <%= doc.name %>" loading="lazy" />
             <div class="doctor-info">
               <h3 class="doctor-name"><%= doc.name %></h3>
               <p class="doctor-specialty mb-2"><%= doc.specialty %></p>

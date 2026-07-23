@@ -9,6 +9,10 @@ import {
   createSession,
   verifyCsrf
 } from "../middleware/security.js";
+import {
+  accountNavigationForSession,
+  donorCtaForSession
+} from "../utils/navigation.js";
 import { SUPPORTED_ROLES, normalizeRole } from "../utils/roles.js";
 
 let server;
@@ -35,6 +39,30 @@ const csrfSession = async (page = "/login") => {
     token: html.match(/name="_csrf" value="([a-f0-9]{64})"/)?.[1],
     cookie: response.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ")
   };
+};
+
+const cookieForRole = (role) => {
+  const headers = {};
+  createSession(
+    {
+      getHeader: (name) => headers[name],
+      setHeader: (name, value) => {
+        headers[name] = value;
+      }
+    },
+    {
+      userId: `${role}-navigation-test`,
+      full_name: `${role} navigation test`,
+      email: `${role}-navigation@example.test`,
+      phone: "+15550000000",
+      role,
+      blood_type: null,
+      rhesus: null
+    }
+  );
+  return headers["Set-Cookie"]
+    .map((value) => value.split(";")[0])
+    .join("; ");
 };
 
 test("browser login failures reach 429 on the eleventh attempt", async () => {
@@ -218,6 +246,66 @@ test("role normalization supports only patient, donor, and admin", () => {
   assert.equal(normalizeRole("unknown"), "patient");
 });
 
+test("donor calls to action and account navigation are role-aware", () => {
+  assert.deepEqual(donorCtaForSession(null), {
+    href: "/register?role=donor",
+    label: "Register as donor"
+  });
+  assert.deepEqual(donorCtaForSession({ role: "patient" }), {
+    href: "/patient/dashboard?donor_intent=1",
+    label: "Donor registration"
+  });
+  assert.deepEqual(donorCtaForSession({ role: "donor" }), {
+    href: "/donor/register",
+    label: "Update donor profile"
+  });
+  assert.deepEqual(donorCtaForSession({ role: "admin" }), {
+    href: "/admin#donors",
+    label: "Review donors"
+  });
+  assert.deepEqual(accountNavigationForSession(null), {
+    href: "/login",
+    label: "Sign in"
+  });
+  assert.equal(
+    accountNavigationForSession({ role: "donor" }).href,
+    "/donor/dashboard"
+  );
+});
+
+test("public donor intent and rendered CTAs use safe destination routes", async () => {
+  const registerPage = await fetch(`${baseUrl}/register?role=donor`);
+  const registerHtml = await registerPage.text();
+  assert.equal(registerPage.status, 200);
+  assert.match(registerHtml, /Create a BloodLink donor account/);
+  assert.match(
+    registerHtml,
+    /option value="donor" selected>Donor<\/option>/
+  );
+
+  const anonymousContact = await fetch(`${baseUrl}/contact`);
+  assert.match(
+    await anonymousContact.text(),
+    /href="\/register\?role=donor">Register as donor/
+  );
+
+  const expectedByRole = {
+    patient: "/patient/dashboard?donor_intent=1",
+    donor: "/donor/register",
+    admin: "/admin#donors"
+  };
+  for (const [role, expectedHref] of Object.entries(expectedByRole)) {
+    const response = await fetch(`${baseUrl}/contact`, {
+      headers: { cookie: cookieForRole(role) }
+    });
+    assert.equal(response.status, 200, role);
+    assert.match(
+      await response.text(),
+      new RegExp(`href="${expectedHref.replace(/[?]/g, "\\?")}"`)
+    );
+  }
+});
+
 test("unexpected API and browser errors never expose internal details", () => {
   const secret = "relation users failed at C:\\private\\database.sql";
   const jsonResult = {};
@@ -252,6 +340,37 @@ test("showcase templates do not claim unsupported outcomes or delivery", () => {
     .map((name) => fs.readFileSync(path.join(root, "pages", name), "utf8"))
     .join("\n");
   assert.doesNotMatch(templates, /blood donations saved|patients served|lifesaver badge|rewards active|create and send notifications|no notifications have been sent|testimonial-card/i);
+});
+
+test("showcase branding and imagery remain local and explicitly fictional", () => {
+  const viewRoot = path.resolve("views");
+  const dataRoot = path.resolve("data");
+  const cssPath = path.resolve("public", "css", "styles.css");
+  const source = [
+    ...fs.readdirSync(path.join(viewRoot, "pages"))
+      .filter((name) => name.endsWith(".ejs"))
+      .map((name) => fs.readFileSync(path.join(viewRoot, "pages", name), "utf8")),
+    fs.readFileSync(path.join(viewRoot, "layouts", "base-start.ejs"), "utf8"),
+    fs.readFileSync(path.join(viewRoot, "partials", "navbar.ejs"), "utf8"),
+    fs.readFileSync(path.join(viewRoot, "partials", "footer.ejs"), "utf8"),
+    fs.readFileSync(path.join(dataRoot, "hospitalData.js"), "utf8"),
+    fs.readFileSync(cssPath, "utf8")
+  ].join("\n");
+
+  assert.doesNotMatch(source, /My Hospital|myhospital/i);
+  assert.doesNotMatch(source, /unsplash\.com|randomuser\.me|fonts\.googleapis\.com/i);
+  assert.match(source, /Academic showcase/i);
+  for (const asset of [
+    "doctor-placeholder.svg",
+    "clinical-service.svg",
+    "hospital-showcase.svg"
+  ]) {
+    assert.equal(
+      fs.existsSync(path.resolve("public", "assets", asset)),
+      true,
+      asset
+    );
+  }
 });
 
 test("web routes are split and obsolete templates are absent", () => {

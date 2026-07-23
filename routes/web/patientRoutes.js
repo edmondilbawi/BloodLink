@@ -14,6 +14,7 @@ export const registerPatientRoutes = (router) => {
       currentPath: "/patient/dashboard",
       session: req.session,
       hospital: HOSPITAL,
+      donorIntent: req.query.donor_intent === "1",
       services: services.slice(0, 4),
       doctors: doctors.slice(0, 4)
     });

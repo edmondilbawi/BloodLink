@@ -9,7 +9,11 @@
     <% } %>
   </div>
   <% if (!donors.length) { %>
-    <div class="alert alert-info">No donor profiles were found.</div>
+    <div class="empty-state">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      <h3 class="h6">No donor profiles found</h3>
+      <p class="mb-0">Completed donor profiles will appear here.</p>
+    </div>
   <% } else { %>
     <div class="row g-3">
       <% donors.forEach((donor) => { %>
