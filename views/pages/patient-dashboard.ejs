@@ -5,7 +5,7 @@
       <div>
         <p class="section-kicker">Patient Dashboard</p>
         <h1 class="section-title mb-1">Welcome<%= session?.full_name ? ', ' + session.full_name : '' %></h1>
-        <p class="text-secondary mb-0">Browse Ilbawi's Hospital sample services and doctor profiles for this academic showcase.</p>
+        <p class="text-secondary mb-0">Browse sample hospital services and contact actions for this academic showcase.</p>
       </div>
       <form method="post" action="/logout" class="align-self-lg-end">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -41,8 +41,8 @@
         <article class="info-card">
           <div class="icon-badge mb-3"><i class="bi bi-envelope" aria-hidden="true"></i></div>
           <h2 class="h5 fw-bold">Project contact</h2>
-          <p class="text-secondary">No appointments or live medical services are provided. Contact Edmond Ilbawi about the showcase.</p>
-          <a class="btn btn-danger w-100" href="/contact">Contact details</a>
+          <p class="text-secondary">Online booking is not enabled. For BloodLink showcase questions, contact Edmond Ilbawi.</p>
+          <a class="btn btn-danger w-100" href="mailto:<%= hospital.email %>">Email project contact</a>
         </article>
       </div>
     </div>

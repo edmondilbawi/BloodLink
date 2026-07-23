@@ -1,7 +1,7 @@
 {
   "name": "bloodlink-web",
   "version": "1.0.0",
-  "description": "BloodLink academic hospital and donor-outreach showcase for Ilbawi's Hospital",
+  "description": "BloodLink academic hospital portal and donor-outreach workflow showcase",
   "type": "module",
   "main": "index.js",
   "scripts": {

@@ -74,7 +74,7 @@ export const registerAdminRoutes = (router) => {
         userId: "admin",
         full_name: "Hospital Admin",
         email: "admin@bloodlink.example",
-        phone: null,
+        phone: HOSPITAL.phone,
         role: "admin",
         blood_type: null,
         rhesus: null

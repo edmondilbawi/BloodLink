@@ -5,7 +5,7 @@
       <div class="auth-card__inner">
         <p class="section-kicker text-center">Account setup</p>
         <h1 class="h3 fw-bold text-center mb-2"><%= donorIntent ? 'Create a BloodLink donor account' : 'Create your BloodLink account' %></h1>
-        <p class="text-secondary text-center mb-4"><%= donorIntent ? "After account creation, complete the donor profile for Ilbawi's Hospital verification. No external messages are sent." : "Choose a patient account for browsing or a donor account to continue to Ilbawi's Hospital donor profile setup." %></p>
+        <p class="text-secondary text-center mb-4"><%= donorIntent ? 'After account creation, complete the donor profile for hospital verification. No external messages are sent.' : 'Choose a patient account for browsing or a donor account to continue to donor profile setup.' %></p>
 
         <% if (formError) { %>
           <div class="alert alert-danger" role="alert"><%= formError %></div>

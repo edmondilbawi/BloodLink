@@ -148,10 +148,10 @@
                   <tr>
                     <td>
                       <div class="fw-bold"><%= donor.full_name %></div>
-                      <small class="text-secondary"><%= donor.location %></small>
+                      <small class="text-secondary"><%= donor.is_demo ? 'Sample location' : donor.location %></small>
                     </td>
                     <td><span class="badge bg-light text-dark border"><%= donor.blood_group %></span></td>
-                    <td><%= donor.phone || 'Not provided' %></td>
+                    <td><%= donor.is_demo ? 'Sample contact hidden' : donor.phone %></td>
                     <td>
                       <% if (!donor.profile_complete) { %>Incomplete
                       <% } else if (!donor.is_verified) { %>Pending verification

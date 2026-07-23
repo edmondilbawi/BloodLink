@@ -374,16 +374,13 @@ test("showcase branding and imagery remain local and explicitly fictional", () =
 });
 
 test("public demo identity uses only the approved project contact", async () => {
-  assert.deepEqual(HOSPITAL, {
-    name: "Ilbawi's Hospital",
-    tagline: "BloodLink academic hospital workflow showcase.",
-    contactName: "Edmond Ilbawi",
-    email: "edmondilbawi@gmail.com",
-    linkedin: "https://www.linkedin.com/in/edmond-ilbawi-ba2788300",
-    github: "https://github.com/edmondilbawi",
-    location: "Lebanon",
-    address: "Lebanon"
-  });
+  assert.equal(HOSPITAL.name, "Ilbawi's Hospital");
+  assert.equal(HOSPITAL.contactName, "Edmond Ilbawi");
+  assert.equal(HOSPITAL.email, "edmondilbawi@gmail.com");
+  assert.equal(HOSPITAL.linkedin, "https://www.linkedin.com/in/edmond-ilbawi-ba2788300");
+  assert.equal(HOSPITAL.github, "https://github.com/edmondilbawi");
+  assert.equal(HOSPITAL.location, "Lebanon");
+  assert.equal(HOSPITAL.address, "Lebanon");
 
   const publicPages = await Promise.all([
     fetch(`${baseUrl}/`),

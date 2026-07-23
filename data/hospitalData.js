@@ -2,13 +2,16 @@ import { isBloodCompatible } from "../services/utils/bloodMatching.js";
 
 export const HOSPITAL = {
   name: "Ilbawi's Hospital",
-  tagline: "BloodLink academic hospital workflow showcase.",
+  tagline: "Academic hospital and donor-workflow showcase.",
   contactName: "Edmond Ilbawi",
   email: "edmondilbawi@gmail.com",
   linkedin: "https://www.linkedin.com/in/edmond-ilbawi-ba2788300",
   github: "https://github.com/edmondilbawi",
   location: "Lebanon",
-  address: "Lebanon"
+  address: "Lebanon",
+  phone: "+1 555 010 0200",
+  emergencyPhone: "+1 555 010 0911",
+  hours: "Sample hours: Mon-Sat, 08:00-18:00"
 };
 
 export const BLOOD_GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
@@ -25,6 +28,8 @@ const doctors = [
     days_available: ["Mon", "Tue", "Thu", "Fri"],
     bio: "Consultant cardiologist focused on preventive cardiology, heart failure, and post-ICU cardiac recovery.",
     consultation_fee: 145,
+    phone: "+15550148201",
+    email: "maya.haddad@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "cardiology"
   },
@@ -39,6 +44,8 @@ const doctors = [
     days_available: ["Sun", "Mon", "Wed", "Thu"],
     bio: "Neurologist specializing in stroke care, epilepsy, migraine clinics, and neurodiagnostic planning.",
     consultation_fee: 160,
+    phone: "+15550148202",
+    email: "daniel.brooks@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "neurology"
   },
@@ -53,6 +60,8 @@ const doctors = [
     days_available: ["Mon", "Tue", "Wed", "Sat"],
     bio: "Pediatrician providing newborn care, childhood immunization, and acute pediatric assessment.",
     consultation_fee: 95,
+    phone: "+15550148203",
+    email: "leila.mansour@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "pediatrics"
   },
@@ -67,6 +76,8 @@ const doctors = [
     days_available: ["Tue", "Wed", "Fri"],
     bio: "Orthopedic surgeon for sports injuries, trauma stabilization, joint pain, and post-fracture recovery.",
     consultation_fee: 155,
+    phone: "+15550148204",
+    email: "omar.khalil@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "orthopedics"
   },
@@ -81,6 +92,8 @@ const doctors = [
     days_available: ["Mon", "Wed", "Thu"],
     bio: "Medical oncologist coordinating diagnosis, chemotherapy plans, and multidisciplinary tumor boards.",
     consultation_fee: 175,
+    phone: "+15550148205",
+    email: "sofia.alvarez@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "oncology"
   },
@@ -95,6 +108,8 @@ const doctors = [
     days_available: ["Sun", "Mon", "Tue", "Thu", "Fri"],
     bio: "Diagnostic radiologist overseeing MRI, CT, ultrasound, and emergency imaging protocols.",
     consultation_fee: 120,
+    phone: "+15550148206",
+    email: "karim.nassar@bloodlink.example",
     profile_image: "/assets/doctor-placeholder.svg",
     service_slug: "radiology"
   }
@@ -191,10 +206,11 @@ export const demoDonors = [
   {
     userId: 101,
     full_name: "Nadine Salem",
-    email: null,
-    phone: null,
+    email: "nadine.salem@example.com",
+    phone: "+15550149001",
+    is_demo: true,
     role: "donor",
-    home_address: "Lebanon",
+    home_address: "North District",
     blood_type: "O",
     rhesus: "-",
     availability_status: "Available",
@@ -202,15 +218,16 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-01-20",
-    location: "Lebanon"
+    location: "North District"
   },
   {
     userId: 102,
     full_name: "Adam Pierce",
-    email: null,
-    phone: null,
+    email: "adam.pierce@example.com",
+    phone: "+15550149002",
+    is_demo: true,
     role: "donor",
-    home_address: "Lebanon",
+    home_address: "Central City",
     blood_type: "A",
     rhesus: "+",
     availability_status: "Available",
@@ -218,15 +235,16 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-02-02",
-    location: "Lebanon"
+    location: "Central City"
   },
   {
     userId: 103,
     full_name: "Rana Youssef",
-    email: null,
-    phone: null,
+    email: "rana.youssef@example.com",
+    phone: "+15550149003",
+    is_demo: true,
     role: "donor",
-    home_address: "Lebanon",
+    home_address: "West End",
     blood_type: "B",
     rhesus: "-",
     availability_status: "Cooldown",
@@ -234,15 +252,16 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2026-03-25",
-    location: "Lebanon"
+    location: "West End"
   },
   {
     userId: 104,
     full_name: "Michael Chen",
-    email: null,
-    phone: null,
+    email: "michael.chen@example.com",
+    phone: "+15550149004",
+    is_demo: true,
     role: "donor",
-    home_address: "Lebanon",
+    home_address: "East Village",
     blood_type: "AB",
     rhesus: "+",
     availability_status: "Available",
@@ -250,7 +269,7 @@ export const demoDonors = [
     is_verified: true,
     eligibility: true,
     last_donation_at: "2025-12-18",
-    location: "Lebanon"
+    location: "East Village"
   }
 ];
 

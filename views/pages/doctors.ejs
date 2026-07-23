@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="demo-notice mb-4" role="note">Names, schedules, availability, and fees are sample data for the Ilbawi's Hospital academic showcase.</div>
+    <div class="demo-notice mb-4" role="note">Names, schedules, availability, and fees are sample data for this academic showcase.</div>
     <form class="filter-panel mb-4" method="get" action="/doctors">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-md-6 col-xl-3">
@@ -90,7 +90,10 @@
               <% if (doc.consultation_fee) { %>
                 <p class="doctor-fee mb-3">$<%= doc.consultation_fee %> consultation fee</p>
               <% } %>
-              <a href="/contact" class="btn btn-outline-primary w-100"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Showcase contact</a>
+              <div class="d-flex gap-2">
+                <a href="mailto:edmondilbawi@gmail.com" class="btn btn-outline-primary flex-fill"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Email project</a>
+                <a href="/contact" class="btn btn-outline-secondary flex-fill"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Details</a>
+              </div>
             </div>
           </article>
         </div>

@@ -5,7 +5,7 @@
       <div class="auth-card__inner">
         <p class="section-kicker text-center">Secure access</p>
         <h1 class="h3 fw-bold text-center mb-2">Sign in to BloodLink</h1>
-        <p class="text-secondary text-center mb-4">Access patient or donor dashboards. Ilbawi's Hospital admin uses the admin portal.</p>
+        <p class="text-secondary text-center mb-4">Access patient or donor dashboards. Hospital admin uses the admin portal.</p>
 
         <% if (successMessage) { %>
           <div class="alert alert-success" role="status"><%= successMessage %></div>
@@ -24,7 +24,7 @@
               id="email"
               name="email"
               required
-              placeholder="name@email.com"
+              placeholder="Email address"
               value="<%= values.email || '' %>"
             />
             <% if (errors.email) { %><div class="invalid-feedback"><%= errors.email %></div><% } %>
